@@ -8643,7 +8643,7 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
     // The phone keeps a saved copy of the app (sw.js), so after an update the first open can still be the old
     // version. Each build stamps the page and writes version.json with the same stamp; when they differ, a banner
     // offers the new version, and Update fetches it fresh (sw.js saves it) before reloading.
-    var APP_BUILD = "20261114082621";   // replaced by build_real.ps1
+    var APP_BUILD = "20261214025144";   // replaced by build_real.ps1
     function checkForUpdate() {
       if (APP_BUILD === "dev" || !navigator.onLine) return;
       fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
@@ -10658,7 +10658,7 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
       try { var res = await sb.functions.invoke("send-play-invite", { body: { to: f.id, game: "room", room: R.code.toLowerCase() } }); failed = !!res.error; }
       catch (e) { failed = true; }
       if (failed) {
-        try { await rpc("send_chat", { p_to: f.id, p_body: text }); sendLive("chat", { to: f.id, from: me.id }); } catch (e) { say(e.message); return; }
+        try { await rpc("send_chat", { p_to: f.id, p_body: text }); sendLive("chat", { to: f.id, from: me.id }); questSoon(); } catch (e) { say(e.message); return; }
       }
       say("Invite sent to " + f.name + " 💌");
     }
@@ -13187,7 +13187,7 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
     // ---------- Game history (the Game history button in the Playground): the last 7 days ----------
     function logGame(game, mode, against, result, place, score) {
       rpc("record_game", { p_game: game, p_mode: mode, p_against: against || null, p_result: result || null, p_place: place || null,
-        p_score: score === undefined || score === null ? null : score }).catch(function () {});
+        p_score: score === undefined || score === null ? null : score }).then(questSoon, function () {});
     }
     var histAll = [], histStakes = [], histGame = "";
     async function openHistory() {
@@ -13499,6 +13499,7 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
         $("g-chatin").value = ""; setChatBar(null); $("g-chattyping").hidden = true;
         if (r.masked) say("Some words were hidden with *** to keep chat friendly.");
         sendLive("chat", { to: f.id, from: me.id });   // just a ping: they fetch the message from the server
+        questSoon();
         pushNote("chat", f.id);
         await loadChat();
       } catch (e) {
@@ -14180,6 +14181,9 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
       if (!daily) return 0;
       return (daily.gift ? 0 : 1) + (daily.advent && daily.advent.open_today ? 1 : 0) + (daily.quests || []).filter(function (q) { return q.done >= q.target && !q.claimed; }).length;
     }
+    // something that can finish a quest just happened (a message, a hello, a game): check the quests again
+    var questT = null;
+    function questSoon() { clearTimeout(questT); questT = setTimeout(dailyCheck, 800); }
     async function dailyCheck() {
       if (!me || !pets.length) return;
       var was = dailyWaiting();
@@ -14203,8 +14207,10 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
         li.innerHTML = '<span class="qi" aria-hidden="true">' + t[0] + '</span><span class="pg-grow"><b>' + esc(t[1](p)) + "</b>" +
           '<i class="bar"><i style="width:' + Math.round(Math.min(1, q.done / q.target) * 100) + '%"></i></i><small>' + q.done + "/" + q.target + "</small></span>";
         var b = document.createElement("button"); b.type = "button"; b.className = "pg-btn" + (done && !q.claimed ? " pg-primary" : "");
-        b.textContent = q.claimed ? "✓ Done" : done ? "+" + (q.xp || 10) + " XP" : "To do"; b.disabled = q.claimed || !done;
+        b.textContent = q.claimed ? "✓ Done" : done ? "+" + (q.xp || 10) + " XP" : "Go ›"; b.disabled = !!q.claimed;
+        if (!done && !q.claimed) b.setAttribute("aria-label", "Go and " + t[1](p).toLowerCase());
         b.addEventListener("click", async function () {
+          if (!done) { questGo(q.key); return; }   // not done yet: take them to it
           b.disabled = true;
           try {
             var r = await rpc("claim_quest", { p_pet: p.id, p_quest: q.key });
@@ -14218,6 +14224,19 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
       $("g-questnote").textContent = daily && daily.bonus ? "🎉 All done today! New quests tomorrow." : questNote(p);
     }
     function openDaily() { $("g-daily").hidden = false; drawDaily(); dailyCheck(); }
+    // a quest's "Go" button: straight to where it's done
+    function questGo(key) {
+      $("g-daily").hidden = true;
+      var p = pet();
+      if (key === "feed") { if (p && !iFed(p)) $("g-feed").click(); else say("You've fed " + (p ? p.name : "your pet") + " today ✓"); return; }
+      if (key === "play2" || key === "win") { openPlay(); return; }
+      if (key === "chat") { openSocial(); return; }
+      if (key === "xmas") { $("g-wardrobe").click(); say("🎄 Put on something Christmassy, then feed " + (p ? p.name : "your pet") + "!"); return; }
+      if (key === "hello") {
+        var withCrew = (p && others(p).length ? [p] : []).concat(pets.filter(function (x) { return x !== p && others(x).length; }))[0];
+        if (withCrew) coParentCard(withCrew, others(withCrew)[0]); else say("Get a co-parent first, then say hello 👋");
+      }
+    }
     function drawXmasPreviewBtn() { $("g-adminxmas").textContent = xmasPreview() ? "Turn preview off" : "Turn preview on"; }
     $("g-adminxmas").addEventListener("click", function () {
       try { if (xmasPreview()) localStorage.removeItem("petstreak.xmas"); else localStorage.setItem("petstreak.xmas", "on"); } catch (e) {}
@@ -14445,6 +14464,7 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
       try { await rpc("react", { p_pet: p.id, p_to: to, p_kind: kind, p_emoji: emoji }); }
       catch (e) { say(/react/.test(e.message) && /function/.test(e.message) ? "Reactions aren't switched on yet." : e.message); return false; }
       if (emoji) { sfx("happy"); if (kind === "hello") say(emoji + " Sent to " + name + "!"); }
+      questSoon();
       return true;
     }
     // under a line in Today's log: pick an emoji (tap your current one again to take it back)
