@@ -3634,6 +3634,391 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
 .pw-adworld ol { list-style: none; margin: 0; padding: 0; }
 .pw-adworld ol li { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #f0f3f5; font-size: 0.84rem; color: #3b4b53; }
 .pw-adworld .pg-note { margin: 10px 0 0; }
+
+/* ===================================================================================================
+   Pet Streak v2: the new look. Loaded last, on top of game.css and real.css.
+   Warm red-panda colours, rounded fonts, glass over a living sky, chunky buttons that press in,
+   a floating tab bar, springy sheets and a game-lobby Playground. ux.js adds the moving parts.
+   =================================================================================================== */
+
+/* ---------- tokens ---------- */
+:root {
+  --brand: #e0663a; --brand-dark: #b8461f; --brand-tint: #fff0e6; --brand-2: #ffb36b; --brand-glow: rgba(224,102,58,0.38);
+  --gold: #ffc23d; --gold-2: #ff9a2e; --moss: #4fae74; --sky: #6cbcf0; --berry: #f0709a; --violet: #8e6cf0;
+  --cream: #fff6ec; --ink: #2b1d16; --ink-2: #7a6458; --line-2: rgba(122,100,88,0.16);
+  --display: "Fredoka", "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --e1: 0 1px 2px rgba(80,40,20,.08), 0 2px 6px rgba(80,40,20,.06);
+  --e2: 0 4px 12px rgba(80,40,20,.10), 0 12px 32px rgba(80,40,20,.08);
+  --e3: 0 24px 64px rgba(80,40,20,.22);
+  --glass: rgba(255,255,255,0.62);
+  --glass-rim: inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 0 1px rgba(255,255,255,.55);
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root { --spring: linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1); }
+}
+:root.theme-ocean { --brand: #2175db; --brand-dark: #1b60b4; --brand-tint: #eaf3ff; --brand-2: #5fb0ff; --brand-glow: rgba(47,127,224,0.35); }
+html:root, html:root:not([data-theme="light"]), html:root[data-theme="dark"] { --bg: #fff6ec; --ink: #2b1d16; --muted: #7a6458; }
+html, body { background: #fff1e2; }
+body, .stage { font-family: var(--body); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.stage h1, .stage h2, .stage h3, .pg-feed, .pg-tab small, .pg-chip, .pg-btn { font-family: var(--display); letter-spacing: 0.005em; }
+
+/* ---------- the living sky behind the pet (changes with the time of day) ---------- */
+.stage.ux-sky {
+  background:
+    radial-gradient(120% 70% at 15% 10%, rgba(255,214,170,.95) 0%, transparent 55%),
+    radial-gradient(90% 60% at 90% 20%, rgba(255,190,200,.75) 0%, transparent 60%),
+    radial-gradient(120% 80% at 50% 105%, rgba(255,235,205,1) 0%, transparent 60%),
+    linear-gradient(180deg, #ffe7d2 0%, #fff3e6 60%, #ffeedd 100%);
+  transition: background 1.5s ease;
+}
+:root[data-phase="morning"] .stage.ux-sky {
+  background:
+    radial-gradient(120% 70% at 20% 5%, rgba(255,220,180,.95) 0%, transparent 55%),
+    radial-gradient(90% 60% at 95% 25%, rgba(196,226,255,.9) 0%, transparent 60%),
+    radial-gradient(120% 80% at 50% 105%, rgba(255,240,215,1) 0%, transparent 60%),
+    linear-gradient(180deg, #ffe9d6 0%, #f4f6ff 60%, #fff2e4 100%);
+}
+:root[data-phase="day"] .stage.ux-sky {
+  background:
+    radial-gradient(110% 70% at 10% 0%, rgba(190,228,255,.95) 0%, transparent 55%),
+    radial-gradient(90% 60% at 95% 15%, rgba(255,226,196,.85) 0%, transparent 60%),
+    radial-gradient(120% 80% at 50% 108%, rgba(255,243,226,1) 0%, transparent 62%),
+    linear-gradient(180deg, #dff0ff 0%, #fff6ec 62%, #fff0e0 100%);
+}
+:root[data-phase="evening"] .stage.ux-sky {
+  background:
+    radial-gradient(120% 70% at 85% 8%, rgba(255,170,120,.95) 0%, transparent 55%),
+    radial-gradient(90% 60% at 5% 20%, rgba(220,150,210,.8) 0%, transparent 60%),
+    radial-gradient(120% 80% at 50% 108%, rgba(255,214,170,1) 0%, transparent 62%),
+    linear-gradient(180deg, #ffc9a8 0%, #ffe2c8 58%, #ffe9d4 100%);
+}
+:root[data-phase="night"] .stage.ux-sky {
+  background:
+    radial-gradient(110% 70% at 80% 5%, rgba(120,110,220,.75) 0%, transparent 55%),
+    radial-gradient(90% 60% at 5% 30%, rgba(70,90,180,.7) 0%, transparent 60%),
+    radial-gradient(120% 80% at 50% 108%, rgba(255,190,140,.35) 0%, transparent 62%),
+    linear-gradient(180deg, #1d1840 0%, #2a2458 55%, #3a2f5c 100%);
+}
+/* a little film grain, so the gradients feel printed rather than flat */
+.stage.ux-sky::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- glass ---------- */
+.pg-chip, .pg-top .pg-card, .pg-dock .pg-card, .pw-shelf, .pg-tabbar, .pg-wardrobe, .pg-petsay {
+  background: var(--glass) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%);
+  border: 0 !important;
+  box-shadow: var(--glass-rim), var(--e2) !important;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .pg-chip, .pg-top .pg-card, .pg-dock .pg-card, .pw-shelf, .pg-tabbar, .pg-wardrobe { background: #fffaf4 !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+:root[data-phase="night"] .pg-chip, :root[data-phase="night"] .pg-top .pg-card, :root[data-phase="night"] .pg-dock .pg-card,
+:root[data-phase="night"] .pw-shelf, :root[data-phase="night"] .pg-tabbar, :root[data-phase="night"] .pg-wardrobe {
+  background: rgba(40,32,80,0.55) !important; color: #f6eee6 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 0 1px rgba(255,255,255,.12), 0 10px 30px rgba(0,0,0,.3) !important;
+}
+:root[data-phase="night"] .pg-capbtn *, :root[data-phase="night"] .pg-wardrobe, :root[data-phase="night"] .pg-top, :root[data-phase="night"] .pg-top *, :root[data-phase="night"] .pg-dock .pg-card *,
+:root[data-phase="night"] .pg-tab small, :root[data-phase="night"] .pw-shelf * { color: #f6eee6; }
+
+/* ---------- top bar chips ---------- */
+.pg-chip { min-height: 40px; padding: 7px 13px; font-weight: 600; font-size: .95rem; color: var(--ink); transition: transform .35s var(--spring); }
+.pg-chip:active { transform: scale(.92); }
+.pg-petbtn { background: linear-gradient(135deg, #3a2a22, #22160f) !important; color: #fff !important; box-shadow: 0 6px 16px rgba(43,29,22,.3), inset 0 1px 0 rgba(255,255,255,.18) !important; }
+#g-coins { font-variant-numeric: tabular-nums; }
+
+/* ---------- the header: who the pet is, and a big streak ---------- */
+.pg-top { gap: 10px; }
+.pg-top .pg-card { border-radius: 24px; }
+.pg-id { padding: 10px 12px !important; }
+.pg-tagbtn { font-family: var(--display) !important; font-weight: 600 !important; letter-spacing: .01em; background: linear-gradient(135deg, #c96a3c, #8a4524) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 3px 8px rgba(138,69,36,.3) !important; }
+.pg-xp { height: 8px !important; border-radius: 99px !important; background: rgba(122,100,88,.15) !important; overflow: hidden; }
+.pg-xp i { background: linear-gradient(90deg, var(--brand-2), var(--brand)) !important; border-radius: 99px; box-shadow: 0 0 10px var(--brand-glow); }
+.pg-xptext { color: var(--ink-2) !important; font-weight: 700; }
+.pg-stats { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 14px !important; min-width: 112px; }
+.pg-stats > div:first-child { display: flex; align-items: center; gap: 4px; font-family: var(--display); font-weight: 600; line-height: 1; }
+.pg-stats > div:first-child #g-streak {
+  font-size: 2.3rem; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #ffcc4d 0%, #ff8a2b 55%, #e0503a 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(255,140,40,.35));
+}
+.pg-stats > div:first-child small { font-family: var(--body); font-size: .72rem; font-weight: 800; color: var(--ink-2); line-height: 1.05; max-width: 3.4em; white-space: normal; }
+.pg-stats > div:last-child { font-size: .82rem; font-weight: 700; color: var(--ink-2); }
+.pg-stats > div:last-child #g-freezes { color: #3a8fd8; font-weight: 800; }
+:root[data-phase="night"] .pg-stats > div:first-child small, :root[data-phase="night"] .pg-xptext { color: #d9cdea !important; }
+
+/* ---------- the floating tab bar ---------- */
+.pg-tabbar {
+  left: 14px !important; right: 14px !important; bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+  max-width: 440px; margin: 0 auto; border-radius: 30px; padding: 6px !important; gap: 2px;
+}
+.pg-tab { position: relative; z-index: 1; min-height: 54px; border-radius: 24px !important; transition: transform .35s var(--spring); }
+.pg-tab i { font-size: 1.5rem; transition: transform .45s var(--spring), filter .3s; filter: saturate(.85); }
+.pg-tab small { font-size: .72rem; font-weight: 600; color: var(--ink-2); transition: color .25s; }
+.pg-tab.on i { transform: translateY(-1px) scale(1.12); filter: none; }
+.pg-tab.on small { color: var(--brand-dark); }
+.pg-tab:active { transform: scale(.9); }
+.ux-tabblob {
+  position: absolute; z-index: 0; top: 6px; bottom: 6px; left: 0; width: 0; border-radius: 24px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,240,228,.95));
+  box-shadow: 0 4px 14px rgba(224,102,58,.22), inset 0 0 0 1px rgba(224,102,58,.14);
+  transition: left .5s var(--spring), width .5s var(--spring);
+}
+:root[data-phase="night"] .ux-tabblob { background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
+
+/* ---------- chunky buttons that press in ---------- */
+.pg-feed {
+  min-height: 60px; border-radius: 22px; font-family: var(--display); font-weight: 600; font-size: 1.2rem; letter-spacing: .01em;
+  background: linear-gradient(180deg, #ff8a52 0%, var(--brand) 60%, #d0552b 100%);
+  box-shadow: 0 6px 0 var(--brand-dark), 0 12px 24px var(--brand-glow), inset 0 1px 0 rgba(255,255,255,.45) !important;
+  transform: translateY(0); transition: transform .12s ease, box-shadow .12s ease, filter .2s;
+  text-shadow: 0 1px 1px rgba(120,40,10,.3);
+}
+.pg-feed:active { transform: translateY(4px) !important; box-shadow: 0 2px 0 var(--brand-dark), 0 6px 12px var(--brand-glow), inset 0 1px 0 rgba(255,255,255,.45) !important; }
+.pg-feed[disabled] { background: linear-gradient(180deg, #d9cbc0, #bfaea2); box-shadow: 0 6px 0 #a3928a, inset 0 1px 0 rgba(255,255,255,.4) !important; text-shadow: none; }
+:root.theme-ocean .pg-feed, :root.theme-lavender .pg-feed, :root.theme-coral .pg-feed, :root.theme-berry .pg-feed, :root.theme-green .pg-feed {
+  background: linear-gradient(180deg, var(--brand-2) -40%, var(--brand) 55%, var(--brand-dark) 140%);
+}
+.pg-wardrobe { min-height: 60px; border-radius: 22px; font-family: var(--display); font-weight: 600; transition: transform .35s var(--spring); }
+.pg-wardrobe:active { transform: scale(.94); }
+.pg-btn { border-radius: 16px; border: 0; background: #fff; box-shadow: var(--e1), inset 0 0 0 1px var(--line-2); font-weight: 600; color: var(--ink); transition: transform .3s var(--spring); }
+.pg-btn:active { transform: scale(.95); }
+.pg-btn.pg-primary {
+  background: linear-gradient(180deg, #ff8a52, var(--brand) 70%); color: #fff; border: 0;
+  box-shadow: 0 4px 0 var(--brand-dark), 0 8px 18px var(--brand-glow), inset 0 1px 0 rgba(255,255,255,.4);
+}
+.pg-btn.pg-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--brand-dark), 0 4px 10px var(--brand-glow); }
+:root.theme-ocean .pg-btn.pg-primary, :root.theme-lavender .pg-btn.pg-primary, :root.theme-coral .pg-btn.pg-primary, :root.theme-berry .pg-btn.pg-primary, :root.theme-green .pg-btn.pg-primary {
+  background: linear-gradient(180deg, var(--brand-2) -60%, var(--brand) 60%);
+}
+
+/* ---------- sheets: rounder, a handle, and a springy slide up ---------- */
+.pg-sheet {
+  border-radius: 32px 32px 0 0 !important; border: 0 !important; padding-top: 26px !important;
+  background: linear-gradient(180deg, rgba(255,251,246,.97), rgba(255,246,236,.98)) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: 0 -1px 0 rgba(255,255,255,.9), var(--e3) !important;
+  animation: ux-sheetin .5s var(--spring);
+}
+.pg-sheet::before { content: ""; position: absolute; top: 9px; left: 50%; width: 42px; height: 5px; margin-left: -21px; border-radius: 9px; background: rgba(122,100,88,.25); }
+@keyframes ux-sheetin { from { transform: translateY(40%); opacity: 0; } }
+.pg-sheet h2 { font-weight: 600; font-size: 1.4rem; letter-spacing: -.01em; }
+.pg-x { border-radius: 50% !important; background: rgba(122,100,88,.1) !important; border: 0 !important; color: var(--ink) !important; transition: transform .3s var(--spring); }
+.pg-x:active { transform: scale(.85) rotate(-10deg); }
+.pg-tray { border-radius: 28px !important; border: 0 !important; background: rgba(255,251,246,.9) !important; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: var(--glass-rim), var(--e3) !important; animation: ux-sheetin .45s var(--spring); }
+
+/* ---------- the "what's next" card and the pet's speech ---------- */
+.pg-next { border-radius: 24px !important; }
+.pg-next .ic { border-radius: 16px; }
+.pg-next b { font-family: var(--display); font-weight: 600; }
+.pg-petsay { border-radius: 22px !important; font-weight: 700; }
+
+/* ---------- the shelf ---------- */
+.pw-shelf { border-radius: 18px; }
+
+/* ===================================================================================================
+   Playground: a game lobby
+   =================================================================================================== */
+.pg-playpage {
+  background:
+    radial-gradient(120% 50% at 0% 0%, rgba(255,200,150,.55), transparent 60%),
+    radial-gradient(100% 50% at 100% 10%, rgba(255,170,200,.45), transparent 60%),
+    radial-gradient(120% 60% at 50% 100%, rgba(170,210,255,.5), transparent 60%),
+    #fff4ea !important;
+}
+.pg-playhead h2, .pg-socialpage h2, .pg-storepage h2 { font-family: var(--display); font-weight: 600; letter-spacing: -.01em; }
+.pg-playback, .pg-headicon { border-radius: 50% !important; background: var(--glass) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 0 !important; box-shadow: var(--glass-rim), var(--e1) !important; }
+.pg-playpaws { font-family: var(--display); font-weight: 600; background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-radius: 99px; padding: 6px 12px; box-shadow: var(--glass-rim), var(--e1); }
+.pg-playbody { display: flex; flex-direction: column; gap: 14px; }
+.pg-playbody > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+/* the order: today's challenge, quick play, the games, rooms, then numbers and rankings */
+.pg-playbody .pg-botwelcome { order: 0; }
+.pg-playbody .pg-feedcard { order: 1; }
+.pg-playbody .pg-qp { order: 2; }
+.pg-playbody .pg-gamegrid { order: 3; }
+.pg-playbody .pg-gamedots { order: 3; display: none !important; }
+.pg-playbody .pg-roomcard { order: 4; }
+.pg-playbody .pg-pstats { order: 5; }
+.pg-playbody .pg-histbtn { order: 6; }
+.pg-playbody .pg-playnews { order: 6; }
+.pg-playbody .pg-rankcard { order: 7; }
+.pg-playbody .pg-recent { order: 8; }
+.pg-playbody .pg-playboard { order: 9; }
+.pg-playbody .pg-playtabs { order: 2; }
+#g-play .pg-playbody::before { content: "Games"; order: 3; margin: 6px 2px -4px !important; font-family: var(--display); font-weight: 600; font-size: 1.3rem; color: var(--ink); }
+
+/* today's challenge: the hero */
+.pg-feedcard { border-radius: 28px !important; overflow: hidden; border: 0 !important;
+  background: linear-gradient(135deg, #ffb347 0%, #ff7a59 50%, #e8508b 100%) !important; box-shadow: 0 14px 30px rgba(232,80,90,.3), inset 0 1px 0 rgba(255,255,255,.35) !important; }
+.pg-feedcard .pg-face { background: transparent !important; border: 0 !important; box-shadow: none !important; color: #fff !important; padding: 18px 18px 16px !important; }
+.pg-feedcard .pg-face * { color: #fff !important; }
+.pg-feedcard .lbl { font-family: var(--display); font-weight: 600; font-size: .8rem !important; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
+.pg-feedcard b { font-family: var(--display); font-weight: 600; font-size: 1.35rem !important; line-height: 1.15; }
+.pg-feedcard .bar { background: rgba(255,255,255,.3) !important; height: 10px !important; border-radius: 99px !important; }
+.pg-feedcard .bar u { background: #fff !important; border-radius: 99px; box-shadow: 0 0 12px rgba(255,255,255,.8); }
+.pg-feedcard .pg-chbtn { background: #fff !important; color: #e0503a !important; border: 0 !important; border-radius: 99px !important; font-family: var(--display); font-weight: 600; box-shadow: 0 4px 0 rgba(160,40,40,.35); }
+.pg-feedcard .pg-feeddots i { background: rgba(255,255,255,.5) !important; }
+.pg-feedcard .pg-feeddots i.on { background: #fff !important; }
+.pg-feedcard::after { content: "🏆"; position: absolute; right: 14px; top: 10px; font-size: 2.6rem; opacity: .9; transform: rotate(12deg); filter: drop-shadow(0 4px 6px rgba(0,0,0,.2)); pointer-events: none; }
+.pg-feedcard { position: relative; }
+
+/* quick play */
+.pg-qp { border-radius: 28px !important; border: 0 !important; background: linear-gradient(140deg, #2b2160 0%, #4a2f8a 55%, #7b3fa0 100%) !important; box-shadow: 0 14px 30px rgba(60,30,120,.3), inset 0 1px 0 rgba(255,255,255,.2) !important; }
+.pg-qp b { font-family: var(--display); font-weight: 600; font-size: 1.3rem; }
+.pg-qpfind { font-family: var(--display) !important; font-weight: 600 !important; border-radius: 99px !important; background: linear-gradient(180deg, #ffe066, #ffc23d) !important; color: #3a2400 !important; border: 0 !important; box-shadow: 0 4px 0 #c98a10, 0 8px 16px rgba(255,194,61,.35) !important; transition: transform .12s; }
+.pg-qpfind:active { transform: translateY(3px); box-shadow: 0 1px 0 #c98a10 !important; }
+.pg-qpon { border-radius: 20px !important; background: rgba(255,255,255,.1) !important; border: 0 !important; }
+
+/* the games: a bento grid of big bright tiles */
+.pg-gamegrid {
+  display: grid !important; grid-template-columns: 1fr 1fr; gap: 12px; overflow: visible !important; padding: 0 !important;
+  scroll-snap-type: none !important; margin: 0 !important;
+}
+.pg-gamegrid .pg-gamecard {
+  position: relative; width: auto !important; min-width: 0 !important; height: 158px !important; flex: none !important;
+  display: flex !important; flex-direction: column; justify-content: flex-end; align-items: flex-start !important; gap: 2px !important;
+  padding: 14px !important; border: 0 !important; border-radius: 26px !important; overflow: hidden; text-align: left;
+  color: #fff !important; box-shadow: 0 10px 22px rgba(40,20,60,.18), inset 0 1px 0 rgba(255,255,255,.35) !important;
+  transition: transform .35s var(--spring), box-shadow .3s; scroll-snap-align: none !important; outline: 0 !important;
+}
+.pg-gamegrid .pg-gamecard:active { transform: scale(.95); }
+.pg-gamegrid .pg-gamecard:first-child { grid-column: 1 / -1; height: 176px !important; }
+.pg-gamegrid .pg-gamecard .art {
+  position: absolute !important; right: -8px; top: -6px; font-size: 5.2rem !important; line-height: 1; opacity: 1 !important;
+  transform: rotate(-8deg); filter: drop-shadow(0 10px 14px rgba(0,0,0,.25)); transition: transform .5s var(--spring);
+}
+.pg-gamegrid .pg-gamecard:first-child .art { font-size: 6.4rem !important; right: 10px; top: -4px; }
+.pg-gamegrid .pg-gamecard:hover .art, .pg-gamegrid .pg-gamecard:focus-visible .art { transform: rotate(0) scale(1.06); }
+.pg-gamegrid .pg-gamecard b { position: relative; font-family: var(--display); font-weight: 600; font-size: 1.25rem !important; line-height: 1.1; text-shadow: 0 2px 6px rgba(0,0,0,.2); color: #fff !important; }
+.pg-gamegrid .pg-gamecard:first-child b { font-size: 1.6rem !important; }
+.pg-gamegrid .pg-gamecard small { position: relative; font-weight: 700; font-size: .78rem !important; opacity: .95; color: #fff !important; }
+.pg-gamegrid .pg-gamecard::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(0,0,0,.22) 100%); pointer-events: none; }
+.pg-gamegrid .pg-gamecard::after { content: ""; position: absolute; left: -30%; top: -60%; width: 80%; height: 120%; background: radial-gradient(closest-side, rgba(255,255,255,.35), transparent); pointer-events: none; }
+.pg-gamegrid .pg-gamecard.beat    { background: linear-gradient(140deg, #8e6cf0 0%, #5b3fd6 55%, #3a2a9a 100%) !important; }
+.pg-gamegrid .pg-gamecard.bamboo  { background: linear-gradient(140deg, #7ad66a 0%, #35a05a 60%, #1f7a4a 100%) !important; }
+.pg-gamegrid .pg-gamecard.race    { background: linear-gradient(140deg, #ff9a52 0%, #ff5f45 60%, #d63a4a 100%) !important; }
+.pg-gamegrid .pg-gamecard.memory  { background: linear-gradient(140deg, #ff8ac2 0%, #e05a9e 60%, #b23d86 100%) !important; }
+.pg-gamegrid .pg-gamecard.ball    { background: linear-gradient(140deg, #5ac8fa 0%, #2f8fe0 60%, #2160b8 100%) !important; }
+.pg-gamegrid .pg-gamecard.penalty { background: linear-gradient(140deg, #ffd25a 0%, #f2a33a 55%, #d0742a 100%) !important; }
+.pg-gamegrid .pg-gamecard .pg-cardtags { position: absolute !important; left: 12px; top: 12px; right: auto !important; display: flex; gap: 5px; z-index: 1; }
+.pg-gamegrid .pg-gamecard .pg-cardtags em, .pg-gamegrid .pg-gamecard .pg-cardtags span { border-radius: 99px !important; font-style: normal; font-family: var(--display); font-weight: 600; font-size: .7rem !important;
+  background: rgba(255,255,255,.92) !important; color: #3a2a22 !important; padding: 3px 9px !important; box-shadow: 0 2px 6px rgba(0,0,0,.15); border: 0 !important; }
+.pg-gamegrid .pg-gamecard .pg-cardtags .pg-newtag { background: #ffe066 !important; color: #5a3a00 !important; }
+.pg-gamegrid .pg-gamecard[aria-pressed="true"], .pg-gamegrid .pg-gamecard.on { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--brand), 0 10px 22px rgba(40,20,60,.2) !important; }
+
+/* rooms, numbers, history, ranking: soft cards */
+.pg-roomcard, .pg-histbtn, .pg-pstat, .pg-recent, .pg-playboard, .pg-playnews {
+  border-radius: 22px !important; border: 0 !important; background: rgba(255,255,255,.75) !important;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: var(--glass-rim), var(--e1) !important;
+}
+.pg-pstats { gap: 10px !important; }
+.pg-pstat b { font-family: var(--display); font-weight: 600; font-size: 1.6rem !important; color: var(--ink); }
+.pg-pstat small { font-weight: 700; color: var(--ink-2); }
+.pg-histbtn b, .pg-recenthead b, .pg-playh { font-family: var(--display); font-weight: 600; }
+.pg-seg button[aria-selected="true"], .pg-seg .on { background: var(--brand) !important; color: #fff !important; box-shadow: 0 3px 0 var(--brand-dark) !important; }
+
+/* ===================================================================================================
+   Friends, chats and the store
+   =================================================================================================== */
+.pg-socialpage, .pg-chatpage, .pg-storepage:not(.pg-dresspage):not(.staged) {
+  background:
+    radial-gradient(120% 50% at 0% 0%, rgba(255,214,180,.55), transparent 60%),
+    radial-gradient(120% 60% at 100% 100%, rgba(190,220,255,.5), transparent 60%),
+    #fff6ee !important;
+}
+.pg-seg { background: rgba(122,100,88,.1) !important; border-radius: 99px !important; padding: 4px !important; border: 0 !important; gap: 4px !important; }
+.pg-seg button { border-radius: 99px !important; border: 0 !important; background: transparent !important; font-family: var(--display); font-weight: 600; color: var(--ink-2) !important; box-shadow: none !important; transition: background .3s, color .3s; }
+.pg-seg button[aria-selected="true"], .pg-seg button.on { background: #fff !important; color: var(--ink) !important; box-shadow: var(--e1) !important; }
+
+/* ===================================================================================================
+   ux.js: "while you were away" stories, and the streak moment
+   =================================================================================================== */
+.ux-story { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; color: #fff; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.ux-story[hidden] { display: none; }
+.ux-story .ux-bg { position: absolute; inset: 0; transition: background .6s ease; }
+.ux-story .ux-bg::after { content: ""; position: absolute; inset: 0; opacity: .08; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.ux-bars { position: relative; z-index: 2; display: flex; gap: 4px; padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 0; }
+.ux-bars i { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.35); overflow: hidden; }
+.ux-bars i b { display: block; height: 100%; width: 100%; background: #fff; transform-origin: left; transform: scaleX(0); }
+.ux-bars i.done b { transform: scaleX(1); }
+.ux-bars i.now b { animation: ux-bar var(--dur, 5s) linear forwards; }
+.ux-story.paused .ux-bars i.now b { animation-play-state: paused; }
+@keyframes ux-bar { to { transform: scaleX(1); } }
+.ux-head { position: relative; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 12px 14px 0; }
+.ux-head img { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.25); box-shadow: 0 0 0 2px #fff; object-fit: cover; }
+.ux-head b { font-family: var(--display); font-weight: 600; font-size: 1rem; }
+.ux-head small { opacity: .8; font-weight: 700; margin-left: 4px; }
+.ux-head button { margin-left: auto; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.18); color: #fff; font-size: 1.1rem; }
+.ux-slide { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px 26px 10px; gap: 14px; }
+.ux-slide .ux-big { font-size: 5.4rem; line-height: 1; filter: drop-shadow(0 12px 20px rgba(0,0,0,.25)); animation: ux-pop .7s var(--spring) both; }
+.ux-slide .ux-num { font-family: var(--display); font-weight: 700; font-size: 6.6rem; line-height: .9; letter-spacing: -.04em; font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #fff 0%, #ffe8a8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 18px rgba(0,0,0,.25)); animation: ux-pop .7s var(--spring) both; }
+.ux-slide .ux-pet { width: min(62vw, 300px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; background: radial-gradient(circle, rgba(255,255,255,.35), rgba(255,255,255,0) 70%);
+  animation: ux-pop .7s var(--spring) both, ux-float 4s ease-in-out .7s infinite; }
+.ux-slide h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 2rem; line-height: 1.12; letter-spacing: -.02em; text-shadow: 0 2px 12px rgba(0,0,0,.18); animation: ux-up .6s var(--spring) .08s both; }
+.ux-slide p { margin: 0; max-width: 22em; font-size: 1.08rem; font-weight: 700; line-height: 1.4; opacity: .95; animation: ux-up .6s var(--spring) .16s both; }
+.ux-slide .ux-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; animation: ux-up .6s var(--spring) .24s both; }
+.ux-slide .ux-chips span { padding: 8px 14px; border-radius: 99px; background: rgba(255,255,255,.2); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-weight: 800; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
+.ux-foot { position: relative; z-index: 3; padding: 0 18px calc(20px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: center; }
+.ux-foot button { min-width: 220px; min-height: 56px; border: 0; border-radius: 99px; background: #fff; color: #2b1d16; font-family: var(--display); font-weight: 600; font-size: 1.15rem;
+  box-shadow: 0 5px 0 rgba(0,0,0,.18), 0 12px 26px rgba(0,0,0,.2); transition: transform .12s; animation: ux-up .6s var(--spring) .3s both; }
+.ux-foot button:active { transform: translateY(3px); }
+.ux-foot button[hidden] { display: none; }
+.ux-tapzones { position: absolute; inset: 90px 0 90px; z-index: 2; display: flex; }
+.ux-tapzones i { flex: 1; }
+.ux-tapzones i:first-child { flex: 0 0 32%; }
+@keyframes ux-pop { from { transform: scale(.3) rotate(-10deg); opacity: 0; } }
+@keyframes ux-up { from { transform: translateY(24px); opacity: 0; } }
+@keyframes ux-float { 50% { transform: translateY(-10px); } }
+
+/* the streak moment */
+.ux-streak { position: fixed; inset: 0; z-index: 58; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #fff; text-align: center;
+  background: radial-gradient(60% 45% at 50% 45%, rgba(255,170,60,.95), rgba(232,80,60,.92) 60%, rgba(120,30,40,.94) 100%); animation: ux-fade .3s ease; }
+.ux-streak[hidden] { display: none; }
+.ux-streak .flame { font-size: 7rem; line-height: 1; filter: drop-shadow(0 0 30px rgba(255,220,120,.9)); animation: ux-flame 1.1s var(--spring) both, ux-flicker 1.6s ease-in-out 1.1s infinite; }
+.ux-streak .digits { display: flex; font-family: var(--display); font-weight: 700; font-size: 7.5rem; line-height: 1; letter-spacing: -.04em; height: 1em; overflow: hidden; font-variant-numeric: tabular-nums; text-shadow: 0 8px 30px rgba(120,20,0,.4); }
+.ux-streak .digits span { display: flex; flex-direction: column; transition: transform 1s var(--spring); }
+.ux-streak .digits span i { font-style: normal; height: 1em; }
+.ux-streak b { font-family: var(--display); font-weight: 600; font-size: 1.6rem; animation: ux-up .6s var(--spring) .5s both; }
+.ux-streak small { font-weight: 800; font-size: 1.02rem; opacity: .92; max-width: 20em; animation: ux-up .6s var(--spring) .65s both; }
+.ux-streak .ux-ms { margin-top: 10px; padding: 8px 16px; border-radius: 99px; background: rgba(255,255,255,.2); font-weight: 800; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); animation: ux-up .6s var(--spring) .8s both; }
+.ux-streak button { margin-top: 22px; min-width: 200px; min-height: 54px; border: 0; border-radius: 99px; background: #fff; color: #c2402a; font-family: var(--display); font-weight: 600; font-size: 1.15rem; box-shadow: 0 5px 0 rgba(120,20,0,.3); animation: ux-up .6s var(--spring) 1s both; }
+@keyframes ux-flame { from { transform: scale(.2) translateY(60px); opacity: 0; } }
+@keyframes ux-flicker { 50% { transform: scale(1.06) rotate(-3deg); } }
+@keyframes ux-fade { from { opacity: 0; } }
+.ux-confetti { position: fixed; inset: 0; z-index: 61; pointer-events: none; width: 100%; height: 100%; }
+
+/* the "welcome back" ring on the pet button when there's a story to watch */
+.pg-petbtn.ux-hasstory { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #ff9a2e, 0 6px 16px rgba(43,29,22,.3) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-sheet, .pg-tray, .ux-slide *, .ux-streak *, .pg-gamegrid .pg-gamecard .art { animation: none !important; transition: none !important; }
+}
+
+/* ---------- home header v2: the streak card glows warm ---------- */
+.pg-top .pg-stats {
+  background: linear-gradient(150deg, #ffcf6b 0%, #ff8a45 52%, #f0583a 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -10px 20px rgba(180,50,20,.18), 0 10px 26px rgba(240,88,58,.35) !important;
+  color: #fff !important; position: relative; overflow: hidden;
+}
+.pg-top .pg-stats::after { content: ""; position: absolute; right: -18px; top: -22px; width: 80px; height: 80px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.45), transparent); pointer-events: none; }
+.pg-top .pg-stats > div:first-child #g-streak { background: linear-gradient(180deg, #fff 0%, #fff3cf 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 2px 4px rgba(150,40,10,.35)); }
+.pg-top .pg-stats > div:first-child small, .pg-top .pg-stats > div:last-child, .pg-top .pg-stats > div:last-child #g-freezes { color: rgba(255,255,255,.95) !important; }
+.pg-top .pg-stats > div:last-child { background: rgba(255,255,255,.22); border-radius: 99px; padding: 2px 8px; align-self: flex-start; margin-top: 4px; font-size: .76rem; }
+:root[data-phase="night"] .pg-top .pg-stats, :root[data-phase="night"] .pg-top .pg-stats * { color: #fff !important; }
+.pg-top .pg-stats { animation: ux-glow 4s ease-in-out infinite; }
+@keyframes ux-glow { 50% { box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -10px 20px rgba(180,50,20,.18), 0 12px 34px rgba(255,120,58,.55); } }
+/* the Playground and the Friends page share the same base: keep the bento only for games */
+.pg-socialpage .pg-playbody::before { content: none; }
+.pg-top .pg-stats { min-width: 0; flex: 0 0 auto; }
+.pg-top .pg-stats > div:last-child { white-space: nowrap; }
+/* the toast: a dark glass pill */
+.pg-msg { border-radius: 20px !important; background: rgba(43,29,22,.82) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 12px 30px rgba(43,29,22,.3), inset 0 1px 0 rgba(255,255,255,.12) !important; font-weight: 700; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <link rel="manifest" href="manifest.json">
@@ -3642,6 +4027,7 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pet Streak">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
 <link rel="preload" href="pet-model.js?v=46951534ea" as="script">
 </head>
 <body>
@@ -9455,9 +9841,268 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
 
     return {
       refresh: refresh, motion: motion, hidePet: hidePet, away: away, nextCard: nextCard, urgentCard: urgentCard,
+      extras: E, openPostcard: openPostcard, burst: burst, places: PLACES, souvenirs: SOUV, stages: STAGES,
       open: openWorld, stageOf: function (p) { var e = E(p); return e ? STAGES[shown[p.id] !== undefined ? shown[p.id] : e.stage] : null; },
       drawPlace: drawPlace
     };
+  }
+  // ---------- v2: the moving parts of the new look ----------
+  // 1. "While you were away": when you come back after a few hours, the pet tells you what happened, as
+  //    full-screen stories (tap to go on, hold to pause). It ends with the one thing worth doing next.
+  // 2. The streak moment: when the day's feeding is done and the streak goes up, the number rolls over in a
+  //    big flame, with confetti (and a bigger moment at 7, 30, 50, 100, 365 days...).
+  // 3. The tab bar's sliding highlight.
+  // real.js calls setupUx() once (after setupWorld) and calls back onData() after each load, onRender() after each draw.
+  function setupUx(api) {
+    var $ = api.$, esc = api.esc;
+    var AWAY_MS = 4 * 3600000, SEEN_KEY = "petstreak.lastseen.";
+    function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+    function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // ---------- 3. the tab bar's highlight ----------
+    var tabs = $("g-tabs"), blob = document.createElement("i");
+    blob.className = "ux-tabblob"; blob.setAttribute("aria-hidden", "true"); tabs.insertBefore(blob, tabs.firstChild);
+    function placeBlob() {
+      var on = tabs.querySelector(".pg-tab.on"); if (!on || tabs.hidden) return;
+      blob.style.left = on.offsetLeft + "px"; blob.style.width = on.offsetWidth + "px";
+    }
+    new MutationObserver(placeBlob).observe(tabs, { subtree: true, attributes: true, attributeFilter: ["class", "hidden"] });
+    window.addEventListener("resize", placeBlob);
+    setTimeout(placeBlob, 300);
+
+    // ---------- confetti ----------
+    var cc = null, parts = [], running = false;
+    function confetti(n, opts) {
+      if (reduce) return;
+      opts = opts || {};
+      if (!cc) { cc = document.createElement("canvas"); cc.className = "ux-confetti"; cc.setAttribute("aria-hidden", "true"); document.body.appendChild(cc); }
+      var W = innerWidth, H = innerHeight, cols = opts.cols || ["#ffd27a", "#ff8a5b", "#ff5c8a", "#8be0ff", "#b78bff", "#7ad66a", "#ffffff"];
+      for (var i = 0; i < n; i++) {
+        var fromLeft = i % 2 === 0;
+        parts.push({ x: opts.x != null ? opts.x : (fromLeft ? -10 : W + 10), y: opts.y != null ? opts.y : H * 0.62,
+          vx: opts.x != null ? (Math.random() - 0.5) * 16 : (fromLeft ? 1 : -1) * (6 + Math.random() * 10), vy: -(10 + Math.random() * 12),
+          r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, w: 6 + Math.random() * 7, h: 4 + Math.random() * 5,
+          c: cols[i % cols.length], life: 160 + Math.random() * 60 });
+      }
+      if (!running) { running = true; requestAnimationFrame(tick); }
+    }
+    function tick() {
+      var dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+      if (cc.width !== Math.round(W * dpr)) { cc.width = Math.round(W * dpr); cc.height = Math.round(H * dpr); }
+      var x = cc.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
+      parts = parts.filter(function (p) { return p.life > 0 && p.y < H + 40; });
+      parts.forEach(function (p) {
+        p.life--; p.vy += 0.32; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.scale(1, Math.cos(p.life * 0.15)); x.fillStyle = p.c; x.globalAlpha = Math.min(1, p.life / 40);
+        x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore();
+      });
+      if (parts.length) requestAnimationFrame(tick); else { running = false; x.clearRect(0, 0, W, H); }
+    }
+
+    // ---------- 2. the streak moment ----------
+    var lastStreak = {}, streakBox = null;
+    var MILESTONES = { 3: "3 days in a row! 🌱", 7: "One whole week! 🎉", 14: "Two weeks strong 💪", 30: "A month together! 🏅", 50: "50 days! Half a hundred 🌟",
+                       100: "100 DAYS. Legendary 👑", 150: "150 days of love 💛", 200: "200 days! Unstoppable 🚀", 365: "ONE YEAR. You two are amazing 🎂" };
+    function streakMoment(p, from, to) {
+      if (!streakBox) {
+        streakBox = document.createElement("div"); streakBox.className = "ux-streak"; streakBox.hidden = true;
+        streakBox.setAttribute("role", "dialog"); streakBox.setAttribute("aria-label", "Streak");
+        document.body.appendChild(streakBox);
+      }
+      var fromS = String(from), toS = String(to);
+      while (fromS.length < toS.length) fromS = " " + fromS;
+      // each digit is a little column that rolls from the old number to the new one
+      var html = "";
+      for (var i = 0; i < toS.length; i++) {
+        var a = fromS[i] === " " ? 0 : +fromS[i], b = +toS[i], seq = [];
+        for (var d = a; ; d = (d + 1) % 10) { seq.push(d); if (d === b || seq.length > 10) break; }
+        html += '<span data-n="' + (seq.length - 1) + '">' + seq.map(function (d) { return "<i>" + d + "</i>"; }).join("") + "</span>";
+      }
+      var ms = MILESTONES[to], who = api.others(p).map(function (m) { return m.name; });
+      streakBox.innerHTML = '<div class="flame" aria-hidden="true">🔥</div><div class="digits" aria-label="' + to + '">' + html + "</div>" +
+        "<b>day streak!</b><small>" + esc(who.length ? "You and " + who.join(" and ") + " fed " + p.name + " today. Same time tomorrow? 🧡" : "You fed " + p.name + " today. See you tomorrow! 🧡") + "</small>" +
+        (ms ? '<div class="ux-ms">' + esc(ms) + "</div>" : "") + '<button type="button">Yay! 🎉</button>';
+      streakBox.hidden = false; api.sfx("levelUp"); buzz([30, 40, 60]);
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        Array.prototype.forEach.call(streakBox.querySelectorAll(".digits span"), function (s, i) {
+          s.style.transitionDelay = (0.35 + i * 0.12) + "s"; s.style.transform = "translateY(-" + s.dataset.n + "em)";
+        });
+      }); });
+      setTimeout(function () { confetti(ms ? 220 : 120); api.sfx("happy"); }, 700);
+      var close = function () { streakBox.hidden = true; api.playOnce("Happy"); };
+      streakBox.querySelector("button").onclick = close;
+      streakBox.onclick = function (e) { if (e.target === streakBox) close(); };
+    }
+    function checkStreak(p) {
+      if (!p) return;
+      var was = lastStreak[p.id];
+      lastStreak[p.id] = p.streak;
+      if (was != null && p.streak > was && p.streak > 1 && !document.hidden && !storyOn) setTimeout(function () { streakMoment(p, was, p.streak); }, 900);
+    }
+
+    // ---------- 1. "while you were away" ----------
+    var storyOn = false, box = null, slides = [], at = 0, timer = null, held = false, shownFor = {};
+    var BG = {
+      hello:  "radial-gradient(120% 80% at 20% 10%, #ffb26b 0%, transparent 60%), radial-gradient(120% 80% at 90% 90%, #ff6f91 0%, transparent 60%), linear-gradient(160deg, #ff9a5a, #e8508b)",
+      streak: "radial-gradient(80% 60% at 50% 40%, #ffb347 0%, transparent 70%), linear-gradient(170deg, #ff7a45, #c2362f 70%, #6b1d34)",
+      away:   "radial-gradient(120% 80% at 10% 0%, #7fd3ff 0%, transparent 60%), radial-gradient(120% 80% at 100% 100%, #8e6cf0 0%, transparent 60%), linear-gradient(160deg, #4aa8ff, #5b3fd6)",
+      post:   "radial-gradient(120% 80% at 80% 10%, #ffe08a 0%, transparent 60%), linear-gradient(160deg, #f6c36b, #e0663a 70%, #9a3a2a)",
+      grow:   "radial-gradient(120% 80% at 20% 0%, #c8f59a 0%, transparent 60%), linear-gradient(160deg, #5cc87a, #2a8f6a 70%, #1d5a52)",
+      gift:   "radial-gradient(120% 80% at 50% 0%, #ffc2e2 0%, transparent 60%), linear-gradient(160deg, #ff8ac2, #9b5de5 80%)",
+      night:  "radial-gradient(120% 80% at 80% 0%, #6f6ee8 0%, transparent 60%), linear-gradient(170deg, #2a2458, #141235)",
+      feed:   "radial-gradient(120% 80% at 30% 10%, #ffd27a 0%, transparent 60%), linear-gradient(160deg, #ff9a52, #e0663a 70%, #b8461f)"
+    };
+    function greet() { var h = new Date().getHours(); return h < 5 ? "Hey night owl" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"; }
+    function ago(ms) {
+      var h = Math.round(ms / 3600000);
+      return h < 24 ? h + (h === 1 ? " hour" : " hours") : Math.round(h / 24) + (Math.round(h / 24) === 1 ? " day" : " days");
+    }
+    async function buildStory(p, awayMs) {
+      var out = [], e = api.world.extras(p), myName = api.myName(), who = api.others(p);
+      var pic = true;   // (the photo is taken when the slide shows, once the 3D pet has loaded)
+      out.push({ bg: BG.hello, pet: pic, h: greet() + (myName ? ", " + myName : "") + "!", p: p.name + " missed you. You were gone " + ago(awayMs) + ". Here's what happened 👀" });
+      // the diary: what others did since you left
+      var news = [];
+      try {
+        var days = await api.rpc("pet_diary", { p_pet: p.id }), since = Date.now() - awayMs - 86400000;
+        days.forEach(function (d) {
+          if (new Date(d.day + "T23:59:59").getTime() < since) return;
+          (d.feeds || []).forEach(function (f) { if (!f.me) news.push("🍎 " + f.who + " fed " + p.name); });
+          if (d.plays) news.push("🎮 " + d.plays + (d.plays === 1 ? " game" : " games") + " played");
+          if (d.went && api.world.places[d.went]) news.push(api.world.places[d.went].ic + " Went to the " + api.world.places[d.went].name);
+          if (d.back && api.world.places[d.back.place]) news.push("🧳 Came home with a souvenir");
+          if (d.bath) news.push("🛁 Had a bath");
+        });
+      } catch (er) {}
+      news = news.filter(function (x, i) { return news.indexOf(x) === i; }).slice(0, 6);
+      if (news.length) out.push({ bg: BG.away, big: "📬", h: "While you were away", chips: news });
+      // the streak
+      var both = who.filter(function (m) { return m.fed_today; }).map(function (m) { return m.name; });
+      out.push({ bg: BG.streak, num: p.streak, h: p.streak === 1 ? "day streak" : "day streak 🔥",
+        p: api.fullToday(p) ? "Today's done! Everyone fed " + p.name + "." :
+           both.length ? both.join(" and ") + " already fed " + p.name + " today. Your turn keeps it going!" :
+           api.iFed(p) ? "You fed " + p.name + " today. Waiting on " + who.map(function (m) { return m.name; }).join(" and ") + "." :
+           "Feed " + p.name + " today to keep it going." });
+      // a postcard waiting
+      if (e && e.trip && e.trip.back && !e.trip.opened) {
+        var pl = api.world.places[e.trip.place] || { name: "an adventure", ic: "🗺️" };
+        out.push({ bg: BG.post, big: "📮", h: p.name + " is back from the " + pl.name + "!", p: "There's a postcard and a souvenir waiting for you " + pl.ic, cta: ["📮 Open the postcard", function () { api.world.openPostcard(); }] });
+      } else if (e && e.trip && !e.trip.back) {
+        var pl2 = api.world.places[e.trip.place] || { name: "somewhere", ic: "🗺️" };
+        out.push({ bg: BG.night, big: pl2.ic, h: p.name + " is exploring the " + pl2.name, p: "Back in the morning with a postcard 💌" });
+      }
+      // growing up
+      if (e && e.next_stage_days) {
+        var left = e.next_stage_days - e.days, st = api.world.stages, next = st[Math.min(4, e.stage + 1)];
+        if (left > 0 && left <= 10) out.push({ bg: BG.grow, big: next.ic, h: left === 1 ? "1 more day to " + next.name + "!" : left + " more days to " + next.name, p: p.name + " is growing up. Every day fed counts 🌱" });
+      }
+      // the gift
+      if (api.dailyWaiting() > 0) out.push({ bg: BG.gift, big: "🎁", h: "Your daily gift is ready", p: "Open it for paws, and check today's 3 quests ✨", cta: ["🎁 Open my gift", function () { api.openDaily(); }] });
+      // the last one: the next thing to do
+      var last = out[out.length - 1];
+      if (!last.cta) {
+        if (!api.iFed(p) && p.status === "home" && !(e && e.trip && !e.trip.back)) out.push({ bg: BG.feed, pet: pic, h: "Snack time with " + p.name + "? 🍎", p: p.streak > 1 ? "One feed today keeps your " + p.streak + "-day streak going 🔥" : "A little snack and a cuddle 🧡", cta: ["🍎 Feed " + p.name, function () { api.openFeed(); }] });
+        else last.cta = ["Let's go! 🐾", null];
+      }
+      return out;
+    }
+    function ensureBox() {
+      if (box) return;
+      box = document.createElement("div"); box.className = "ux-story"; box.hidden = true;
+      box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "While you were away");
+      box.innerHTML = '<div class="ux-bg"></div><div class="ux-bars"></div><div class="ux-head"><img alt=""><b></b><small>now</small><button type="button" aria-label="Close">✕</button></div>' +
+        '<div class="ux-slide" aria-live="polite"></div><div class="ux-tapzones"><i data-go="-1"></i><i data-go="1"></i></div><div class="ux-foot"><button type="button" hidden></button></div>';
+      document.body.appendChild(box);
+      box.querySelector(".ux-head button").onclick = function (e) { e.stopPropagation(); closeStory(); };
+      var zones = box.querySelector(".ux-tapzones"), downAt = 0;
+      zones.addEventListener("pointerdown", function () { downAt = Date.now(); held = true; box.classList.add("paused"); clearTimeout(timer); });
+      zones.addEventListener("pointerup", function (e) {
+        held = false; box.classList.remove("paused");
+        if (Date.now() - downAt > 350) { resume(); return; }   // a hold: just pause and go on
+        var go = +(e.target.dataset.go || 1); show(at + go);
+      });
+      zones.addEventListener("pointercancel", function () { held = false; box.classList.remove("paused"); resume(); });
+      document.addEventListener("keydown", function (e) {
+        if (box.hidden) return;
+        if (e.key === "Escape") closeStory(); else if (e.key === "ArrowRight" || e.key === " ") show(at + 1); else if (e.key === "ArrowLeft") show(at - 1);
+      });
+    }
+    var left0 = 0, started = 0;
+    function resume() { clearTimeout(timer); timer = setTimeout(function () { show(at + 1); }, Math.max(400, left0 - 0)); }
+    function show(i) {
+      if (i < 0) i = 0;
+      if (i >= slides.length) { closeStory(); return; }
+      at = i; var s = slides[i], dur = s.cta ? 9000 : 5200;
+      box.querySelector(".ux-bg").style.background = s.bg;
+      box.querySelector(".ux-bars").innerHTML = slides.map(function (x, n) { return '<i class="' + (n < i ? "done" : n === i ? "now" : "") + '"><b></b></i>'; }).join("");
+      box.querySelector(".ux-bars .now b").style.setProperty("--dur", dur + "ms");
+      box.querySelector(".ux-bars").style.setProperty("--dur", dur + "ms");
+      var html = "";
+      if (s.pet) { var src = null; try { src = api.snap(512); } catch (er) {} if (src) { html += '<img class="ux-pet" alt="" src="' + src + '">'; box.querySelector(".ux-head img").src = src; } else html += '<div class="ux-big" aria-hidden="true">🐾</div>'; }
+      if (s.big) html += '<div class="ux-big" aria-hidden="true">' + s.big + "</div>";
+      if (s.num != null) html += '<div class="ux-num">' + s.num + "</div>";
+      html += "<h2>" + esc(s.h) + "</h2>";
+      if (s.p) html += "<p>" + esc(s.p) + "</p>";
+      if (s.chips) html += '<div class="ux-chips">' + s.chips.map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + "</div>";
+      var sl = box.querySelector(".ux-slide"); sl.innerHTML = html;
+      var fb = box.querySelector(".ux-foot button");
+      fb.hidden = !s.cta;
+      if (s.cta) { fb.textContent = s.cta[0]; fb.onclick = function () { var f = s.cta[1]; closeStory(); if (f) setTimeout(f, 250); }; }
+      if (s.num != null) setTimeout(function () { confetti(60, { x: innerWidth / 2, y: innerHeight * 0.4 }); }, 450);
+      api.sfx(i ? "pat" : "happy"); buzz(8);
+      clearTimeout(timer); left0 = dur; timer = setTimeout(function () { if (!held) show(at + 1); }, dur);
+    }
+    function closeStory() {
+      clearTimeout(timer); if (box) box.hidden = true; storyOn = false;
+      document.documentElement.style.overflow = "";
+      var p = api.pet(); if (p) lastStreak[p.id] = p.streak;
+      $("g-petbtn").classList.remove("ux-hasstory");
+      api.render();
+    }
+    async function openStory(p, awayMs) {
+      if (storyOn) return; storyOn = true;
+      ensureBox();
+      slides = await buildStory(p, awayMs);
+      if (!slides.length) { storyOn = false; return; }
+      box.querySelector(".ux-head img").removeAttribute("src");
+      box.querySelector(".ux-head b").textContent = p.name;
+      box.hidden = false; show(0);
+    }
+    function seenKey() { var m = api.me(); return SEEN_KEY + (m ? m.id : ""); }
+    function markSeen() { if (api.me() && !document.hidden) store(seenKey(), String(Date.now())); }
+    setInterval(markSeen, 60000);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { markSeen(); return; }
+      // back in the app: if it's been a while, tell the story (once the data has reloaded)
+      var last = +(store(seenKey()) || 0);
+      if (last && Date.now() - last > AWAY_MS) pendingAway = Date.now() - last;
+      markSeen();
+    });
+    var pendingAway = 0, firstData = true;
+    function onData() {
+      var p = api.pet(); if (!p || !api.me()) return;
+      if (firstData) {
+        firstData = false;
+        var last = +(store(seenKey()) || 0);
+        if (last && Date.now() - last > AWAY_MS) pendingAway = Date.now() - last;
+        markSeen();
+        lastStreak[p.id] = p.streak;
+      }
+      if (pendingAway && p.status === "home") {
+        var aw = pendingAway; pendingAway = 0;
+        $("g-petbtn").classList.add("ux-hasstory");
+        // wait until the home screen is clear (no how-to, no growing-up moment) before starting
+        var tries = 0;
+        (function go() {
+          if (api.homeClear() && api.ready() && !document.querySelector("#g-grow:not([hidden]), #g-post:not([hidden]), #g-howto:not([hidden]), #g-tour:not([hidden])")) openStory(api.pet(), aw);
+          else if (++tries < 40) setTimeout(go, 1500);
+        })();
+      }
+    }
+    function onRender(p) { if (!storyOn) checkStreak(p); placeBlob(); }
+
+    return { onData: onData, onRender: onRender, story: function (h) { var p = api.pet(); if (p) openStory(p, (h || 6) * 3600000); }, streak: function (a, b) { var p = api.pet(); if (p) streakMoment(p, a, b); }, confetti: confetti };
   }
 
   // ---------- Pet Streak (real version) ----------
@@ -9467,14 +10112,14 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
   (function () {
     var SB_URL = "https://klftxxfgvxqypgmmftwy.supabase.co";
     var SB_KEY = "sb_publishable_JW6pTMZRpqNfNuzEuMB6nQ_Wp8nGVGF";   // the public key: safe in the page
-    var world = null;   // the pet's world (world.js), set up once the 3D view is ready
+    var world = null, ux = null;   // the pet's world (world.js), set up once the 3D view is ready
     var JOIN_KEY = "petstreak.join", GIFT_KEY = "petstreak.gift", PET_KEY = "petstreak.pet", HINT_KEY = "petstreak.remhint";
 
     // ---------- New versions ----------
     // The phone keeps a saved copy of the app (sw.js), so after an update the first open can still be the old
     // version. Each build stamps the page and writes version.json with the same stamp; when they differ, a banner
     // offers the new version, and Update fetches it fresh (sw.js saves it) before reloading.
-    var APP_BUILD = "20261216061900";   // replaced by build_real.ps1
+    var APP_BUILD = "20261216151010";   // replaced by build_real.ps1
     function checkForUpdate() {
       if (APP_BUILD === "dev" || !navigator.onLine) return;
       fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
@@ -9708,6 +10353,7 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
       questSoon();   // (a feed, a game or a message may have finished a quest)
       prizeCheck(); noteVisit(); loadSale();
       if (world) world.refresh(pet(), opts && opts.quiet ? 60000 : 0);
+      if (ux) ux.onData();
     }
     // note that the player opened the app today (for the admin's "came back next day"); at most once an hour
     var visitNotedAt = 0;
@@ -16115,8 +16761,12 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
       var p = pet(), b = item(bathing && owned.bg_bath ? "bg_bath" : p ? dressView(p).backdrop : "mist") || { color: "#e6edf0" };
       // a scene background is drawn behind the (see-through) 3D view
       var scene = !!SCENE_DRAW[b.id];
-      renderer.setClearColor(new THREE.Color(b.color), scene ? 0 : 1);
-      stage.style.background = b.color;
+      // the plain default backdrop lets the living sky (v2.css) show through behind the pet
+      // (not at night: the fur's outer layer shows a pale outline against a dark sky, so night keeps the dimmed mist)
+      var sky = !scene && (!b.id || b.id === "mist") && dayPhase !== "night";
+      renderer.setClearColor(sky ? new THREE.Color(0, 0, 0) : new THREE.Color(b.color), scene || sky ? 0 : 1);
+      stage.style.background = sky ? "" : b.color;
+      stage.classList.toggle("ux-sky", sky);
       // light bouncing up off the floor takes on the room's colour
       if (key.parent) key.parent.children.forEach(function (o) { if (o.isHemisphereLight) o.groundColor.set(b.color).lerp(new THREE.Color(0xb9c7cc), 0.5); });
       setScene(scene ? b.id : null);
@@ -16161,6 +16811,7 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
       dayPhase = ph;
       sky.className = "pg-sky " + ph;
       document.documentElement.setAttribute("data-phase", ph);
+      if (loaded && typeof applyLook === "function") try { applyLook(); } catch (e) {}
       var l = LIGHT[ph];
       try {
         key.color.setHex(l[0]); key.userData.mul = l[1]; rim.userData.mul = l[2];
@@ -16296,6 +16947,7 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
       applyLook();
       if (!$("g-menu").hidden) renderMenu();
       if (!$("g-sheet").hidden) renderItems();
+      if (ux) ux.onRender(p);
     }
 
     // My pets: every pet you own or co-parent, with how it's doing today
@@ -16924,6 +17576,15 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
       foodIcon: function (id) { var f = FOODS.filter(function (x) { return x.id === id; })[0]; return f ? f.icon : ""; },
       openShare: function () { $("g-sharebtn").click(); }
     });
+    ux = setupUx({
+      $: $, esc: esc, rpc: rpc, pet: pet, me: function () { return me; }, world: world, sfx: sfx, playOnce: playOnce,
+      render: function () { render(); }, others: others, iFed: iFed, fullToday: fullToday, dailyWaiting: dailyWaiting, openDaily: openDaily,
+      ready: function () { try { return !!modelRoot && modelRoot.children.length > 0 && $("g-loading").hidden; } catch (e) { return false; } },
+      openFeed: function () { $("g-feed").click(); }, homeClear: function () { return world ? !!me && !!pet() && !$("g-top").hidden : false; },
+      snap: function (size) { var p = pet(); return snapPet(!!(p && p.hat), size); },
+      myName: function () { var n = profile && profile.display_name; return n && n !== "Player" && n.indexOf("@") < 0 ? n.split(" ")[0] : ""; }
+    });
+    if (/mock\.html/.test(location.pathname)) window.__uxObj = ux;   // (the test copy drives the stories and the streak moment)
 
     // ---------- Buttons ----------
     $("g-feed").addEventListener("click", function () {
