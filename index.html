@@ -3453,6 +3453,177 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
 /* bigger taps: the ranking card's challenge buttons and the room's people button */
 .pg-rankmini .pg-chalbtn { min-height: 36px; padding: 6px 10px; }
 .rm-pplbtn { min-height: 36px; padding: 4px 12px; }
+
+/* ---------- The pet's world (world.js): shelf, trips, postcards, growing up, finds, weather ---------- */
+.pw-shelf { left: 12px; top: calc(172px + env(safe-area-inset-top, 0px)); z-index: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: 6px 10px 8px; border: 0; border-radius: 14px; background: rgba(255,255,255,0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(20,35,43,0.12); color: #14232b; text-align: left; animation: pw-in 0.4s cubic-bezier(.2,1.4,.4,1); }
+.pw-shelf .pw-stage { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.01em; }
+.pw-shelf .pw-items { position: relative; display: flex; gap: 4px; padding: 0 4px 3px; font-size: 1.2rem; line-height: 1.2; }
+.pw-shelf .pw-items::after { content: ""; position: absolute; left: -2px; right: -2px; bottom: 0; height: 4px; border-radius: 3px; background: #b07a4a; box-shadow: 0 2px 0 #8c5c34; }
+.pw-shelf .pw-items i { font-style: normal; display: inline-block; animation: pw-bob 3.2s ease-in-out infinite; }
+.pw-shelf .pw-empty { font-size: 1.1rem; }
+.pw-shelf.hot { box-shadow: 0 0 0 2px #ffd27a, 0 4px 18px rgba(255,170,60,0.45); }
+.pw-shelf.hot .pw-stage::after { content: " · ✨"; }
+@keyframes pw-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes pw-in { from { transform: scale(0.6); opacity: 0; } }
+
+.pw-trip { left: 50%; top: 52%; transform: translate(-50%, -50%); z-index: 3; width: min(84%, 340px); padding: 18px 16px 14px; border-radius: 26px; text-align: center;
+  background: rgba(23,21,74,0.72); color: #fff; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 18px 40px rgba(10,8,40,0.35), inset 0 0 0 1px rgba(255,255,255,0.18);
+  display: flex; flex-direction: column; align-items: center; gap: 4px; animation: pw-in 0.5s cubic-bezier(.2,1.3,.4,1); }
+.pw-ring { --p: 0%; width: 118px; height: 118px; border-radius: 50%; margin-bottom: 8px; display: grid; place-items: center;
+  background: conic-gradient(#ffd27a var(--p), rgba(255,255,255,0.14) 0); box-shadow: 0 0 30px rgba(255,210,122,0.35); }
+.pw-ring span { width: 98px; height: 98px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #2a2770, #141238); display: grid; place-items: center; font-size: 2.8rem; animation: pw-bob 3s ease-in-out infinite; }
+.pw-trip b { font-family: var(--display); font-size: 1.15rem; line-height: 1.25; }
+.pw-trip small { color: #d9d3ff; font-size: 0.86rem; }
+.pw-trip em { font-style: normal; font-weight: 800; color: #ffd27a; font-size: 0.92rem; margin-top: 2px; }
+.pw-tripacts { display: flex; gap: 8px; margin-top: 10px; }
+.pw-tripacts .pg-btn { min-height: 40px; }
+.pw-tripacts .pg-btn:not(.pg-primary) { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.3); color: #fff; }
+
+.pw-envelope { left: 20%; top: 54%; transform: translateX(-50%); z-index: 4; border: 0; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  animation: pw-envin 0.8s cubic-bezier(.2,1.4,.4,1) both, pw-wiggle 1.6s ease-in-out 1s infinite; }
+.pw-envelope small { font-weight: 800; font-size: 0.85rem; color: #fff; background: rgba(20,35,43,0.7); padding: 3px 10px; border-radius: 99px; }
+.pw-env { position: relative; display: block; width: 92px; height: 62px; border-radius: 8px; background: #f6e7cf; box-shadow: 0 14px 24px -8px rgba(0,0,0,0.4); overflow: hidden; }
+.pw-env .flap { position: absolute; left: 0; right: 0; top: 0; height: 37px; background: #ecd6b3; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.pw-env .seal { position: absolute; left: 50%; top: 30px; transform: translate(-50%, -50%); width: 26px; height: 26px; border-radius: 50%; font-style: normal; font-size: 0.75rem;
+  display: grid; place-items: center; background: radial-gradient(circle at 35% 35%, #ff7b7b, #c0262d); box-shadow: 0 2px 4px rgba(0,0,0,0.25); }
+@keyframes pw-envin { from { transform: translateX(-50%) scale(0.2) rotate(-20deg); opacity: 0; } }
+@keyframes pw-wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -4deg; } 75% { rotate: 4deg; } }
+
+.pw-find { z-index: 3; border: 0; background: none; padding: 6px; font-size: 2rem; line-height: 1; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.25));
+  animation: pw-in 0.5s cubic-bezier(.2,1.6,.4,1), pw-bob 1.4s ease-in-out infinite; }
+.pw-find::after { content: "✨"; position: absolute; right: -4px; top: -6px; font-size: 0.9rem; animation: pw-twinkle 1.2s ease-in-out infinite; }
+@keyframes pw-twinkle { 50% { opacity: 0.2; transform: scale(0.6); } }
+
+.pw-post { inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px;
+  background: radial-gradient(120% 90% at 50% 40%, rgba(40,30,90,0.55), rgba(12,10,40,0.88)); animation: pw-fade 0.3s; }
+@keyframes pw-fade { from { opacity: 0; } }
+.pw-bigenv { position: relative; width: 240px; height: 156px; transform: rotate(-4deg); transition: transform 0.5s, opacity 0.4s; animation: pw-envin2 0.6s cubic-bezier(.2,1.4,.4,1); }
+@keyframes pw-envin2 { from { transform: scale(0.3) rotate(-14deg); opacity: 0; } }
+.pw-bigenv i { position: absolute; font-style: normal; }
+.pw-bigenv .body { inset: 0; border-radius: 10px; background: #f6e7cf; box-shadow: 0 20px 30px -10px rgba(0,0,0,0.45); }
+.pw-bigenv .flap { left: 0; right: 0; top: 0; height: 94px; background: #ecd6b3; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform 0.5s; }
+.pw-bigenv .seal { left: 50%; top: 74px; transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 1.2rem;
+  background: radial-gradient(circle at 35% 35%, #ff7b7b, #c0262d); box-shadow: 0 3px 6px rgba(0,0,0,0.25); transition: opacity 0.3s; }
+.pw-post.env .pw-bigenv { animation: pw-envin2 0.6s cubic-bezier(.2,1.4,.4,1), pw-wiggle 1.2s ease-in-out 0.6s infinite; }
+.pw-post.open .pw-bigenv .flap { transform: rotateX(180deg); }
+.pw-post.open .pw-bigenv .seal { opacity: 0; }
+.pw-post.card .pw-bigenv { display: none; }
+.pw-card { position: relative; width: min(88vw, 340px); padding: 12px 12px 14px; border-radius: 6px; background: #fffdf7; color: #1d1a2e; transform: rotate(-2.5deg);
+  box-shadow: 0 30px 50px -12px rgba(0,0,0,0.55); animation: pw-cardin 0.8s cubic-bezier(.2,1.3,.4,1); }
+@keyframes pw-cardin { from { transform: translateY(90px) rotate(10deg) scale(0.5); opacity: 0; } }
+.pw-postpic { display: block; width: 100%; height: auto; border-radius: 3px; }
+.pw-stamp { position: absolute; right: 18px; top: 18px; z-index: 1; width: 46px; height: 54px; display: grid; place-items: center; font-size: 1.5rem; background: #fff;
+  border: 2px dashed #c9a; border-radius: 4px; transform: rotate(8deg); box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+.pw-mark { position: absolute; right: 54px; top: 50px; z-index: 1; padding: 6px 8px; border: 2px solid rgba(120,60,140,0.55); border-radius: 50%; color: rgba(120,60,140,0.7);
+  font-size: 0.62rem; font-weight: 800; transform: rotate(-14deg); letter-spacing: 0.05em; }
+.pw-postwhere { display: block; margin-top: 8px; color: #8a7d6d; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+.pw-hand { margin: 4px 0 0; font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", "Chalkboard SE", cursive; font-size: 1.08rem; line-height: 1.3; }
+.pw-sign { text-align: right; color: #6a4fb3; }
+.pw-souv { display: flex; align-items: center; gap: 12px; width: min(88vw, 340px); padding: 12px 14px; border-radius: 20px; background: rgba(255,255,255,0.95); color: #14232b;
+  box-shadow: 0 12px 30px -8px rgba(0,0,0,0.4); animation: pw-cardin 0.6s cubic-bezier(.2,1.3,.4,1); box-sizing: border-box; }
+.pw-souv .ic { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-size: 1.8rem; background: linear-gradient(160deg, #c5f3ff, #7fd0ff); }
+.pw-souv b { display: block; font-size: 1rem; }
+.pw-souv small { color: #55666e; font-size: 0.82rem; }
+.pw-rare, .pw-new { display: inline-block; vertical-align: 2px; margin-left: 4px; padding: 1px 8px; border-radius: 99px; font-size: 0.68rem; font-weight: 800; }
+.pw-rare { color: #7a3ccf; background: #efe4ff; }
+.pw-new { color: #fff; background: #f27a3a; }
+.pw-postacts { display: flex; gap: 10px; width: min(88vw, 340px); }
+.pw-postacts .pg-btn { flex: 1; min-height: 46px; }
+.pw-postacts .pg-btn[hidden] { display: none; }
+
+.pw-grow { inset: 0; z-index: 30; overflow: hidden; pointer-events: auto;
+  background: linear-gradient(180deg, rgba(18,13,46,0) 62%, rgba(18,13,46,0.92) 80%), radial-gradient(70% 45% at 50% 52%, rgba(40,26,90,0) 0%, rgba(40,26,90,0.35) 55%, rgba(18,13,46,0.85) 100%); animation: pw-fade 0.5s; }
+.pw-rays { position: absolute; left: 50%; top: 55%; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%; opacity: 0; transition: opacity 1s;
+  background: repeating-conic-gradient(from 0deg, rgba(255,214,140,0.22) 0deg 8deg, transparent 8deg 22deg); animation: pw-spin 18s linear infinite;
+  -webkit-mask: radial-gradient(circle, #000 18%, transparent 62%); mask: radial-gradient(circle, #000 18%, transparent 62%); pointer-events: none; mix-blend-mode: screen; }
+.pw-halo { position: absolute; left: 50%; top: 55%; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; opacity: 0.2; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(255,225,150,0.75), rgba(255,180,90,0.25) 45%, transparent 70%); transition: opacity 0.8s; }
+.pw-grow.go .pw-rays, .pw-grow.done .pw-rays { opacity: 1; }
+.pw-grow.go .pw-halo { opacity: 1; animation: pw-pulse 1.1s ease-in-out infinite; }
+@keyframes pw-spin { to { transform: rotate(360deg); } }
+@keyframes pw-pulse { 50% { transform: scale(1.15); } }
+.pw-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.pw-flash.on { animation: pw-flash 1.1s ease-out; }
+@keyframes pw-flash { 15% { opacity: 1; } 100% { opacity: 0; } }
+.pw-growtitle { position: absolute; left: 0; right: 0; top: calc(64px + env(safe-area-inset-top, 0px)); text-align: center; color: #fff; padding: 0 16px; }
+.pw-growtitle small { display: block; color: #e3dbff; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.03em; }
+.pw-growtitle b { display: block; margin-top: 4px; font-family: var(--display); font-size: 1.9rem; line-height: 1.15; text-shadow: 0 4px 20px rgba(255,200,120,0.55); }
+.pw-grow.done .pw-growtitle b { animation: pw-pop 0.6s cubic-bezier(.2,1.6,.4,1); }
+@keyframes pw-pop { from { transform: scale(0.5); opacity: 0; } }
+.pw-growbottom { position: absolute; left: 16px; right: 16px; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.pw-unlocks { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; opacity: 0; transform: translateY(14px); transition: all 0.5s 0.5s; }
+.pw-grow.done .pw-unlocks { opacity: 1; transform: none; }
+.pw-unlocks span { padding: 7px 11px; border-radius: 12px; color: #fff; font-size: 0.82rem; font-weight: 700; background: rgba(255,255,255,0.16); backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25); }
+.pw-grow .pw-wide { width: 100%; max-width: 360px; }
+.pw-grow .pw-postacts .pg-btn:not(.pg-primary) { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.3); color: #fff; }
+
+.pw-track { position: relative; display: flex; justify-content: space-between; padding-top: 2px; }
+.pw-track span { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; width: 56px; color: #8796a0; font-size: 0.7rem; font-weight: 700; }
+.pw-track i { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 1.1rem; background: #e9eff2; filter: grayscale(1); opacity: 0.6; box-shadow: inset 0 0 0 2px #d6e0e4; }
+.pw-track .have i { filter: none; opacity: 1; background: #fff4dc; box-shadow: inset 0 0 0 2px #ffd27a; }
+.pw-track .have { color: #14232b; }
+.pw-track .cur i { box-shadow: inset 0 0 0 3px #f29a3a, 0 0 14px rgba(255,190,90,0.6); transform: scale(1.12); }
+.pw-track > b { position: absolute; left: 28px; top: 21px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #ffd27a, #ff9a5b); z-index: 0; max-width: calc(100% - 56px); }
+.pw-track::before { content: ""; position: absolute; left: 28px; right: 28px; top: 21px; height: 4px; border-radius: 2px; background: #e3eaed; }
+.pw-growtrack { width: 100%; max-width: 360px; }
+.pw-growtrack::before { background: rgba(255,255,255,0.15); }
+.pw-growtrack span { color: #b9b0e8; }
+.pw-growtrack .have { color: #fff; }
+.pw-growtrack i { background: rgba(255,255,255,0.1); box-shadow: inset 0 0 0 2px rgba(255,255,255,0.18); }
+.pw-growtrack .have i { background: rgba(255,214,140,0.25); }
+
+.pw-world { z-index: 9; max-height: 82%; }
+.pw-growcard { padding: 12px; border-radius: 16px; background: linear-gradient(160deg, #fff8ec, #ffeede); box-shadow: inset 0 0 0 1px #f3dcc0; }
+.pw-growtop { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.pw-growic { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 1.5rem; background: #fff; box-shadow: 0 2px 8px rgba(200,120,40,0.25); }
+.pw-growtop b { display: block; font-size: 1rem; }
+.pw-growtop small { display: block; color: #6d5a48; font-size: 0.82rem; }
+.pw-tabs { display: flex; gap: 6px; margin: 12px 0 10px; padding: 4px; border-radius: 14px; background: #e9eff2; }
+.pw-tabs button { flex: 1; min-width: 0; border: 0; border-radius: 11px; padding: 9px 2px; background: none; font-weight: 800; font-size: clamp(0.74rem, 3.4vw, 0.86rem); color: #55666e; white-space: nowrap; }
+.pw-tabs button[aria-selected="true"] { background: #fff; color: #14232b; box-shadow: 0 2px 6px rgba(20,35,43,0.12); }
+.pw-intro { margin: 2px 0 10px; color: #55666e; font-size: 0.9rem; line-height: 1.4; }
+.pw-places { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+.pw-place { position: relative; height: 84px; border: 0; border-radius: 18px; padding: 10px; text-align: left; overflow: hidden; transition: transform 0.15s, box-shadow 0.2s; }
+.pw-place b { position: relative; display: block; font-size: 0.92rem; text-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+.pw-place small { position: relative; font-size: 0.72rem; font-weight: 700; opacity: 0.92; }
+.pw-place i { position: absolute; right: 8px; bottom: 4px; font-style: normal; font-size: 1.9rem; }
+.pw-place.on { box-shadow: inset 0 0 0 3px #fff, 0 0 0 2px var(--brand), 0 8px 20px -6px rgba(0,0,0,0.4); transform: scale(1.03); }
+.pw-place.locked { filter: grayscale(0.85) brightness(0.9); opacity: 0.7; }
+.pw-place:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.pw-wide { width: 100%; min-height: 48px; font-size: 1rem; }
+.pw-go:disabled { opacity: 0.5; }
+.pw-tripstate { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; padding: 14px 8px 16px; }
+.pw-tripstate .ic { font-size: 2.6rem; animation: pw-bob 3s ease-in-out infinite; }
+.pw-tripstate b { font-size: 1.05rem; }
+.pw-tripstate small { color: #55666e; font-size: 0.88rem; line-height: 1.4; }
+.pw-set { margin-bottom: 12px; }
+.pw-set h3 { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 6px; font-size: 0.95rem; }
+.pw-set h3 small { color: #55666e; font-size: 0.8rem; }
+.pw-set.done h3 small { color: #c07a10; font-weight: 800; }
+.pw-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.pw-slots span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 78px; padding: 6px 4px; border-radius: 12px; text-align: center;
+  background: #eef2f4; color: #a9b6bc; box-shadow: inset 0 0 0 1.5px #dde5e8; }
+.pw-slots i { font-style: normal; font-size: 1.6rem; line-height: 1.1; }
+.pw-slots small { font-size: 0.66rem; font-weight: 700; line-height: 1.15; }
+.pw-slots .got { background: #fff; color: #14232b; box-shadow: 0 3px 8px -3px rgba(20,35,43,0.25), inset 0 0 0 1.5px #e6edf0; }
+.pw-slots .got.rare { background: linear-gradient(160deg, #fff, #f3eaff); box-shadow: 0 3px 8px -3px rgba(122,60,207,0.35), inset 0 0 0 1.5px #d8c3ff; }
+.pw-set.done .pw-slots .got { box-shadow: 0 3px 10px -3px rgba(220,150,20,0.45), inset 0 0 0 2px #ffd27a; }
+.pw-diary { display: flex; flex-direction: column; gap: 10px; }
+.pw-page { padding: 10px 14px 12px; border-radius: 14px; background: #fffdf6; box-shadow: 0 3px 10px -5px rgba(80,60,20,0.35), inset 0 0 0 1px #f0e6cf;
+  background-image: repeating-linear-gradient(180deg, transparent 0 25px, rgba(120,150,200,0.14) 25px 26px); }
+.pw-page small { color: #9a8b78; font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+.pw-page p { margin: 3px 0 0; font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", "Chalkboard SE", cursive; font-size: 1rem; line-height: 26px; color: #2d2440; }
+
+.pw-weather { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pw-weather[hidden] { display: none; }
+:root.pw-rainy .pg-sky { filter: saturate(0.7) brightness(0.88); }
+.pw-fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
+@media (prefers-reduced-motion: reduce) { .pw-rays, .pw-shelf .pw-items i, .pw-find, .pw-envelope { animation: none !important; } }
+
+.pw-post [hidden], .pw-grow [hidden], .pw-world [hidden], .pw-trip [hidden] { display: none !important; }
+.pw-souv small { display: block; white-space: normal; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <link rel="manifest" href="manifest.json">
@@ -3523,6 +3694,42 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
       <h2 id="g-awaytitle">Mochi ran away</h2>
       <p id="g-awaytext">They're at the sanctuary.</p>
       <button type="button" class="pg-feed pg-rescue" id="g-rescuebtn">🐾 Rescue for 100 paws</button>
+    </div>
+    <!-- the pet's world (world.js): the shelf with its stage and souvenirs, away on a trip, the envelope, finds -->
+    <button type="button" class="pg pw-shelf" id="g-shelf" hidden><span class="pw-stage" id="g-shelfstage">🌱 Cub</span><span class="pw-items" id="g-shelfitems"></span></button>
+    <div class="pg pw-trip" id="g-trip" hidden>
+      <div class="pw-ring" id="g-tripring"><span id="g-tripic">🏖️</span></div>
+      <b id="g-triptitle">Mochi is exploring</b>
+      <small id="g-tripsub"></small>
+      <em id="g-tripleft"></em>
+      <div class="pw-tripacts"><button type="button" class="pg-btn pg-primary" id="g-tripcall" hidden>🏡 Call home</button><button type="button" class="pg-btn" id="g-tripmore">🧳 Souvenirs</button></div>
+    </div>
+    <button type="button" class="pg pw-envelope" id="g-envelope" hidden aria-label="A postcard! Tap to open it"><span class="pw-env"><i class="flap"></i><i class="seal">🐾</i></span><small>Tap to open</small></button>
+    <button type="button" class="pg pw-find" id="g-find" hidden></button>
+    <!-- a postcard: the envelope opens, then the card and the souvenir -->
+    <div class="pg pw-post" id="g-post" hidden role="dialog" aria-label="Postcard">
+      <div class="pw-bigenv" aria-hidden="true"><i class="body"></i><i class="flap"></i><i class="seal">🐾</i></div>
+      <div class="pw-card" id="g-postcard" hidden>
+        <span class="pw-stamp" id="g-poststamp">🏖️</span><span class="pw-mark" id="g-postmark"></span>
+        <div id="g-postpic"></div>
+        <small class="pw-postwhere" id="g-postplace"></small>
+        <p class="pw-hand" id="g-postnote"></p>
+        <p class="pw-hand pw-sign" id="g-postsign"></p>
+      </div>
+      <div class="pw-souv" id="g-postsouv" hidden><span class="ic" id="g-souvic">💎</span><span class="pg-grow"><b id="g-souvname"></b><small id="g-souvsub"></small></span></div>
+      <div class="pw-postacts" id="g-postacts" hidden><button type="button" class="pg-btn" id="g-postalbum">🧳 Souvenirs</button><button type="button" class="pg-btn pg-primary" id="g-postok">Lovely! 💛</button></div>
+    </div>
+    <!-- growing up: the big moment when the pet reaches a new stage -->
+    <div class="pg pw-grow" id="g-grow" hidden role="dialog" aria-label="Growing up">
+      <i class="pw-rays" aria-hidden="true"></i><i class="pw-halo" aria-hidden="true"></i>
+      <div class="pw-growtitle"><small id="g-growsmall"></small><b id="g-growbig"></b></div>
+      <div class="pw-growbottom">
+        <div class="pw-track pw-growtrack" id="g-growtrack"></div>
+        <div class="pw-unlocks" id="g-growunlocks"></div>
+        <button type="button" class="pg-btn pg-primary pw-wide" id="g-growgo">✨ Tap to see it grow</button>
+        <div class="pw-postacts"><button type="button" class="pg-btn" id="g-growshare" hidden>📸 Share</button><button type="button" class="pg-btn pg-primary" id="g-growok" hidden>Yay! 🎉</button></div>
+      </div>
+      <i class="pw-flash" id="g-growflash" aria-hidden="true"></i>
     </div>
     <div class="pg pg-msg" id="g-msg" role="status" aria-live="polite"></div>
     <div class="pg pg-card pg-update" id="g-update" role="status" hidden>
@@ -3966,6 +4173,17 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
       <ul class="pg-seeklist" id="g-seekasks"></ul>
       <h3 class="pg-seekhead">Pets looking for a co-parent</h3>
       <ul class="pg-seeklist" id="g-seeklist"></ul>
+    </div>
+    <!-- the pet's world: growing up, trips, souvenirs and the diary (world.js) -->
+    <div class="pg pg-card pg-sheet pw-world" id="g-world" hidden role="dialog" aria-labelledby="g-worldtitle">
+      <h2><span id="g-worldtitle">Mochi's world</span> <button type="button" class="pg-x" id="g-worldclose" aria-label="Close">✕</button></h2>
+      <div class="pw-growcard" id="g-growcard"></div>
+      <div class="pw-tabs" id="g-worldtabs" role="tablist">
+        <button type="button" role="tab" data-t="trip">🗺️ Adventures</button><button type="button" role="tab" data-t="souv">🧳 Souvenirs</button><button type="button" role="tab" data-t="diary">📔 Diary</button>
+      </div>
+      <div id="g-wt-trip"></div>
+      <div id="g-wt-souv" hidden></div>
+      <div id="g-wt-diary" class="pw-diary" hidden></div>
     </div>
     <!-- Daily: the gift box and today's quests -->
     <div class="pg pg-card pg-sheet pg-dailysheet" id="g-daily" hidden>
@@ -8629,6 +8847,600 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
     };
   }
 
+  // ---------- The pet's world: adventures and postcards, growing up, the shelf, finds, weather and the diary ----------
+  // The server keeps the rules (supabase/update_078.sql): trips, souvenirs, stages and finds. This file draws it all.
+  // real.js calls setupWorld() once with what it needs, and uses what comes back: refresh() after loading,
+  // nextCard() for the card above the buttons, motion() for the 3D pet's size and walk, away() while it travels.
+  function setupWorld(api) {
+    var $ = api.$, esc = api.esc;
+    var PLACES = {
+      beach:  { name: "Moonlit Beach",    ic: "🏖️", grad: "linear-gradient(160deg,#ffb199,#ff6a88 45%,#3a7bd5)", ink: "#fff",
+                notes: ["The waves were sooo loud! I found this for you 🌊", "I built a sandcastle and a crab moved in 🦀", "The moon made a silver path on the sea ✨", "I dipped my toes in. COLD. Worth it 🌊"] },
+      bamboo: { name: "Bamboo Forest",    ic: "🎋", grad: "linear-gradient(160deg,#a8e063,#3f8f2a)", ink: "#fff",
+                notes: ["So many snacks here! I only ate a few (a lot) 🎋", "Fireflies followed me all night ✨", "I napped in a bamboo hammock 💤", "A wise old panda said hi 🐼"] },
+      market: { name: "Lantern Market",   ic: "🏮", grad: "linear-gradient(160deg,#f7b733,#c0392b 60%,#3b1c5a)", ink: "#fff",
+                notes: ["Lanterns everywhere! It was like walking in stars 🏮", "I tried a dumpling. Then six more 🥟", "A kind old lady gave me this for free 💝", "I danced with a dragon puppet! 🐉"] },
+      snow:   { name: "Snowy Peaks",      ic: "🏔️", grad: "linear-gradient(160deg,#e0eafc,#8eaedc)", ink: "#1c2a4a",
+                notes: ["I made a snow panda. It looks like me ⛄", "I slid down a whole mountain on my tummy! 🛷", "The stars up here are SO close ✨", "My paws were cold but my heart was warm 💛"] },
+      stars:  { name: "Starlight Island", ic: "🌌", grad: "linear-gradient(160deg,#3a2a7a,#121246 55%,#05051a)", ink: "#fff",
+                notes: ["I caught a falling star. Well, almost 🌠", "The sea glowed blue when I touched it 🌊✨", "I counted 1000 stars. Then lost count 🌟", "I think the moon winked at me 🌙"] }
+    };
+    var ORDER = ["beach", "bamboo", "market", "snow", "stars"];
+    var SOUV = {
+      beach_shell: ["🐚", "Spiral shell"], beach_star: ["⭐", "Sea star"], beach_crab: ["🦀", "Crab pebble"], beach_glass: ["💎", "Sea-glass heart"],
+      bamboo_shoot: ["🌱", "Fresh shoot"], bamboo_leaf: ["🍃", "Lucky leaf"], bamboo_jar: ["🍯", "Pot of honey"], bamboo_fly: ["✨", "Firefly lantern"],
+      market_bell: ["🔔", "Tiny bell"], market_fan: ["🎐", "Wind chime"], market_kite: ["🪁", "Dragon kite"], market_lantern: ["🏮", "Golden lantern"],
+      snow_globe: ["🔮", "Snow globe"], snow_mitten: ["🧤", "Little mitten"], snow_cocoa: ["☕", "Cocoa mug"], snow_crystal: ["❄️", "Ice crystal"],
+      stars_rock: ["🌑", "Moon rock"], stars_comet: ["☄️", "Comet tail"], stars_map: ["🗺️", "Star map"], stars_moon: ["🌙", "Pocket moon"]
+    };
+    var SETS = { beach: ["beach_shell", "beach_star", "beach_crab", "beach_glass"], bamboo: ["bamboo_shoot", "bamboo_leaf", "bamboo_jar", "bamboo_fly"],
+                 market: ["market_bell", "market_fan", "market_kite", "market_lantern"], snow: ["snow_globe", "snow_mitten", "snow_cocoa", "snow_crystal"],
+                 stars: ["stars_rock", "stars_comet", "stars_map", "stars_moon"] };
+    var STAGES = [{ name: "Baby", ic: "🍼", days: 0, scale: 0.8 }, { name: "Cub", ic: "🌱", days: 3, scale: 0.87 }, { name: "Young", ic: "🌿", days: 10, scale: 0.94 },
+                  { name: "Grown", ic: "🌳", days: 30, scale: 1 }, { name: "Legend", ic: "👑", days: 100, scale: 1 }];
+    var UNLOCKS = [[], ["🎋 Bamboo Forest trips", "📏 A little bigger"], ["🏮 Lantern Market trips", "📏 Bigger again"],
+                   ["🏔️ Snowy Peaks trips", "🐾 All grown up"], ["🌌 Starlight Island trips", "👑 Legend of Pet Streak"]];
+    var FINDS = [["🍄", "a lucky mushroom"], ["🌰", "a shiny acorn"], ["🍀", "a four-leaf clover"], ["🐚", "a pretty shell"], ["🪶", "a soft feather"], ["🌸", "a blossom"]];
+
+    var ext = {}, loading = {}, picked = null, tab = "trip";
+    function me() { return api.me(); }
+    function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+    function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+    function E(p) { return p && ext[p.id]; }
+    function trip(p) { var e = E(p); return e && e.trip; }
+    function away(p) { var t = trip(p); return !!(t && !t.back); }
+    function postcard(p) { var t = trip(p); return !!(t && t.back && !t.opened); }
+    function timeText(iso) { return new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
+    function whenBack(iso) {
+      var d = new Date(iso), now = new Date(), tom = new Date(now); tom.setDate(now.getDate() + 1);
+      var day = d.toDateString() === now.toDateString() ? "today" : d.toDateString() === tom.toDateString() ? "tomorrow" : d.toLocaleDateString([], { weekday: "long" });
+      return day + " at " + timeText(iso);
+    }
+    function leftText(ms) {
+      var m = Math.max(1, Math.round(ms / 60000)), h = Math.floor(m / 60);
+      return h ? h + "h " + (m % 60) + "m" : m + "m";
+    }
+
+    // ---------- loading ----------
+    var tried = {};
+    async function refresh(p, maxAge) {
+      p = p || api.pet(); if (!p || !me()) return;
+      if (maxAge && E(p) && Date.now() - E(p).at < maxAge) return;
+      if (loading[p.id]) return loading[p.id];
+      tried[p.id] = Date.now();
+      loading[p.id] = (async function () {
+        try {
+          var e = await api.rpc("pet_extras", { p_pet: p.id });
+          var was = ext[p.id];
+          ext[p.id] = e; e.at = Date.now();
+          seenStage(p, e);
+          if (was && was.trip && !was.trip.back && e.trip && e.trip.back) arriveFor = e.trip.id;   // it came home while we watched
+          scheduleBack(p, e);
+          api.render();
+          if (!$("g-world").hidden && api.pet() === p) drawWorld();
+        } catch (er) { /* the rest of the app works without it */ }
+        finally { loading[p.id] = null; }
+      })();
+      return loading[p.id];
+    }
+    var backT = null;
+    function scheduleBack(p, e) {
+      clearTimeout(backT);
+      if (!e.trip || e.trip.back) return;
+      var ms = new Date(e.trip.back_at) - Date.now();
+      if (ms < 6 * 3600000) backT = setTimeout(function () { refresh(p); }, Math.max(1000, ms + 1500));
+    }
+
+    // ---------- growing up: the size the 3D pet is drawn at, and the big moment ----------
+    var shown = {};   // pet id -> the stage shown so far on this phone (the ceremony moves it on)
+    function stageKey(p) { return "petstreak.stage." + p.id + "." + (me() ? me().id : ""); }
+    function seenStage(p, e) {
+      if (shown[p.id] !== undefined) return;
+      var s = store(stageKey(p));
+      if (s === null || s === undefined) {
+        // first time with this feature: a brand-new pet starts quietly; an older one gets its moment
+        s = e.stage > 0 ? e.stage - 1 : 0;
+        if (e.stage === 0) store(stageKey(p), "0");
+      }
+      shown[p.id] = Math.min(+s, e.stage);
+    }
+    function growPending(p) { var e = E(p); return !!(e && shown[p.id] !== undefined && shown[p.id] < e.stage); }
+    var scaleNow = {}, walk = { x: 0, s: 1, t0: 0, kind: "" }, arriveFor = null;
+    // what real.js's frame() applies to the 3D pet: its size for the stage, and the walk off / walk home
+    function motion(p, dt) {
+      if (!p) return { s: 1, x: 0 };
+      var e = E(p), st = e && shown[p.id] !== undefined ? shown[p.id] : e ? e.stage : 3;
+      var target = STAGES[Math.max(0, Math.min(4, st))].scale;
+      var cur = scaleNow[p.id] === undefined ? target : scaleNow[p.id];
+      if (growAnim && growAnim.id === p.id) {
+        var k = Math.min(1, (performance.now() - growAnim.t0) / 1400), ov = Math.sin(k * Math.PI) * 0.12 * (1 - k);
+        cur = growAnim.from + (growAnim.to - growAnim.from) * (1 - Math.pow(1 - k, 3)) + ov;
+        if (k >= 1) { growAnim = null; cur = target; }
+      } else cur += (target - cur) * Math.min(1, dt * 4);
+      scaleNow[p.id] = cur;
+      var x = 0, s = 1;
+      if (walk.kind) {
+        var w = Math.min(1, (performance.now() - walk.t0) / (walk.kind === "off" ? 1700 : 1500));
+        if (walk.kind === "off") { var q = w * w; x = 1.9 * q; s = 1 - 0.45 * q; if (w >= 1) { walk.kind = ""; walk.done = true; } }
+        else { var r = 1 - Math.pow(1 - w, 3); x = -1.9 * (1 - r); s = 0.6 + 0.4 * r + Math.sin(w * Math.PI) * 0.05; if (w >= 1) walk.kind = ""; }
+      }
+      return { s: cur * s, x: x };
+    }
+    // the pet is drawn while it's home (or still walking off)
+    function hidePet(p) { return away(p) && walk.kind !== "off"; }
+
+    // ---------- the card above the buttons ----------
+    function nextCard(p) {
+      var e = E(p); if (!e || !p || p.status !== "home") return null;
+      var t = e.trip;
+      if (t && t.back && !t.opened) return ["📮", p.name + " is home with a postcard!", "From the " + PLACES[t.place].name + ". Open it for paws", "Open", openPostcard];
+      if (t && !t.back) return ["🎒", p.name + " is at the " + PLACES[t.place].name, (t.can_call ? "It's a new day: call " + p.name + " home" : "Back " + whenBack(t.back_at)), t.can_call ? "Call home" : "See", t.can_call ? callHome : function () { openWorld("trip"); }];
+      if (e.can_send) return ["🗺️", "Send " + p.name + " on an adventure", "Back tomorrow with a postcard and a souvenir", "Plan", function () { openWorld("trip"); }];
+      return null;
+    }
+    // high priority (shown before feeding): a postcard waiting, or away (feeding waits until it's home)
+    function urgentCard(p) { var c = nextCard(p); return c && (c[0] === "📮" || c[0] === "🎒") ? c : null; }
+
+    // ---------- the shelf on the home screen: the stage and the newest souvenirs ----------
+    function drawShelf(p) {
+      var el = $("g-shelf"), e = E(p);
+      var show = !!(e && p && p.status === "home" && api.homeClear() && !api.inBath());
+      el.hidden = !show; if (!show) return;
+      var st = STAGES[shown[p.id] !== undefined ? shown[p.id] : e.stage];
+      $("g-shelfstage").textContent = st.ic + " " + st.name;
+      var items = (e.souvenirs || []).slice(-3).map(function (s) { return SOUV[s.k] ? SOUV[s.k][0] : "🎁"; });
+      $("g-shelfitems").innerHTML = items.length ? items.map(function (i, n) { return '<i style="animation-delay:' + (n * 0.25) + 's">' + i + "</i>"; }).join("") : '<i class="pw-empty">🎒</i>';
+      el.classList.toggle("hot", !!(e.can_send || postcard(p)));
+      el.setAttribute("aria-label", p.name + " is a " + st.name + ". Adventures, souvenirs and diary");
+    }
+
+    // ---------- away on a trip: the home shows where it went ----------
+    function drawAway(p) {
+      var box = $("g-trip"), t = trip(p), show = !!(t && !t.back && p.status === "home" && !walk.kind && api.homeClear());
+      box.hidden = !show; if (!show) return;
+      var pl = PLACES[t.place], total = new Date(t.back_at) - new Date(t.sent_at), done = Math.max(0, Math.min(1, (Date.now() - new Date(t.sent_at)) / total));
+      $("g-tripring").style.setProperty("--p", (done * 100).toFixed(1) + "%");
+      $("g-tripic").textContent = pl.ic;
+      $("g-triptitle").textContent = p.name + " is exploring the " + pl.name;
+      $("g-tripsub").textContent = (t.by_me ? "You sent " + p.name : t.by + " sent " + p.name) + " · back " + whenBack(t.back_at);
+      $("g-tripleft").textContent = t.can_call ? "It's a new day" : leftText(new Date(t.back_at) - Date.now()) + " to go";
+      $("g-tripcall").hidden = !t.can_call;
+      $("g-tripcall").textContent = "🏡 Call " + p.name + " home";
+    }
+    async function callHome() {
+      var p = api.pet(); if (!p) return;
+      try { await api.rpc("trip_home", { p_pet: p.id }); arriveFor = trip(p) && trip(p).id; await refresh(p); }
+      catch (e) { api.say(api.friendly(e.message)); }
+    }
+
+    // ---------- the envelope: it pops up once the pet is home with a postcard ----------
+    function drawEnvelope(p) {
+      var show = !!(p && postcard(p) && api.homeClear() && !walk.kind && !api.inBath() && $("g-post").hidden && !growPending(p));
+      var el = $("g-envelope"); if (el.hidden === show) el.hidden = !show;
+      if (show && arriveFor === trip(p).id) {
+        // it walks home first: a hop in from the side
+        arriveFor = null; walk = { kind: "on", t0: performance.now(), x: 0, s: 1 };
+        api.sfx("happy"); setTimeout(function () { api.playOnce("Happy"); }, 900);
+      }
+    }
+
+    // ---------- postcards: drawn on a canvas, with the real 3D pet ----------
+    function drawPlace(ctx, W, H, place, seed) {
+      var rnd = (function (s) { return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; })(seed || 7);
+      function lin(y0, y1, stops) { var g = ctx.createLinearGradient(0, y0, 0, y1); stops.forEach(function (s, i) { g.addColorStop(i / (stops.length - 1), s); }); return g; }
+      function glowAt(x, y, r, c) { var g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, c); g.addColorStop(1, "rgba(255,255,255,0)"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+      function stars(n, top) { for (var i = 0; i < n; i++) { ctx.globalAlpha = 0.4 + rnd() * 0.6; ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(rnd() * W, rnd() * H * top, 0.6 + rnd() * 1.6, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
+      if (place === "beach") {
+        ctx.fillStyle = lin(0, H * 0.56, ["#ff9e8a", "#ff7e8f", "#ffcf8a"]); ctx.fillRect(0, 0, W, H);
+        glowAt(W * 0.5, H * 0.5, W * 0.2, "rgba(255,246,201,0.95)");
+        ctx.fillStyle = lin(H * 0.52, H, ["#4aa3df", "#2d6fb0"]); ctx.fillRect(0, H * 0.53, W, H);
+        ctx.strokeStyle = "rgba(255,240,200,0.6)"; ctx.lineWidth = 2;
+        for (var i = 0; i < 9; i++) { var y = H * (0.57 + i * 0.03), w = W * (0.06 + i * 0.012); ctx.beginPath(); ctx.moveTo(W * 0.5 - w, y); ctx.lineTo(W * 0.5 + w, y); ctx.stroke(); }
+        ctx.fillStyle = "#f3d9a4"; ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, H * 0.8); ctx.quadraticCurveTo(W * 0.5, H * 0.7, W, H * 0.82); ctx.lineTo(W, H); ctx.fill();
+        ctx.font = Math.round(H * 0.07) + "px serif"; ctx.fillText("🐚", W * 0.12, H * 0.93); ctx.fillText("🦀", W * 0.83, H * 0.95);
+      } else if (place === "bamboo") {
+        ctx.fillStyle = lin(0, H, ["#163626", "#2f6b3a", "#8fcf5a"]); ctx.fillRect(0, 0, W, H);
+        for (var b = 0; b < 14; b++) {
+          var x = rnd() * W, wd = 8 + rnd() * 14, shade = 90 + Math.floor(rnd() * 80);
+          ctx.fillStyle = "rgb(" + Math.floor(shade * 0.45) + "," + shade + "," + Math.floor(shade * 0.35) + ")";
+          ctx.fillRect(x, 0, wd, H);
+          ctx.fillStyle = "rgba(0,0,0,0.18)"; for (var j = 0; j < 5; j++) ctx.fillRect(x, (j + rnd()) * H / 5, wd, 3);
+        }
+        ctx.fillStyle = "#3c7a2e"; ctx.fillRect(0, H * 0.84, W, H);
+        for (var f = 0; f < 26; f++) glowAt(rnd() * W, rnd() * H * 0.8, 6 + rnd() * 8, "rgba(255,240,140,0.9)");
+      } else if (place === "market") {
+        ctx.fillStyle = lin(0, H, ["#2a1b4a", "#7b2f5e", "#f5a040"]); ctx.fillRect(0, 0, W, H);
+        stars(25, 0.35);
+        for (var s = 0; s < 3; s++) {
+          var y0 = H * (0.12 + s * 0.12); ctx.strokeStyle = "rgba(40,20,30,0.7)"; ctx.lineWidth = 1.5; ctx.beginPath();
+          for (var k = 0; k <= 20; k++) { var xx = k / 20 * W, yy = y0 + Math.sin(k / 20 * Math.PI) * H * 0.08; if (k) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy); } ctx.stroke();
+          for (var L = 1; L < 8; L++) { var lx = L / 8 * W, ly = y0 + Math.sin(L / 8 * Math.PI) * H * 0.08 + 12; glowAt(lx, ly, 22, "rgba(255,170,80,0.55)"); ctx.fillStyle = ["#e53935", "#ff8f00", "#ffca28"][(L + s) % 3]; ctx.beginPath(); ctx.ellipse(lx, ly, 9, 12, 0, 0, 7); ctx.fill(); }
+        }
+        ctx.fillStyle = "#2b1430"; for (var st2 = 0; st2 < 5; st2++) { var sx = st2 / 5 * W; ctx.fillRect(sx + 6, H * 0.7, W / 5 - 12, H * 0.3); ctx.beginPath(); ctx.moveTo(sx, H * 0.71); ctx.lineTo(sx + W / 10, H * 0.62); ctx.lineTo(sx + W / 5, H * 0.71); ctx.fill(); }
+        ctx.fillStyle = "#4a2440"; ctx.fillRect(0, H * 0.86, W, H);
+      } else if (place === "snow") {
+        ctx.fillStyle = lin(0, H, ["#6fa8f5", "#bfe0ff", "#eef7ff"]); ctx.fillRect(0, 0, W, H);
+        [[0.2, 0.32, 0.35], [0.55, 0.22, 0.42], [0.88, 0.36, 0.3]].forEach(function (m) {
+          var mx = m[0] * W, top = m[1] * H, half = m[2] * W;
+          ctx.fillStyle = "#8aa7d6"; ctx.beginPath(); ctx.moveTo(mx - half, H * 0.78); ctx.lineTo(mx, top); ctx.lineTo(mx + half, H * 0.78); ctx.fill();
+          ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(mx - half * 0.3, top + (H * 0.78 - top) * 0.3); ctx.lineTo(mx, top); ctx.lineTo(mx + half * 0.3, top + (H * 0.78 - top) * 0.3); ctx.lineTo(mx + half * 0.1, top + (H * 0.78 - top) * 0.24); ctx.lineTo(mx - half * 0.08, top + (H * 0.78 - top) * 0.33); ctx.fill();
+        });
+        ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, H * 0.76); ctx.quadraticCurveTo(W * 0.5, H * 0.68, W, H * 0.78); ctx.lineTo(W, H); ctx.fill();
+        for (var sn = 0; sn < 60; sn++) { ctx.fillStyle = "rgba(255,255,255,0.9)"; ctx.beginPath(); ctx.arc(rnd() * W, rnd() * H, 1 + rnd() * 2.2, 0, 7); ctx.fill(); }
+      } else {
+        ctx.fillStyle = lin(0, H, ["#05051a", "#1b1b5a", "#3a2a7a"]); ctx.fillRect(0, 0, W, H);
+        stars(140, 0.75);
+        glowAt(W * 0.78, H * 0.22, W * 0.16, "rgba(255,250,220,0.6)"); ctx.fillStyle = "#fff8de"; ctx.beginPath(); ctx.arc(W * 0.78, H * 0.22, W * 0.06, 0, 7); ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.8)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(W * 0.12, H * 0.12); ctx.lineTo(W * 0.3, H * 0.24); ctx.stroke();
+        ctx.fillStyle = lin(H * 0.66, H, ["#1d3b8a", "#0c1640"]); ctx.fillRect(0, H * 0.68, W, H);
+        ctx.fillStyle = "#0b0a24"; ctx.beginPath(); ctx.ellipse(W * 0.5, H * 0.9, W * 0.42, H * 0.12, 0, Math.PI, 0); ctx.fill();
+        for (var g2 = 0; g2 < 30; g2++) glowAt(rnd() * W, H * (0.7 + rnd() * 0.28), 4 + rnd() * 6, "rgba(120,220,255,0.7)");
+      }
+    }
+    function loadImg(src) { return new Promise(function (res) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { res(null); }; i.src = src; }); }
+    async function postcardPicture(p, r) {
+      var W = 640, H = 480, c = document.createElement("canvas"); c.width = W; c.height = H;
+      var ctx = c.getContext("2d"), seed = (r.sent_at ? new Date(r.sent_at).getTime() : Date.now()) % 100000 + 11;
+      drawPlace(ctx, W, H, r.place, seed);
+      var src = null; try { src = api.snap(512); } catch (e) {}
+      var img = await loadImg(src || ("icons/" + p.variant + ".png"));
+      if (img) { ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.35)"; ctx.shadowBlur = 24; ctx.shadowOffsetY = 10; ctx.drawImage(img, W * 0.5 - H * 0.34, H * 0.3, H * 0.68, H * 0.68); ctx.restore(); }
+      var sv = SOUV[r.souvenir]; if (sv) { ctx.font = "54px serif"; ctx.textAlign = "center"; ctx.fillText(sv[0], W * 0.8, H * 0.9); }
+      return c;
+    }
+    var postBusy = false;
+    async function openPostcard() {
+      var p = api.pet(); if (!p || postBusy || !postcard(p)) return;
+      postBusy = true; $("g-envelope").hidden = true;
+      var box = $("g-post"); box.hidden = false; box.className = "pg pw-post env";
+      $("g-postcard").hidden = true; $("g-postsouv").hidden = true; $("g-postacts").hidden = true;
+      api.sfx("click"); buzz(20);
+      var r;
+      try { r = await api.rpc("trip_open", { p_pet: p.id }); }
+      catch (e) { box.hidden = true; postBusy = false; api.say(api.friendly(e.message)); refresh(p); return; }
+      var pl = PLACES[r.place] || PLACES.beach, sv = SOUV[r.souvenir] || ["🎁", "A souvenir"];
+      var pic = await postcardPicture(p, r);
+      $("g-postpic").innerHTML = ""; pic.className = "pw-postpic"; $("g-postpic").appendChild(pic);
+      $("g-poststamp").textContent = pl.ic;
+      $("g-postmark").textContent = new Date().toLocaleDateString([], { day: "numeric", month: "short" }).toUpperCase();
+      $("g-postnote").textContent = pl.notes[(r.note || 0) % pl.notes.length];
+      $("g-postsign").textContent = "— " + p.name + " 🐾";
+      $("g-postplace").textContent = "Greetings from the " + pl.name;
+      $("g-souvic").textContent = sv[0];
+      $("g-souvname").innerHTML = esc(sv[1]) + (r.rare ? ' <span class="pw-rare">Rare</span>' : "") + (r.new ? ' <span class="pw-new">New</span>' : "");
+      $("g-souvsub").textContent = (r.set_done ? "🏆 Set complete! " : r.have + "/4 of the " + pl.name + " set · ") + "+" + r.paws + " 🐾";
+      box.className = "pg pw-post env open"; api.sfx("sparkle"); buzz(30);
+      setTimeout(function () {
+        box.className = "pg pw-post card";
+        $("g-postcard").hidden = false;
+        burst(window.innerWidth / 2, window.innerHeight * 0.4, { n: r.set_done ? 120 : 70, star: true, speed: 9 });
+      }, 650);
+      setTimeout(function () { $("g-postsouv").hidden = false; $("g-postacts").hidden = false; api.sfx("coin"); }, 1300);
+      if (r.set_done) setTimeout(function () { burst(window.innerWidth / 2, window.innerHeight * 0.3, { n: 140, speed: 11 }); api.sfx("levelUp"); }, 1500);
+      postBusy = false;
+      refresh(p); api.loadAll({ quiet: true });
+    }
+
+    // ---------- the world sheet: growing up, trips, souvenirs, diary ----------
+    function openWorld(t) {
+      var p = api.pet(); if (!p) return;
+      if (t) tab = t;
+      $("g-world").hidden = false; api.sfx("click");
+      drawWorld(); refresh(p);
+      if (tab === "diary") loadDiary(p);
+    }
+    function drawWorld() {
+      var p = api.pet(), e = E(p); if (!p) return;
+      $("g-worldtitle").textContent = p.name + "'s world";
+      Array.prototype.forEach.call(document.querySelectorAll("#g-worldtabs button"), function (b) { b.setAttribute("aria-selected", b.dataset.t === tab ? "true" : "false"); });
+      ["trip", "souv", "diary"].forEach(function (k) { $("g-wt-" + k).hidden = k !== tab; });
+      if (!e) { $("g-growcard").innerHTML = '<p class="pg-hint">Loading…</p>'; return; }
+      // growing up
+      var st = e.stage, s = STAGES[st], nx = STAGES[st + 1];
+      $("g-growcard").innerHTML =
+        '<div class="pw-growtop"><span class="pw-growic">' + s.ic + '</span><span class="pg-grow"><b>' + esc(p.name) + " is " + (st === 0 ? "a " : st === 4 ? "a " : "") + s.name + "</b>" +
+        "<small>" + e.days + (e.days === 1 ? " day" : " days") + " fed · " + (nx ? (nx.days - e.days) + " more to " + nx.name + " " + nx.ic : "the highest stage!") + "</small></span></div>" +
+        '<div class="pw-track">' + STAGES.map(function (x, i) {
+          return '<span class="' + (i <= st ? "have" : "") + (i === st ? " cur" : "") + '"><i>' + x.ic + "</i><small>" + x.name + "</small></span>";
+        }).join("") + '<b style="width:' + Math.min(100, (st + (nx ? Math.max(0, (e.days - s.days) / (nx.days - s.days)) : 0)) / 4 * 100).toFixed(1) + '%"></b></div>';
+      if (tab === "trip") drawTrips(p, e);
+      if (tab === "souv") drawSouv(p, e);
+    }
+    function drawTrips(p, e) {
+      var box = $("g-wt-trip"), t = e.trip; box.innerHTML = "";
+      if (t && t.back && !t.opened) {
+        box.innerHTML = '<div class="pw-tripstate"><span class="ic">📮</span><b>' + esc(p.name) + " is home from the " + PLACES[t.place].name + '!</b><small>There\'s a postcard waiting for you.</small></div>';
+        var ob = document.createElement("button"); ob.type = "button"; ob.className = "pg-btn pg-primary pw-wide"; ob.textContent = "📮 Open the postcard";
+        ob.onclick = function () { $("g-world").hidden = true; openPostcard(); }; box.appendChild(ob); return;
+      }
+      if (t && !t.back) {
+        box.innerHTML = '<div class="pw-tripstate"><span class="ic">' + PLACES[t.place].ic + "</span><b>" + esc(p.name) + " is at the " + PLACES[t.place].name + "</b><small>" +
+          esc(t.by_me ? "You sent " + p.name : t.by + " sent " + p.name) + ". Back " + esc(whenBack(t.back_at)) + " with a postcard.</small></div>";
+        if (t.can_call) { var cb = document.createElement("button"); cb.type = "button"; cb.className = "pg-btn pg-primary pw-wide"; cb.textContent = "🏡 Call " + p.name + " home"; cb.onclick = function () { $("g-world").hidden = true; callHome(); }; box.appendChild(cb); }
+        return;
+      }
+      var intro = document.createElement("p"); intro.className = "pw-intro";
+      intro.textContent = e.can_send ? "Where should " + p.name + " explore? Back tomorrow morning with a postcard and a souvenir."
+        : { feed_first: "Finish today's feeding first: once every co-parent has fed " + p.name + ", it can go exploring.",
+            went_today: p.name + " has had today's adventure. Plan the next one tomorrow!",
+            away: p.name + " is at the sanctuary.", travelling: p.name + " is travelling." }[e.why] || "";
+      box.appendChild(intro);
+      var grid = document.createElement("div"); grid.className = "pw-places";
+      var open = (e.places || []).filter(function (x) { return x.open; }).map(function (x) { return x.place; });
+      if (!picked || open.indexOf(picked) < 0) picked = open[open.length - 1] || "beach";
+      ORDER.forEach(function (k) {
+        var pl = PLACES[k], info = (e.places || []).filter(function (x) { return x.place === k; })[0] || { open: k === "beach", stage: 0 };
+        var have = (e.souvenirs || []).filter(function (s) { return SETS[k].indexOf(s.k) >= 0; }).length;
+        var b = document.createElement("button"); b.type = "button";
+        b.className = "pw-place" + (info.open ? "" : " locked") + (k === picked && info.open ? " on" : "");
+        b.style.background = pl.grad; b.style.color = pl.ink;
+        b.innerHTML = "<b>" + pl.name + "</b><small>" + (info.open ? (have === 4 ? "Set complete ✨" : have + "/4 souvenirs") : "🔒 " + STAGES[info.stage].name + " · " + STAGES[info.stage].days + " days") + '</small><i aria-hidden="true">' + pl.ic + "</i>";
+        b.setAttribute("aria-pressed", k === picked ? "true" : "false");
+        b.onclick = function () {
+          if (!info.open) { api.say("🔒 " + pl.name + " opens when " + p.name + " is " + STAGES[info.stage].name + " (" + STAGES[info.stage].days + " days fed)"); return; }
+          picked = k; buzz(10); api.sfx("click"); drawTrips(p, e);
+        };
+        grid.appendChild(b);
+      });
+      box.appendChild(grid);
+      var go = document.createElement("button"); go.type = "button"; go.className = "pg-btn pg-primary pw-wide pw-go";
+      go.textContent = "🎒 Send " + p.name + " to the " + PLACES[picked].name;
+      go.disabled = !e.can_send;
+      go.onclick = function () { sendOff(p, picked, go); };
+      box.appendChild(go);
+    }
+    async function sendOff(p, place, btn) {
+      if (btn.disabled) return; btn.disabled = true;
+      try {
+        await api.rpc("trip_send", { p_pet: p.id, p_place: place });
+        $("g-world").hidden = true;
+        api.sfx("happy"); api.playOnce("Happy"); buzz([20, 40, 20]);
+        setTimeout(function () {
+          walk = { kind: "off", t0: performance.now(), x: 0, s: 1 };
+          var r = api.stageRect(); puffs(r.left + r.width * 0.5, r.top + r.height * 0.7);
+        }, 900);
+        setTimeout(function () { refresh(p); api.say("🎒 " + p.name + " set off for the " + PLACES[place].name + "! Back tomorrow morning."); }, 2700);
+      } catch (e) { btn.disabled = false; api.say(api.friendly(e.message)); refresh(p); }
+    }
+    function drawSouv(p, e) {
+      var box = $("g-wt-souv"), have = {}; box.innerHTML = "";
+      (e.souvenirs || []).forEach(function (s) { have[s.k] = s; });
+      var total = Object.keys(have).length;
+      var head = document.createElement("p"); head.className = "pw-intro";
+      head.textContent = total + " of 20 souvenirs found · " + (e.trips || 0) + (e.trips === 1 ? " postcard" : " postcards");
+      box.appendChild(head);
+      ORDER.forEach(function (k) {
+        var n = SETS[k].filter(function (s) { return have[s]; }).length, sec = document.createElement("section");
+        sec.className = "pw-set" + (n === 4 ? " done" : "");
+        sec.innerHTML = "<h3>" + PLACES[k].ic + " " + PLACES[k].name + " <small>" + (n === 4 ? "Set complete ✨" : n + "/4") + "</small></h3>" +
+          '<div class="pw-slots">' + SETS[k].map(function (s, i) {
+            var h = have[s];
+            return '<span class="' + (h ? "got" : "") + (i === 3 ? " rare" : "") + '">' + (h ? "<i>" + SOUV[s][0] + "</i><small>" + esc(SOUV[s][1]) + (h.n > 1 ? " ×" + h.n : "") + "</small>" : "<i>?</i><small>" + (i === 3 ? "Rare" : "&nbsp;") + "</small>") + "</span>";
+          }).join("") + "</div>";
+        box.appendChild(sec);
+      });
+    }
+    var diaryFor = null;
+    async function loadDiary(p) {
+      var box = $("g-wt-diary");
+      if (diaryFor !== p.id) box.innerHTML = '<p class="pg-hint">Opening the diary…</p>';
+      try { var d = await api.rpc("pet_diary", { p_pet: p.id }); diaryFor = p.id; drawDiary(p, d); }
+      catch (e) { box.innerHTML = '<p class="pg-hint">' + esc(api.friendly(e.message)) + "</p>"; }
+    }
+    function drawDiary(p, days) {
+      var box = $("g-wt-diary"); box.innerHTML = "";
+      var today = (days[0] || {}).day;
+      days.forEach(function (d) {
+        var lines = [], feeds = d.feeds || [];
+        function who(f) { return f.me ? "you" : f.who; }
+        function food(f) { return api.foodIcon(f.food) || "🍎"; }
+        if (feeds.length >= 2) lines.push(cap(feeds.map(who).slice(0, -1).join(", ") + " and " + who(feeds[feeds.length - 1])) + " fed me " + feeds.map(food).join("") + ". The day counted! 🔥");
+        else if (feeds.length === 1) lines.push(cap(who(feeds[0])) + " fed me " + food(feeds[0]) + (d.day === today ? "." : ". Only one feed that day 🥺"));
+        else lines.push(d.day === today ? "Waiting for my breakfast… 🍎" : "Nobody fed me that day… 🥺");
+        if (d.plays) lines.push(d.plays === 1 ? "We played a game together 🎮" : "We played " + d.plays + " games together 🎮");
+        if (d.bath) lines.push("Bath time! So fluffy now 🛁");
+        if (d.back && PLACES[d.back.place]) lines.push("I came home from the " + PLACES[d.back.place].name + " with a " + (SOUV[d.back.souvenir] ? SOUV[d.back.souvenir][1].toLowerCase() + " " + SOUV[d.back.souvenir][0] : "souvenir") + ".");
+        if (d.went && PLACES[d.went]) lines.push("Then I set off for the " + PLACES[d.went].name + " " + PLACES[d.went].ic + "!");
+        var dt = new Date(d.day + "T12:00:00"), el = document.createElement("article"); el.className = "pw-page";
+        el.innerHTML = "<small>" + (d.day === today ? "Today" : dt.toLocaleDateString([], { weekday: "long", day: "numeric", month: "short" })) + "</small><p>" + esc(lines.join(" ")) + "</p>";
+        box.appendChild(el);
+      });
+      if (!days.length) box.innerHTML = '<p class="pg-hint">The diary starts today.</p>';
+    }
+    function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+    // ---------- the growing-up moment ----------
+    var growAnim = null, growOn = false;
+    function maybeGrow(p) {
+      if (growOn || !p || !growPending(p) || away(p) || walk.kind || !api.homeClear() || api.inBath() || !$("g-post").hidden || p.status !== "home") return;
+      if (document.querySelector("#g-howto:not([hidden]), #g-tour:not([hidden])")) return;
+      growOn = true;
+      var e = E(p), from = shown[p.id], to = from + 1, box = $("g-grow");
+      box.className = "pg pw-grow"; box.hidden = false;
+      $("g-growsmall").textContent = e.days + " days fed";
+      $("g-growbig").textContent = p.name + " is growing up!";
+      $("g-growtrack").innerHTML = STAGES.map(function (x, i) { return '<span class="' + (i <= from ? "have" : "") + '"><i>' + x.ic + "</i><small>" + x.name + "</small></span>"; }).join("");
+      $("g-growunlocks").innerHTML = UNLOCKS[to].map(function (u) { return "<span>" + esc(u) + "</span>"; }).join("");
+      $("g-growgo").textContent = "✨ Tap to see " + p.name + " grow";
+      $("g-growgo").onclick = function () { grow(p, from, to); };
+      $("g-growshare").hidden = true; $("g-growok").hidden = true; $("g-growgo").hidden = false;
+      api.sfx("sparkle"); api.wake();
+    }
+    function grow(p, from, to) {
+      var box = $("g-grow"); if (box.classList.contains("go")) return;
+      box.classList.add("go"); $("g-growgo").hidden = true; buzz(20); api.sfx("bubbles");
+      var r = api.stageRect(), cx = r.left + r.width / 2, cy = r.top + r.height * 0.55, k = 0;
+      var t = setInterval(function () {
+        k++; burst(cx + (Math.random() - 0.5) * r.width * 0.6, cy + r.height * 0.25, { n: 3, up: true, g: -0.05, speed: 3, cols: ["#ffe2a3", "#ffffff"], star: true, size: 7, life: 60 });
+        if (k % 6 === 0) buzz(8);
+      }, 70);
+      setTimeout(function () {
+        clearInterval(t); $("g-growflash").classList.remove("on"); void $("g-growflash").offsetWidth; $("g-growflash").classList.add("on"); buzz([30, 30, 60]);
+        setTimeout(function () {
+          growAnim = { id: p.id, t0: performance.now(), from: STAGES[from].scale, to: STAGES[to].scale };
+          shown[p.id] = to; store(stageKey(p), String(to));
+          box.classList.remove("go"); box.classList.add("done");
+          api.playOnce("Happy"); api.sfx("levelUp");
+          $("g-growbig").textContent = p.name + " is now " + (to === 4 ? "a Legend!" : STAGES[to].name + "!");
+          $("g-growsmall").textContent = STAGES[from].name + " → " + STAGES[to].name + " · " + E(p).days + " days fed";
+          $("g-growtrack").innerHTML = STAGES.map(function (x, i) { return '<span class="' + (i <= to ? "have" : "") + (i === to ? " cur" : "") + '"><i>' + x.ic + "</i><small>" + x.name + "</small></span>"; }).join("");
+          burst(cx, cy, { n: 120, speed: 10, g: 0.2 }); burst(cx, cy - 60, { n: 34, speed: 6, star: true, cols: ["#fff3c4", "#ffd27a"], g: 0.05 });
+          $("g-growshare").hidden = false; $("g-growok").hidden = false;
+          api.render();
+        }, 180);
+      }, 2600);
+    }
+    function endGrow() {
+      $("g-grow").hidden = true; $("g-grow").className = "pg pw-grow"; growOn = false;
+      var p = api.pet(); if (p && growPending(p)) setTimeout(function () { maybeGrow(api.pet()); }, 1200);   // more than one stage at once
+    }
+
+    // ---------- finds around the home ----------
+    var findShown = false, findAt = 0;
+    function maybeFind(p) {
+      var e = E(p), el = $("g-find");
+      var ok = !!(e && p && p.status === "home" && !away(p) && !walk.kind && e.finds_left > 0 && new Date(e.find_after) <= Date.now() && api.homeClear() && !api.inBath() && !growOn);
+      if (!ok) { if (!el.hidden) el.hidden = true; return; }
+      if (findShown) { if (el.hidden) el.hidden = false; return; }
+      if (!findAt) { findAt = Date.now() + 12000 + Math.random() * 25000; return; }
+      if (Date.now() < findAt) return;
+      var f = FINDS[Math.floor(Math.random() * FINDS.length)], left = Math.random() < 0.5;
+      el.textContent = f[0]; el.dataset.what = f[1];
+      el.style.left = (left ? 6 + Math.random() * 10 : 76 + Math.random() * 10) + "%";
+      el.style.top = (58 + Math.random() * 8) + "%";
+      el.setAttribute("aria-label", "Something shiny: " + f[1] + ". Tap to pick it up");
+      el.hidden = false; findShown = true; api.sfx("sparkle");
+    }
+    async function takeFind() {
+      var p = api.pet(), el = $("g-find"); if (!p || el.disabled) return;
+      el.disabled = true;
+      var r = el.getBoundingClientRect();
+      try {
+        var res = await api.rpc("home_find", { p_pet: p.id });
+        el.hidden = true; findShown = false; findAt = 0;
+        burst(r.left + r.width / 2, r.top + r.height / 2, { n: res.gold ? 60 : 30, star: true, speed: res.gold ? 8 : 5 });
+        api.sfx("coin"); buzz(25);
+        api.say(res.gold ? "🌟 A golden " + el.dataset.what.replace(/^an? /, "") + "! +" + res.paws + " 🐾" : "✨ You found " + el.dataset.what + "! +" + res.paws + " 🐾");
+        var e = E(p); if (e) { e.finds_left = res.left; e.find_after = new Date(Date.now() + 3600000).toISOString(); }
+        api.loadAll({ quiet: true });
+      } catch (er) { el.hidden = true; findShown = false; findAt = 0; api.say(api.friendly(er.message)); refresh(p); }
+      el.disabled = false;
+    }
+
+    // ---------- the weather: the same for everyone on a day ----------
+    function weatherToday() {
+      var d = new Date(), key = d.getFullYear() * 1000 + (d.getMonth() + 1) * 40 + d.getDate();
+      var r = ((key * 9301 + 49297) % 233280) / 233280, mo = d.getMonth() + 1, h = d.getHours();
+      if (window.__wxForce) return window.__wxForce;   // (tests)
+      if (api.xmas()) return "clear";   // (Christmas has its own snow)
+      if (r < 0.22) return "rain";
+      if ((mo >= 3 && mo <= 5) && r < 0.55) return "petals";
+      if ((mo >= 9 && mo <= 11) && r < 0.55) return "leaves";
+      if ((mo === 12 || mo <= 2) && r < 0.5) return "snow";
+      if ((mo >= 6 && mo <= 8) && (h >= 20 || h < 5)) return "fireflies";
+      return "clear";
+    }
+    var wx = null, wxCanvas = null, wxParts = [], wxRaf = 0, wxKind = "clear";
+    var WX_SAY = { rain: "Pitter-patter… a cosy day 🌧️", petals: "Blossom snow! 🌸", leaves: "Crunchy leaves everywhere! 🍂", snow: "Snow!! ❄️", fireflies: "Fireflies! ✨" };
+    function drawWeather(p) {
+      var kind = (p && api.outdoors() && p.status === "home") ? weatherToday() : "clear";
+      if (kind !== wxKind) {
+        wxKind = kind; wxParts = [];
+        document.documentElement.classList.toggle("pw-rainy", kind === "rain");
+        if (kind !== "clear" && p && !away(p)) {
+          var k = "petstreak.wx." + new Date().toDateString() + "." + kind;
+          if (!store(k)) { store(k, "1"); setTimeout(function () { if (api.homeClear()) api.petSay(WX_SAY[kind], 4000); }, 6000); }
+        }
+      }
+      if (!wxCanvas) {
+        wxCanvas = document.createElement("canvas"); wxCanvas.className = "pw-weather"; wxCanvas.setAttribute("aria-hidden", "true");
+        api.stageEl().insertBefore(wxCanvas, api.stageEl().children[1] || null);
+      }
+      wxCanvas.hidden = kind === "clear";
+      if (kind !== "clear" && !wxRaf) wxRaf = requestAnimationFrame(wxLoop);
+    }
+    function wxLoop() {
+      wxRaf = 0; if (wxKind === "clear" || document.hidden) return;
+      var c = wxCanvas, dpr = Math.min(2, window.devicePixelRatio || 1), W = c.clientWidth, H = c.clientHeight;
+      if (c.width !== Math.round(W * dpr)) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+      var x = c.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
+      var want = { rain: 90, petals: 26, leaves: 18, snow: 60, fireflies: 22 }[wxKind] || 0;
+      while (wxParts.length < want) wxParts.push({ x: Math.random() * W, y: Math.random() * H, v: Math.random(), w: Math.random() * 6.3, s: Math.random() });
+      wxParts.forEach(function (d) {
+        if (wxKind === "rain") {
+          d.y += 9 + d.v * 6; d.x -= 1.5; if (d.y > H) { d.y = -20; d.x = Math.random() * W * 1.1; }
+          x.strokeStyle = "rgba(96,128,178," + (0.3 + d.s * 0.35) + ")"; x.lineWidth = 1.4; x.beginPath(); x.moveTo(d.x, d.y); x.lineTo(d.x - 2, d.y + 12 + d.v * 8); x.stroke();
+        } else if (wxKind === "snow") {
+          d.y += 0.6 + d.v * 1.2; d.w += 0.02; if (d.y > H) { d.y = -6; d.x = Math.random() * W; }
+          x.fillStyle = "rgba(255,255,255," + (0.55 + d.s * 0.4) + ")"; x.beginPath(); x.arc(d.x + Math.sin(d.w) * 8, d.y, 1.4 + d.s * 2.2, 0, 7); x.fill();
+        } else if (wxKind === "fireflies") {
+          d.w += 0.02; d.x += Math.cos(d.w * 1.3) * 0.4; d.y += Math.sin(d.w) * 0.3; if (d.x < 0) d.x = W; if (d.x > W) d.x = 0;
+          var a = 0.3 + 0.7 * Math.abs(Math.sin(d.w * 2 + d.s * 6)), g = x.createRadialGradient(d.x, d.y, 0, d.x, d.y, 9);
+          g.addColorStop(0, "rgba(255,245,150," + a + ")"); g.addColorStop(1, "rgba(255,245,150,0)"); x.fillStyle = g; x.beginPath(); x.arc(d.x, d.y, 9, 0, 7); x.fill();
+        } else {
+          d.y += 0.7 + d.v * 0.9; d.w += 0.03; d.x += Math.sin(d.w) * 0.8 - 0.2; if (d.y > H) { d.y = -10; d.x = Math.random() * W; }
+          x.save(); x.translate(d.x, d.y); x.rotate(d.w); x.fillStyle = wxKind === "petals" ? "rgba(255,183,207,0.9)" : ["#e8833a", "#c9542d", "#e0a63a"][Math.floor(d.s * 3)];
+          x.beginPath(); x.ellipse(0, 0, wxKind === "petals" ? 5 : 7, wxKind === "petals" ? 3 : 4, 0, 0, 7); x.fill(); x.restore();
+        }
+      });
+      wxRaf = requestAnimationFrame(wxLoop);
+    }
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && wxKind !== "clear" && !wxRaf) wxRaf = requestAnimationFrame(wxLoop); });
+
+    // ---------- sparkles and puffs ----------
+    var fxC = null, fxParts = [], fxRun = false;
+    function burst(cx, cy, o) {
+      if (!fxC) { fxC = document.createElement("canvas"); fxC.className = "pw-fx"; fxC.setAttribute("aria-hidden", "true"); document.body.appendChild(fxC); }
+      o = o || {}; var n = o.n || 40, cols = o.cols || ["#ffd27a", "#ff8a5b", "#ff5c8a", "#8be0ff", "#b78bff"];
+      for (var i = 0; i < n; i++) {
+        var ang = o.up ? -Math.PI / 2 + (Math.random() - 0.5) * 1.6 : Math.random() * Math.PI * 2, sp = (o.speed || 6) * (0.4 + Math.random());
+        fxParts.push({ x: cx, y: cy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, g: o.g == null ? 0.18 : o.g, life: (o.life || 70) + Math.random() * 30, a: Math.random() * 6,
+          spin: (Math.random() - 0.5) * 0.3, s: (o.size || 9) * (0.6 + Math.random() * 0.8), col: cols[i % cols.length], star: !!o.star, ch: o.chars ? o.chars[i % o.chars.length] : null });
+      }
+      if (!fxRun) { fxRun = true; requestAnimationFrame(fxLoop); }
+    }
+    function fxLoop() {
+      var c = fxC, dpr = Math.min(2, window.devicePixelRatio || 1), W = window.innerWidth, H = window.innerHeight;
+      if (c.width !== Math.round(W * dpr) || c.height !== Math.round(H * dpr)) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+      var x = c.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
+      fxParts = fxParts.filter(function (p) { return p.life > 0; });
+      fxParts.forEach(function (p) {
+        p.life -= 1; p.x += p.vx; p.y += p.vy; p.vy += p.g; p.vx *= 0.985; p.vy *= 0.985; p.a += p.spin;
+        x.save(); x.globalAlpha = Math.min(1, p.life / 30); x.translate(p.x, p.y); x.rotate(p.a);
+        if (p.ch) { x.font = p.s + "px serif"; x.textAlign = "center"; x.fillText(p.ch, 0, 0); }
+        else { x.fillStyle = p.col; if (p.star) { x.beginPath(); for (var i = 0; i < 10; i++) { var rr = i % 2 ? p.s / 2.4 : p.s; x.lineTo(Math.cos(i * Math.PI / 5) * rr, Math.sin(i * Math.PI / 5) * rr); } x.fill(); } else x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); }
+        x.restore();
+      });
+      if (fxParts.length) requestAnimationFrame(fxLoop); else { fxRun = false; x.clearRect(0, 0, W, H); }
+    }
+    function puffs(x, y) { burst(x, y, { n: 16, chars: ["💨"], g: -0.02, speed: 2.4, life: 45, size: 22 }); }
+
+    // ---------- buttons and the tick ----------
+    $("g-shelf").addEventListener("click", function () { openWorld(postcard(api.pet()) || away(api.pet()) || (E(api.pet()) || {}).can_send ? "trip" : tab); });
+    $("g-worldclose").addEventListener("click", function () { $("g-world").hidden = true; });
+    Array.prototype.forEach.call(document.querySelectorAll("#g-worldtabs button"), function (b) {
+      b.addEventListener("click", function () { tab = b.dataset.t; api.sfx("click"); drawWorld(); if (tab === "diary") loadDiary(api.pet()); });
+    });
+    $("g-envelope").addEventListener("click", openPostcard);
+    $("g-tripcall").addEventListener("click", callHome);
+    $("g-tripmore").addEventListener("click", function () { openWorld("souv"); });
+    $("g-postalbum").addEventListener("click", function () { $("g-post").hidden = true; openWorld("souv"); });
+    $("g-postok").addEventListener("click", function () { $("g-post").hidden = true; api.playOnce("Happy"); api.render(); });
+    $("g-growok").addEventListener("click", endGrow);
+    $("g-growshare").addEventListener("click", function () { endGrow(); api.openShare(); });
+    $("g-find").addEventListener("click", takeFind);
+    setInterval(function () {
+      var p = api.pet(); if (!p || !me()) return;
+      if (!document.hidden && (E(p) ? Date.now() - E(p).at > 10 * 60000 : Date.now() - (tried[p.id] || 0) > 30000)) refresh(p);
+      drawShelf(p); drawAway(p); drawEnvelope(p); maybeGrow(p); maybeFind(p); drawWeather(p);
+    }, 500);
+
+    return {
+      refresh: refresh, motion: motion, hidePet: hidePet, away: away, nextCard: nextCard, urgentCard: urgentCard,
+      open: openWorld, stageOf: function (p) { var e = E(p); return e ? STAGES[shown[p.id] !== undefined ? shown[p.id] : e.stage] : null; },
+      drawPlace: drawPlace
+    };
+  }
 
   // ---------- Pet Streak (real version) ----------
   // Sign in with an email link, share pets with co-parents, buy and adopt pets and wardrobe items with paws.
@@ -8637,13 +9449,14 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
   (function () {
     var SB_URL = "https://klftxxfgvxqypgmmftwy.supabase.co";
     var SB_KEY = "sb_publishable_JW6pTMZRpqNfNuzEuMB6nQ_Wp8nGVGF";   // the public key: safe in the page
+    var world = null;   // the pet's world (world.js), set up once the 3D view is ready
     var JOIN_KEY = "petstreak.join", GIFT_KEY = "petstreak.gift", PET_KEY = "petstreak.pet", HINT_KEY = "petstreak.remhint";
 
     // ---------- New versions ----------
     // The phone keeps a saved copy of the app (sw.js), so after an update the first open can still be the old
     // version. Each build stamps the page and writes version.json with the same stamp; when they differ, a banner
     // offers the new version, and Update fetches it fresh (sw.js saves it) before reloading.
-    var APP_BUILD = "20261216014105";   // replaced by build_real.ps1
+    var APP_BUILD = "20261216040556";   // replaced by build_real.ps1
     function checkForUpdate() {
       if (APP_BUILD === "dev" || !navigator.onLine) return;
       fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
@@ -8876,6 +9689,7 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
       render();
       questSoon();   // (a feed, a game or a message may have finished a quest)
       prizeCheck(); noteVisit(); loadSale();
+      if (world) world.refresh(pet(), opts && opts.quiet ? 60000 : 0);
     }
     // note that the player opened the app today (for the admin's "came back next day"); at most once an hour
     var visitNotedAt = 0;
@@ -12612,7 +13426,8 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
       } catch (e) { /* the plain picture still works */ }
     }
     // a picture of the 3D pet as it is now: eyes open, clear background, framed from its feet to the top of its head (or hat)
-    function snapPet(hasHat) {
+    function snapPet(hasHat, size) {
+      size = size || 256;
       var keep = { b: blinkAmount.value, l: [BLINK_EYES.L.droop.value, BLINK_EYES.L.tilt.value], r: [BLINK_EYES.R.droop.value, BLINK_EYES.R.tilt.value] };
       blinkAmount.value = 0; BLINK_EYES.L.droop.value = BLINK_EYES.R.droop.value = 0; BLINK_EYES.L.tilt.value = BLINK_EYES.R.tilt.value = 0;
       var oc = renderer.getClearColor(new THREE.Color()), oa = renderer.getClearAlpha();
@@ -12621,8 +13436,8 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
         var src = renderer.domElement;
         var proj = function (y) { var v = modelRoot.localToWorld(new THREE.Vector3(0, y, 0)).project(camera); return { x: (v.x + 1) / 2 * src.width, y: (1 - v.y) / 2 * src.height }; };
         var foot = proj(0), top = proj(hasHat ? 1.24 : 1.0), side = Math.max(8, (foot.y - top.y) * 1.08);
-        var out = document.createElement("canvas"); out.width = out.height = 256;
-        out.getContext("2d").drawImage(src, foot.x - side / 2, top.y - side * 0.05, side, side, 0, 0, 256, 256);
+        var out = document.createElement("canvas"); out.width = out.height = size;
+        out.getContext("2d").drawImage(src, foot.x - side / 2, top.y - side * 0.05, side, side, 0, 0, size, size);
         return out.toDataURL("image/png");
       } finally {
         renderer.setClearColor(oc, oa);
@@ -14408,7 +15223,9 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
         var b = $("g-nextbtn"); b.hidden = !label; b.textContent = label || ""; b.disabled = false; b.onclick = go || null;
       }
       var leftTxt = left !== null && !fullToday(p) ? "⏰ " + leftText(left) + " left today" : "";
-      if (!iFed(p)) {
+      var wu = world ? world.urgentCard(p) : null, wn = world ? world.nextCard(p) : null;
+      if (wu && m !== "sick") set.apply(null, wu);
+      else if (!iFed(p)) {
         if (m === "sick") set("🤒", p.name + " is sick", "Feed them to start getting better. " + leftTxt, "", null);
         else if (m === "hungry") set("🥺", p.name + " is hungry", "They missed a day. " + leftTxt, "", null);
         else if (fedBy) set("👋", fedBy.name + " fed " + p.name, "Your turn! " + leftTxt, "", null);
@@ -14424,6 +15241,7 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
       }
       else if (!who.length && isOwner(p)) set("👥", "Get a co-parent", "XP and the streak count when " + FEEDS_PER_DAY + " of you feed", "Get one", safeOn() ? invite : coparentChoice);
       else if (notYet && !fullToday(p)) set("⏳", "Waiting for " + notYet.name, "The day counts once you've both fed. " + leftTxt, notYet.nudged ? "" : "Remind", function () { nudge(p, notYet, $("g-nextbtn")); });
+      else if (wn) set.apply(null, wn);
       else if (questsLeft) set("🎯", questsLeft === 1 ? "1 quest left today" : questsLeft + " quests left today", "Each one gives " + p.name + " " + RULES.quest_xp + " XP", "See", openDaily);
       else if (!daily) set("🎯", "Today's quests", "Feed, play and say hello for XP", "See", openDaily);
       else set("✅", "All done for today", p.name + " is happy. See you tomorrow!", "", null);
@@ -15434,6 +16252,7 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
       fb.textContent = away ? "🏡 At the sanctuary"
         : youFed ? (fullToday(p) ? "✓ Fed today" : "✓ You fed today")
         : dirtOf(p) ? "🍎 Feed" : "🍎 Feed " + p.name;   // shorter while the Bath button needs the room
+      if (world && world.away(p)) { fb.disabled = true; fb.textContent = "🎒 Exploring"; $("g-bathbtn").hidden = true; }
       fitFeed();
       applyLook();
       if (!$("g-menu").hidden) renderMenu();
@@ -15792,8 +16611,11 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
       modelRoot.position.y = y;
       eyesHome(now, dt);
       // (a pet being looked at in the store shows happy, even for a player who has no pet yet)
-      var p = pet(), m = pvItem ? "happy" : mood(p), home = !!pvItem || (!!p && m !== "away");
+      var p = pet(), m = pvItem ? "happy" : mood(p), home = !!pvItem || (!!p && m !== "away" && !(world && world.hidePet(p)));
       modelRoot.visible = home;
+      // growing up (a smaller pet while it's little) and walking off on a trip or home again (world.js)
+      var wm = world && !pvItem && p ? world.motion(p, dt) : { s: 1, x: 0 };
+      modelRoot.scale.setScalar(wm.s); modelRoot.position.x = wm.x;
       // the soft ground shadow lives outside the model, so hide it with the pet; a scene background draws
       // its own shadow on its floor, so the 3D one steps aside then
       scene.children.forEach(function (o) { if (o.isMesh && o.geometry.type === "PlaneGeometry") o.visible = home && !sceneId; });
@@ -16046,6 +16868,23 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
     }
     if (window.ResizeObserver) new ResizeObserver(function () { setTimeout(frameCamera, 0); }).observe(stage);
     frameCamera();
+
+    // ---------- The pet's world: adventures, growing up, the shelf, finds, weather, diary (world.js) ----------
+    world = setupWorld({
+      $: $, esc: esc, rpc: rpc, say: say, friendly: friendly, pet: pet, me: function () { return me; },
+      render: function () { render(); }, loadAll: loadAll, petSay: petSay, playOnce: playOnce, sfx: sfx, wake: wake,
+      snap: function (size) { var p = pet(); return snapPet(!!(p && p.hat), size); },
+      homeClear: function () {
+        return !!me && !!pet() && !$("g-top").hidden && !document.querySelector(".pg-sheet:not([hidden]), .pg-storepage:not([hidden]), .pg-adopt:not([hidden]), .pg-playpage:not([hidden]), .pg-chatpage:not([hidden]), .pg-panel:not([hidden]), .pg-game, #g-tour:not([hidden]), #g-post:not([hidden]), #g-grow:not([hidden])");
+      },
+      inBath: function () { return !!bathing; },
+      stageRect: function () { return renderer.domElement.getBoundingClientRect(); },
+      stageEl: function () { return stage; },
+      outdoors: function () { return !sceneId; },
+      xmas: function () { return xmasOn(); },
+      foodIcon: function (id) { var f = FOODS.filter(function (x) { return x.id === id; })[0]; return f ? f.icon : ""; },
+      openShare: function () { $("g-sharebtn").click(); }
+    });
 
     // ---------- Buttons ----------
     $("g-feed").addEventListener("click", function () {
