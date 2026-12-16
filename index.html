@@ -8643,7 +8643,7 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
     // The phone keeps a saved copy of the app (sw.js), so after an update the first open can still be the old
     // version. Each build stamps the page and writes version.json with the same stamp; when they differ, a banner
     // offers the new version, and Update fetches it fresh (sw.js saves it) before reloading.
-    var APP_BUILD = "20261214025144";   // replaced by build_real.ps1
+    var APP_BUILD = "20261216014105";   // replaced by build_real.ps1
     function checkForUpdate() {
       if (APP_BUILD === "dev" || !navigator.onLine) return;
       fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
@@ -8691,7 +8691,7 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
     window.addEventListener("unhandledrejection", function (e) { var r = e && e.reason; errCatch(r && r.message ? r.message : String(r), "promise", 0, 0, r && r.stack); });
     setTimeout(checkForUpdate, 8000);
     setInterval(checkForUpdate, 5 * 60 * 1000);
-    document.addEventListener("visibilitychange", function () { if (!document.hidden) checkForUpdate(); });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) { checkForUpdate(); if (typeof questSoon === "function") questSoon(); } });
     document.getElementById("g-updatebtn").addEventListener("click", function () {
       var b = this; b.disabled = true; b.textContent = "Updating…";
       fetch("./?fresh=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); })
@@ -8874,7 +8874,7 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
       // players who already have a pet going hear about bonus XP once, shortly after opening
       if (pet() && (pet().best > 0 || pet().level > 1)) setTimeout(maybeBonusIntro, 2500);
       render();
-      if (!(opts && opts.quiet)) dailyCheck();   // (a feed may have finished a quest)
+      questSoon();   // (a feed, a game or a message may have finished a quest)
       prizeCheck(); noteVisit(); loadSale();
     }
     // note that the player opened the app today (for the admin's "came back next day"); at most once an hour
@@ -10707,7 +10707,7 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
       var b = document.createElement("button"); b.type = "button"; b.textContent = t;
       b.addEventListener("click", async function () {
         var R = roomNow; if (!R) return;
-        try { await rpc("room_phrase", { p_room: R.id, p_i: i, p_reply: roomReplyTo ? roomReplyTo.id : null }); if (!roomEditing) roomReplyBar(null); roomPoke(); roomPoll(); } catch (err) { say(friendly(err.message)); }
+        try { await rpc("room_phrase", { p_room: R.id, p_i: i, p_reply: roomReplyTo ? roomReplyTo.id : null }); if (!roomEditing) roomReplyBar(null); roomPoke(); roomPoll(); questSoon(); } catch (err) { say(friendly(err.message)); }
       });
       $("g-roomsays").appendChild(b);
     });
@@ -10719,7 +10719,7 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
           : roomDmTo ? await rpc("room_say", { p_room: R.id, p_body: t, p_reply: null, p_to: roomDmTo })
           : await rpc("room_say", { p_room: R.id, p_body: t, p_reply: roomReplyTo ? roomReplyTo.id : null });
         $("g-roomin").value = ""; roomReplyBar(null);
-        if (r.masked) say("Some words were hidden with *** to keep chat friendly."); roomPoke(); roomPoll();
+        if (r.masked) say("Some words were hidden with *** to keep chat friendly."); roomPoke(); roomPoll(); questSoon();
       }
       catch (err) { say(friendly(err.message)); }
     });
@@ -14186,10 +14186,10 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
     function questSoon() { clearTimeout(questT); questT = setTimeout(dailyCheck, 800); }
     async function dailyCheck() {
       if (!me || !pets.length) return;
-      var was = dailyWaiting();
+      var was = JSON.stringify(daily && [daily.gift, daily.quests, daily.bonus, daily.advent && daily.advent.open_today]);
       try { daily = await rpc("daily_status"); } catch (e) { return; }
       if (!$("g-daily").hidden) drawDaily();
-      if (loaded && was !== dailyWaiting()) render();
+      if (loaded && was !== JSON.stringify([daily.gift, daily.quests, daily.bonus, daily.advent && daily.advent.open_today])) render();
     }
     function drawDaily() {
       var p = pet(), g = daily && daily.gift, box = $("g-giftbox");
@@ -14425,6 +14425,7 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
       else if (!who.length && isOwner(p)) set("👥", "Get a co-parent", "XP and the streak count when " + FEEDS_PER_DAY + " of you feed", "Get one", safeOn() ? invite : coparentChoice);
       else if (notYet && !fullToday(p)) set("⏳", "Waiting for " + notYet.name, "The day counts once you've both fed. " + leftTxt, notYet.nudged ? "" : "Remind", function () { nudge(p, notYet, $("g-nextbtn")); });
       else if (questsLeft) set("🎯", questsLeft === 1 ? "1 quest left today" : questsLeft + " quests left today", "Each one gives " + p.name + " " + RULES.quest_xp + " XP", "See", openDaily);
+      else if (!daily) set("🎯", "Today's quests", "Feed, play and say hello for XP", "See", openDaily);
       else set("✅", "All done for today", p.name + " is happy. See you tomorrow!", "", null);
       var card = $("g-next"), key = $("g-nexttitle").textContent;
       card.classList.toggle("act", !$("g-nextbtn").hidden || !iFed(p));
