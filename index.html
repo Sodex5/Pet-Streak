@@ -3624,6 +3624,16 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
 
 .pw-post [hidden], .pw-grow [hidden], .pw-world [hidden], .pw-trip [hidden] { display: none !important; }
 .pw-souv small { display: block; white-space: normal; }
+
+/* admin: the pet's world card (update_081) */
+.pw-adworld .pg-adkpis { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); margin-bottom: 12px; }
+.pw-adworld .pg-adkpi .pw-adsub { display: block; font-style: normal; font-size: 0.62rem; color: #9aa7ae; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pw-adworld h4 { margin: 0 0 6px; font-size: 0.78rem; color: #6b7a82; }
+.pw-adworld .bars i.w1, .pw-adworld .pg-adlegend i.w1 { background: #f29a3a; }
+.pw-adworld .bars i.w2, .pw-adworld .pg-adlegend i.w2 { background: #7fc35a; }
+.pw-adworld ol { list-style: none; margin: 0; padding: 0; }
+.pw-adworld ol li { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #f0f3f5; font-size: 0.84rem; color: #3b4b53; }
+.pw-adworld .pg-note { margin: 10px 0 0; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <link rel="manifest" href="manifest.json">
@@ -4602,6 +4612,12 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
           <div class="pg-adcard" id="g-adpawscard" hidden><h3>🐾 Paws this week <small id="g-adpawsheld"></small></h3><div class="pg-adchart" id="g-adpaws"></div>
             <p class="pg-adlegend"><i class="l3" aria-hidden="true"></i>Given out <i class="l4" aria-hidden="true"></i>Spent</p>
             <div class="pg-adflow"><div><h4>Came from</h4><ol id="g-adpawsfrom"></ol></div><div><h4>Went on</h4><ol id="g-adpawsto"></ol></div></div></div>
+          <div class="pg-adcard pw-adworld" id="g-adworldcard" hidden><h3>🗺️ Pet's world <small id="g-adworldsub"></small></h3>
+            <div class="pg-adkpis" id="g-adworldkpis"></div>
+            <h4>Trips and finds this week</h4><div class="pg-adchart" id="g-adworlddays"></div>
+            <p class="pg-adlegend"><i class="w1" aria-hidden="true"></i>Trips sent <i class="w2" aria-hidden="true"></i>Finds picked up</p>
+            <div class="pg-adflow"><div><h4>Pets by stage</h4><ol id="g-adworldstages"></ol></div><div><h4>Trips by place</h4><ol id="g-adworldplaces"></ol></div></div>
+            <p class="pg-note">Postcard and find paws, finds a day and growing-up days can be changed in Tools.</p></div>
         </section>
         <section data-apane="players" hidden>
           <form class="pg-adsearch" id="g-adminfindform">
@@ -8913,6 +8929,8 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
           var e = await api.rpc("pet_extras", { p_pet: p.id });
           var was = ext[p.id];
           ext[p.id] = e; e.at = Date.now();
+          // the growing-up days are a live setting (update_081): keep the stage track's numbers in step
+          if (e.grow_days && e.grow_days.length === 4) e.grow_days.forEach(function (d, i) { STAGES[i + 1].days = d; });
           seenStage(p, e);
           if (was && was.trip && !was.trip.back && e.trip && e.trip.back) arriveFor = e.trip.id;   // it came home while we watched
           scheduleBack(p, e);
@@ -9456,7 +9474,7 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
     // The phone keeps a saved copy of the app (sw.js), so after an update the first open can still be the old
     // version. Each build stamps the page and writes version.json with the same stamp; when they differ, a banner
     // offers the new version, and Update fetches it fresh (sw.js saves it) before reloading.
-    var APP_BUILD = "20261216040556";   // replaced by build_real.ps1
+    var APP_BUILD = "20261216061900";   // replaced by build_real.ps1
     function checkForUpdate() {
       if (APP_BUILD === "dev" || !navigator.onLine) return;
       fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
@@ -14376,7 +14394,7 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
         });
         var rb = $("g-adrepcount"); rb.hidden = !st.reports; rb.textContent = st.reports || "";
       } catch (e) {}
-      adminDaily(); adminRooms(); adminLog(); adminPrizes(); adminPaws(); adminDrift(); adminSaleDraw(); adminGames(); adminErrors();
+      adminDaily(); adminRooms(); adminLog(); adminPrizes(); adminPaws(); adminWorld(); adminDrift(); adminSaleDraw(); adminGames(); adminErrors();
     }
     // ---------- update_060: paws flow, drifting players, store sale, spreadsheet ----------
     async function adminPaws() {
@@ -14392,6 +14410,27 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
         $(id).innerHTML = rows.length ? rows.slice(0, 5).map(function (r) { return "<li><span>" + esc(r.what) + "</span><b>" + sign + r.paws.toLocaleString() + "</b></li>"; }).join("") : '<li class="pg-note">Nothing yet</li>';
       }
       list("g-adpawsfrom", d.from || [], "+"); list("g-adpawsto", d.to || [], "−");
+    }
+    // ---------- update_081: the pet's world (trips, postcards, souvenirs, finds, stages) ----------
+    async function adminWorld() {
+      var d; try { d = await rpc("admin_world"); } catch (e) { $("g-adworldcard").hidden = true; return; }
+      $("g-adworldcard").hidden = false;
+      $("g-adworldsub").textContent = d.away_now ? d.away_now + (d.away_now === 1 ? " pet" : " pets") + " away now" : "";
+      $("g-adworldkpis").innerHTML = [
+        [d.trips_week, "Trips this week", d.trips + " in all · " + d.senders_week + " players"],
+        [d.opened, "Postcards", d.unopened + " not opened yet"],
+        [d.souvenirs, "Souvenirs", d.rares + " rare · " + d.sets + (d.sets === 1 ? " set" : " sets")],
+        [d.finds_week, "Finds this week", d.finds + " in all"],
+        [(d.paws_trips + d.paws_finds).toLocaleString(), "Paws given", d.paws_week.toLocaleString() + " this week"]
+      ].map(function (x) { return '<div class="pg-adkpi" title="' + esc(x[2]) + '"><b>' + esc(String(x[0])) + "</b><small>" + esc(x[1]) + '</small><i class="pw-adsub">' + esc(x[2]) + "</i></div>"; }).join("");
+      var days = d.days || [], top = Math.max(1, Math.max.apply(null, days.map(function (x) { return Math.max(x.trips, x.finds); })));
+      $("g-adworlddays").innerHTML = days.map(function (x) {
+        var wd = new Date(x.day + "T12:00:00").toLocaleDateString(undefined, { weekday: "narrow" });
+        return '<div class="col" title="' + esc(x.day + ": " + x.trips + " trips, " + x.finds + " finds") + '"><div class="bars"><i class="w1" style="height:' + Math.round(x.trips / top * 100) + '%"></i><i class="w2" style="height:' + Math.round(x.finds / top * 100) + '%"></i></div><small>' + esc(wd) + "</small></div>";
+      }).join("");
+      var STG = ["🍼 Baby", "🌱 Cub", "🌿 Young", "🌳 Grown", "👑 Legend"], PL = { beach: "🏖️ Beach", bamboo: "🎋 Bamboo", market: "🏮 Market", snow: "🏔️ Snow", stars: "🌌 Stars" };
+      $("g-adworldstages").innerHTML = (d.stages || []).map(function (n, i) { return "<li><span>" + STG[i] + "</span><b>" + n + "</b></li>"; }).join("");
+      $("g-adworldplaces").innerHTML = (d.places || []).map(function (x) { return "<li><span>" + (PL[x.place] || esc(x.place)) + "</span><b>" + x.trips + "</b></li>"; }).join("");
     }
     async function adminDrift() {
       var list; try { list = (await rpc("admin_drifting")) || []; } catch (e) { $("g-addriftcard").hidden = true; return; }
