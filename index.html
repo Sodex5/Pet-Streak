@@ -4578,6 +4578,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
   .pg-bottom.more-open > *, .pg-tray, .pg-sheet, #g-signin .pg-card.ln-card, button.busy::before, .pg-logempty.sk i { animation: none !important; }
 }
 .pg-next.mini.act::after { background: var(--gold-2) !important; }   /* (UI) quiet: red is only for notes */
+.ln-start a { color: var(--brand-dark); font-weight: 800; white-space: nowrap; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <link rel="manifest" href="manifest.json">
@@ -5811,6 +5812,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
 
         <h3 class="pg-menuhead pg-accounthead">Account</h3>
         <div class="pg-list">
+          <button type="button" class="pg-li" id="g-privacy"><span class="ic" aria-hidden="true">🔒</span><span class="lbl">Privacy<small>What we keep and how to delete it</small></span><span class="chev" aria-hidden="true">›</span></button>
           <button type="button" class="pg-li pg-lidanger" id="g-signout"><span class="ic" aria-hidden="true">🚪</span><span class="lbl">Sign out</span></button>
         </div>
         <!-- kept out of the way at the very bottom, so it's never tapped by mistake (it still asks first) -->
@@ -5830,7 +5832,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
           <li><i>💌</i><span>Leave each other notes and doodles. Your red panda carries them, and asks you both a question every day</span></li>
           <li><i>📖</i><span>It remembers you, learns tricks, and keeps a memory book of your days together</span></li>
         </ul>
-        <p class="ln-start">Free. Sign in with your email and we'll send you a code.</p>
+        <p class="ln-start">Free. Sign in with your email and we'll send you a code. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
         <form id="g-signinform">
           <label class="ln-label" for="g-email">Your email</label>
           <input id="g-email" type="email" placeholder="you@example.com" autocomplete="email" aria-label="Email" required>
@@ -11070,7 +11072,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
     // The phone keeps a saved copy of the app (sw.js), so after an update the first open can still be the old
     // version. Each build stamps the page and writes version.json with the same stamp; when they differ, a banner
     // offers the new version, and Update fetches it fresh (sw.js saves it) before reloading.
-    var APP_BUILD = "20261217050021";   // replaced by build_real.ps1
+    var APP_BUILD = "20261217050959";   // replaced by build_real.ps1
     function checkForUpdate() {
       if (APP_BUILD === "dev" || !navigator.onLine) return;
       fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
@@ -16991,6 +16993,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
       try { await navigator.clipboard.writeText(text + " " + url); say("Copied! Paste it to a couple or best friends 💌"); }
       catch (e) { prompt("Send this to a couple or best friends:", text + " " + url); }
     }
+    $("g-privacy").addEventListener("click", function () { window.open("privacy.html", "_blank", "noopener"); });
     $("g-sharepairs").addEventListener("click", function () { $("g-menu").hidden = true; sharePairs(); });
     $("g-tricksclose").addEventListener("click", function () { $("g-tricks").hidden = true; });
     // the memory book: the pet's whole life, newest first
