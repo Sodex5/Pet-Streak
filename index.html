@@ -4019,11 +4019,262 @@ body, .stage { font-family: var(--body); color: var(--ink); -webkit-font-smoothi
 .pg-top .pg-stats > div:last-child { white-space: nowrap; }
 /* the toast: a dark glass pill */
 .pg-msg { border-radius: 20px !important; background: rgba(43,29,22,.82) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 12px 30px rgba(43,29,22,.3), inset 0 1px 0 rgba(255,255,255,.12) !important; font-weight: 700; }
+
+/* ===================================================================================================
+   Round 2: the postcard turns over, the gift box, the journey map, the status pill, Friends
+   =================================================================================================== */
+/* ---------- the postcard: a picture on the front, the note on the back ---------- */
+.pw-card { padding: 0 !important; background: none !important; box-shadow: none !important; perspective: 1200px; cursor: pointer; outline: 0; }
+.pw-flip { position: relative; display: grid; transform-style: preserve-3d; transition: transform .9s var(--spring); }
+.pw-flip.over { transform: rotateY(180deg); }
+.pw-face { grid-area: 1 / 1; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 8px; background: #fffdf7; padding: 12px 12px 14px;
+  box-shadow: 0 30px 50px -12px rgba(0,0,0,.55), inset 0 0 0 1px rgba(120,90,60,.08); position: relative; overflow: hidden; }
+/* a deckled (torn paper) edge and a little paper grain */
+.pw-face::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: 8px; opacity: .35; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .35  0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>"); }
+.pw-front .pw-frontcap { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.pw-front .pw-postwhere { margin: 0; }
+.pw-turn { font-style: normal; font-family: var(--display); font-weight: 600; font-size: .78rem; color: #b8461f; background: #fff0e6; padding: 3px 9px; border-radius: 99px; animation: ux-nudge 2.4s ease-in-out infinite; }
+@keyframes ux-nudge { 0%, 70%, 100% { transform: none; } 80% { transform: rotate(-6deg) scale(1.06); } 90% { transform: rotate(4deg); } }
+.pw-back { transform: rotateY(180deg); display: flex; flex-direction: column; min-height: 0;
+  background: repeating-linear-gradient(180deg, transparent 0 29px, rgba(110,140,200,.14) 29px 30px), #fffdf7; }
+.pw-back .pw-stamp { right: 14px; top: 14px; transform: rotate(4deg); }
+.pw-back .pw-mark { right: 48px; top: 44px; }
+.pw-backcols { flex: 1; display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; padding-top: 78px; }
+.pw-backmsg { border-right: 2px solid rgba(120,90,60,.18); padding-right: 10px; display: flex; flex-direction: column; justify-content: center; }
+.pw-back .pw-hand { font-size: 1.02rem; color: #2b2550; }
+.pw-addr { display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.pw-addr i { display: block; min-height: 18px; border-bottom: 1.5px solid rgba(80,60,40,.35); font-style: normal; font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; font-size: .86rem; color: #2b2550; }
+@media (prefers-reduced-motion: reduce) { .pw-flip { transition: none; } .pw-turn { animation: none; } }
+
+/* ---------- the gift box reveal ---------- */
+.ux-gift { position: fixed; inset: 0; z-index: 62; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #fff; text-align: center; overflow: hidden;
+  background: radial-gradient(60% 45% at 50% 45%, #6a4bd6 0%, #3a2470 55%, #1c1238 100%); animation: ux-fade .3s ease; --ray: rgba(255,214,120,.22); }
+.ux-gift[hidden] { display: none; }
+.ux-gift.paws { background: radial-gradient(60% 45% at 50% 45%, #ffb347 0%, #e0663a 55%, #6e2416 100%); }
+.ux-gift.jackpot { background: radial-gradient(60% 45% at 50% 45%, #ff8ac2 0%, #8e5cf0 50%, #2a1460 100%); --ray: rgba(255,240,170,.32); }
+.ux-gift.freeze { background: radial-gradient(60% 45% at 50% 45%, #bfe9ff 0%, #4aa8ff 50%, #1a3a7a 100%); --ray: rgba(255,255,255,.3); }
+.ux-rays { position: absolute; left: 50%; top: 46%; width: 180vmax; height: 180vmax; margin: -90vmax 0 0 -90vmax; opacity: 0; pointer-events: none;
+  background: repeating-conic-gradient(var(--ray) 0deg 8deg, transparent 8deg 24deg); -webkit-mask: radial-gradient(closest-side, #000 10%, transparent 70%); mask: radial-gradient(closest-side, #000 10%, transparent 70%);
+  transition: opacity .6s; animation: ux-spin 18s linear infinite; }
+.ux-gift.open .ux-rays { opacity: 1; }
+@keyframes ux-spin { to { transform: rotate(360deg); } }
+.ux-gtitle { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 2px; }
+.ux-gtitle small { font-family: var(--display); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+.ux-gtitle b { font-family: var(--display); font-weight: 700; font-size: 2.2rem; letter-spacing: -.02em; text-shadow: 0 4px 20px rgba(0,0,0,.25); }
+.ux-box { position: relative; z-index: 1; width: 170px; height: 170px; margin: 18px 0 6px; border: 0; padding: 0; background: none; cursor: pointer; animation: ux-pop .7s var(--spring) both, ux-idle 1.8s ease-in-out .8s infinite; }
+.ux-box .body { position: absolute; left: 14px; right: 14px; bottom: 0; height: 112px; border-radius: 14px; background: linear-gradient(160deg, #ff8a5b, #e0503a 60%, #b8361f);
+  box-shadow: inset 0 -12px 0 rgba(0,0,0,.12), inset 0 2px 0 rgba(255,255,255,.4), 0 20px 40px rgba(0,0,0,.35); }
+.ux-box .lid { position: absolute; left: 4px; right: 4px; top: 30px; height: 40px; z-index: 2; border-radius: 12px; background: linear-gradient(160deg, #ff9d6e, #ef5f40 60%, #c8432a);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 8px 14px rgba(0,0,0,.22); transition: transform .7s var(--spring), opacity .5s .3s; }
+.ux-box .body u, .ux-box .lid u { position: absolute; top: 0; bottom: 0; left: 50%; width: 26px; margin-left: -13px; background: linear-gradient(90deg, #ffd25a, #ffe98a 50%, #f2b33a); }
+.ux-box .bow { position: absolute; left: 50%; top: -6px; z-index: 3; font-size: 3.4rem; font-style: normal; transform: translateX(-50%); transition: transform .7s var(--spring), opacity .5s .3s; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+.ux-box.s1 { animation: ux-shake1 .45s ease; }
+.ux-box.s2 { animation: ux-shake2 .5s ease; }
+.ux-box.s3 { animation: ux-shake3 .6s ease infinite; }
+@keyframes ux-idle { 0%, 80%, 100% { transform: none; } 85% { transform: rotate(-4deg); } 90% { transform: rotate(4deg); } 95% { transform: rotate(-2deg); } }
+@keyframes ux-shake1 { 25% { transform: rotate(-6deg) scale(1.04); } 75% { transform: rotate(6deg) scale(1.04); } }
+@keyframes ux-shake2 { 20% { transform: rotate(-10deg) scale(1.08) translateY(-6px); } 50% { transform: rotate(10deg) scale(1.1); } 80% { transform: rotate(-6deg) scale(1.06); } }
+@keyframes ux-shake3 { 15% { transform: rotate(-12deg) scale(1.12) translateY(-10px); } 45% { transform: rotate(12deg) scale(1.14) translateY(-4px); } 75% { transform: rotate(-8deg) scale(1.12); } }
+.ux-gift.open .ux-box { animation: none; transform: scale(.9) translateY(30px); transition: transform .6s var(--spring); }
+.ux-gift.open .ux-box .lid { transform: translateY(-160px) rotate(-28deg); opacity: 0; }
+.ux-gift.open .ux-box .bow { transform: translate(-30%, -200px) rotate(40deg); opacity: 0; }
+.ux-prize { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 0; }
+.ux-prize:empty { display: none; }
+.ux-prize .ic { font-size: 3.6rem; line-height: 1; animation: ux-pop .7s var(--spring) both; margin-top: -40px; filter: drop-shadow(0 8px 16px rgba(0,0,0,.3)); }
+.ux-prize b { font-family: var(--display); font-weight: 700; font-size: 2rem; animation: ux-up .6s var(--spring) .1s both; }
+.ux-prize b.num { font-size: 5.4rem; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; background: linear-gradient(180deg, #fff, #ffe7a0); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 18px rgba(0,0,0,.3)); }
+.ux-prize small { font-weight: 800; font-size: 1.02rem; opacity: .95; max-width: 20em; animation: ux-up .6s var(--spring) .25s both; }
+.ux-gfoot { position: relative; z-index: 1; min-height: 70px; display: flex; align-items: flex-end; }
+.ux-collect { min-width: 210px; min-height: 56px; border: 0; border-radius: 99px; background: #fff; color: #2b1d16; font-family: var(--display); font-weight: 600; font-size: 1.15rem; box-shadow: 0 5px 0 rgba(0,0,0,.2), 0 12px 26px rgba(0,0,0,.25); animation: ux-up .6s var(--spring) .45s both; }
+.ux-collect:active { transform: translateY(3px); }
+.ux-collect[hidden] { display: none; }
+
+/* ---------- the growing-up journey map ---------- */
+.pw-journey { display: block; width: 100%; height: auto; margin: 6px 0 2px; overflow: visible; }
+.pw-jpath { fill: none; stroke: rgba(122,100,88,.18); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 2 14; }
+.pw-jdone { fill: none; stroke: #ff9a52; stroke-width: 10; stroke-linecap: round; filter: drop-shadow(0 3px 6px rgba(240,100,50,.35)); transition: stroke-dasharray 1.2s var(--spring); }
+.pw-jdot { fill: #efe6de; stroke: #fff; stroke-width: 3; }
+.pw-jn.have .pw-jdot { fill: #ffe3c4; }
+.pw-jn.cur .pw-jdot { fill: #fff; stroke: #ff8a45; stroke-width: 4; }
+.pw-jglow { fill: rgba(255,154,82,.28); animation: pw-jpulse 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes pw-jpulse { 50% { transform: scale(1.25); opacity: .4; } }
+.pw-jic { font-size: 18px; }
+.pw-jn:not(.have) .pw-jic { opacity: .55; }
+.pw-jname { font-family: var(--display); font-weight: 600; font-size: 12px; fill: #2b1d16; }
+.pw-jdays { font-family: var(--body); font-weight: 800; font-size: 10px; fill: #7a6458; }
+.pw-jn.cur .pw-jdays { fill: #e0663a; }
+
+/* ---------- the status pill ---------- */
+.ux-pill { position: absolute; left: 0; right: 0; top: calc(100% + 10px); display: flex; justify-content: center; pointer-events: none; }
+.ux-pill .in { display: inline-flex; align-items: center; gap: 8px; max-width: calc(100% - 140px); margin-left: 120px; padding: 7px 14px 7px 10px; border-radius: 99px; overflow: hidden; white-space: nowrap;
+  background: rgba(30,22,18,.86); color: #fff; font-family: var(--display); font-weight: 600; font-size: .86rem;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 8px 22px rgba(30,20,10,.28), inset 0 1px 0 rgba(255,255,255,.12);
+  transition: width .5s var(--spring); }
+.ux-pill .tx { overflow: hidden; text-overflow: ellipsis; transition: opacity .18s, transform .18s; }
+.ux-pill .tx.swap { opacity: 0; transform: translateY(6px); }
+.ux-pill .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #ffc23d; box-shadow: 0 0 0 0 rgba(255,194,61,.6); animation: ux-dot 2s ease-out infinite; }
+.ux-pill[data-s="done"] .dot { background: #5bd28a; box-shadow: none; animation: none; }
+.ux-pill[data-s="turn"] .dot, .ux-pill[data-s="start"] .dot { background: #ff8a45; }
+.ux-pill[data-s="trip"] .dot, .ux-pill[data-s="post"] .dot { background: #7cc4f2; }
+.ux-pill[data-s="wait"] .dot { background: #b9a8ff; }
+.ux-pill.bump .in { animation: ux-bump .5s var(--spring); }
+@keyframes ux-dot { 70% { box-shadow: 0 0 0 7px rgba(255,194,61,0); } 100% { box-shadow: 0 0 0 0 rgba(255,194,61,0); } }
+@keyframes ux-bump { 40% { transform: scale(1.06); } }
+
+/* ---------- Friends: bubbles and the crew ---------- */
+.ux-soctop { display: flex; flex-direction: column; gap: 14px; margin-bottom: 4px; }
+.ux-soctop[hidden] { display: none; }
+.ux-bubbles { display: flex; gap: 14px; overflow-x: auto; padding: 4px 2px 6px; scrollbar-width: none; }
+.ux-bubbles::-webkit-scrollbar { display: none; }
+.ux-bub { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; gap: 5px; width: 68px; padding: 0; border: 0; background: none; color: var(--ink); transition: transform .35s var(--spring); }
+.ux-bub:active { transform: scale(.9); }
+.ux-bub .ring { display: grid; place-items: center; width: 66px; height: 66px; border-radius: 50%; padding: 3px; background: rgba(122,100,88,.18); }
+.ux-bub.on .ring { background: conic-gradient(from 200deg, #ffc23d, #ff6a3d, #f0709a, #8e6cf0, #ffc23d); animation: ux-ringspin 6s linear infinite; }
+.ux-bub.busy .ring { background: conic-gradient(from 0deg, #5ac8fa, #8e6cf0, #5ac8fa); }
+@keyframes ux-ringspin { to { filter: hue-rotate(40deg); } }
+.ux-bub .av { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: #fff; box-shadow: 0 0 0 3px #fff7ef; font-size: 1.4rem; }
+.ux-bub .av img { width: 120%; height: 120%; object-fit: cover; }
+.ux-bub.add .av { background: linear-gradient(160deg, #fff, #ffe9d8); color: var(--brand); }
+.ux-bub small { max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; font-size: .74rem; }
+.ux-bub .tag { position: absolute; top: 54px; left: 50%; transform: translateX(-50%); padding: 1px 7px; border-radius: 99px; font-style: normal; font-family: var(--display); font-weight: 600; font-size: .6rem; letter-spacing: .06em;
+  background: linear-gradient(90deg, #ff5f45, #f0709a); color: #fff; box-shadow: 0 0 0 2px #fff7ef; }
+.ux-crew { border-radius: 24px; padding: 14px 16px; color: #fff; background: linear-gradient(140deg, #ff9a52 0%, #e0663a 55%, #c2402a 100%); box-shadow: 0 12px 26px rgba(224,102,58,.3), inset 0 1px 0 rgba(255,255,255,.35); }
+.ux-crew .hd { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ux-crew .hd b { font-family: var(--display); font-weight: 600; font-size: 1.15rem; }
+.ux-crew .hd small { font-weight: 800; opacity: .92; }
+.ux-crew .row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+.ux-crew .m { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 99px; background: rgba(255,255,255,.18); box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); }
+.ux-crew .m .av { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.3); font-family: var(--display); font-weight: 700; }
+.ux-crew .m.fed .av { background: #fff; color: #e0663a; }
+.ux-crew .m small { font-weight: 800; }
+.ux-crew .m em { font-style: normal; font-size: .72rem; font-weight: 800; opacity: .85; }
+/* chat rows as soft glass cards */
+.pg-chatrow { border-radius: 22px !important; background: rgba(255,255,255,.78) !important; box-shadow: var(--glass-rim), var(--e1) !important; border: 0 !important; margin-bottom: 8px; }
+.pg-chatrow.new { box-shadow: var(--glass-rim), 0 0 0 2px rgba(224,102,58,.35), var(--e1) !important; }
+.pg-soctabs { background: rgba(122,100,88,.1) !important; border-radius: 99px !important; padding: 4px !important; gap: 4px !important; margin: 0 16px 10px !important; }
+.pg-soctabs button { border-radius: 99px !important; border: 0 !important; background: transparent !important; color: var(--ink-2) !important; font-family: var(--display); font-weight: 600; box-shadow: none !important; }
+.pg-soctabs button[aria-selected="true"] { background: #fff !important; color: var(--ink) !important; box-shadow: var(--e1) !important; }
+.pw-turn { white-space: nowrap; flex: none; }
+
+/* ===================================================================================================
+   Round 2b: every other screen gets the same look
+   =================================================================================================== */
+/* ---------- the menu: a full sheet with grouped glass lists ---------- */
+.pg-menu { background: linear-gradient(180deg, #fff6ee 0%, #fff1e6 100%) !important; border: 0 !important; box-shadow: var(--e3) !important; }
+.pg-menu .pg-panelhead h2 { font-family: var(--display); font-weight: 600; font-size: 1.6rem; letter-spacing: -.01em; }
+.pg-menuhead { font-family: var(--display); font-weight: 600 !important; letter-spacing: .08em; color: var(--ink-2) !important; background: none !important; box-shadow: none !important; }
+.pg-group, .pg-list { border-radius: 22px !important; border: 0 !important; background: rgba(255,255,255,.82) !important; box-shadow: var(--glass-rim), var(--e1) !important; overflow: hidden; }
+.pg-li { border-color: rgba(122,100,88,.1) !important; transition: background .2s; }
+.pg-li:active { background: rgba(224,102,58,.06) !important; }
+.pg-li .ic { border-radius: 12px !important; }
+.pg-li .lbl { font-weight: 700; }
+.pg-h, .pg-menu h3 { font-family: var(--display); font-weight: 600; letter-spacing: .06em; color: var(--ink-2) !important; }
+.pg-menu .pg-li[aria-pressed="true"] { background: var(--brand-tint) !important; }
+
+/* ---------- every sheet's lists and cards ---------- */
+.pg-sheet .pg-card, .pg-sheet ul > li, .pg-sheet ol > li { border-radius: 18px; }
+.pg-hint, .pg-note { color: var(--ink-2) !important; }
+.pg-linkbtn { font-family: var(--display); font-weight: 600; color: var(--brand-dark) !important; }
+
+/* ---------- daily: the gift card and quests ---------- */
+.pg-giftbox { border: 0 !important; border-radius: 26px !important; color: #fff !important; position: relative; overflow: hidden;
+  background: linear-gradient(140deg, #8e6cf0 0%, #e05a9e 60%, #ff8a52 100%) !important; box-shadow: 0 14px 30px rgba(160,80,200,.32), inset 0 1px 0 rgba(255,255,255,.35) !important; transition: transform .35s var(--spring); }
+.pg-giftbox::before { content: ""; position: absolute; inset: -50%; background: repeating-conic-gradient(rgba(255,255,255,.12) 0 10deg, transparent 10deg 30deg); animation: ux-spin 30s linear infinite; pointer-events: none; }
+.pg-giftbox > * { position: relative; }
+.pg-giftbox * { color: #fff !important; }
+.pg-giftbox .box { font-size: 3.2rem !important; animation: ux-idle 2s ease-in-out infinite; display: inline-block; filter: drop-shadow(0 8px 12px rgba(0,0,0,.25)); }
+.pg-giftbox b { font-family: var(--display); font-weight: 600; font-size: 1.35rem !important; }
+.pg-giftbox:active { transform: scale(.97); }
+.pg-giftbox.opened { background: linear-gradient(140deg, #5bd28a, #2fa36a) !important; box-shadow: 0 10px 24px rgba(47,163,106,.3) !important; }
+.pg-giftbox.opened::before, .pg-giftbox.opened .box { animation: none; }
+#g-quests li { border-radius: 20px !important; border: 0 !important; background: rgba(255,255,255,.85) !important; box-shadow: var(--glass-rim), var(--e1) !important; }
+#g-quests li.ready { box-shadow: var(--glass-rim), 0 0 0 2px rgba(255,194,61,.8), 0 8px 20px rgba(255,170,40,.25) !important; }
+#g-quests li.claimed { opacity: .7; }
+#g-quests li i, #g-quests .bar { border-radius: 99px !important; }
+.pg-dailysheet h3, #g-questsum { font-family: var(--display); font-weight: 600; }
+
+/* ---------- ranks ---------- */
+#g-ranks li { border: 0 !important; border-radius: 20px !important; background: rgba(255,255,255,.85) !important; box-shadow: var(--glass-rim), var(--e1) !important; margin-bottom: 8px; }
+#g-ranks li.cur, #g-ranks li.on, #g-ranks li[aria-current] { background: linear-gradient(140deg, #fff1e2, #ffe1c8) !important; box-shadow: var(--glass-rim), 0 0 0 2px rgba(224,102,58,.35) !important; }
+
+/* ---------- the streak calendar ---------- */
+.pg-calbig { border-radius: 24px !important; border: 0 !important; color: #fff !important; background: linear-gradient(150deg, #ffcf6b 0%, #ff8a45 52%, #f0583a 100%) !important; box-shadow: 0 12px 26px rgba(240,88,58,.32), inset 0 1px 0 rgba(255,255,255,.5) !important; }
+.pg-calbig * { color: #fff !important; }
+.pg-calbig b { font-family: var(--display); font-weight: 700; font-size: 2.6rem !important; letter-spacing: -.03em; }
+.pg-calcard { border-radius: 24px !important; border: 0 !important; background: #fffaf5 !important; box-shadow: var(--glass-rim), var(--e1) !important; }
+.pg-calnav b { font-family: var(--display); font-weight: 600; }
+.pg-calgrid .day { border-radius: 12px !important; transition: transform .3s var(--spring); }
+.pg-calgrid .day.full { background: linear-gradient(160deg, #ffb347, #ff6a3d) !important; color: #fff !important; box-shadow: 0 4px 10px rgba(255,106,61,.3); }
+.pg-calgrid .day.half { background: #ffe3c4 !important; }
+.pg-calgrid .day.frozen { background: linear-gradient(160deg, #d9f2ff, #9fd6ff) !important; }
+.pg-calgrid .day.today { box-shadow: 0 0 0 2.5px var(--brand) !important; }
+
+/* ---------- history and head-to-head ---------- */
+.pg-histlist li, .pg-h2hcard { border-radius: 20px !important; border: 0 !important; background: rgba(255,255,255,.85) !important; box-shadow: var(--glass-rim), var(--e1) !important; }
+.pg-histlist .res.won { color: #2fa36a !important; } .pg-histlist .res.lost { color: #d0452f !important; }
+.pg-h2hvs img { border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 6px 14px rgba(0,0,0,.15); }
+
+/* ---------- the game sheet (Solo / With others / Challenge) ---------- */
+.pg-gamepage { background: radial-gradient(120% 60% at 50% 0%, rgba(255,200,150,.55), transparent 60%), #fff6ee !important; }
+.pg-gamepage .pg-modebtn { border: 0 !important; border-radius: 24px !important; background: rgba(255,255,255,.85) !important; box-shadow: var(--glass-rim), var(--e2) !important; transition: transform .35s var(--spring); }
+.pg-gamepage .pg-modebtn:active { transform: scale(.96); }
+.pg-gamepage .pg-modebtn.main { background: linear-gradient(140deg, #ff9a52, #e0663a 60%, #c2402a) !important; color: #fff !important; box-shadow: 0 6px 0 var(--brand-dark), 0 14px 28px var(--brand-glow) !important; }
+.pg-gamepage .pg-modebtn.main * { color: #fff !important; }
+.pg-gamepage .pg-modebtn.chal { background: linear-gradient(140deg, #2b2160, #5b3fd6) !important; color: #fff !important; }
+.pg-gamepage .pg-modebtn.chal * { color: #fff !important; }
+.pg-modebtn b { font-family: var(--display); font-weight: 600; }
+.pg-modeart { filter: drop-shadow(0 12px 18px rgba(0,0,0,.2)); animation: ux-float 4s ease-in-out infinite; }
+
+/* ---------- chat ---------- */
+.pg-chatpage { background:
+  radial-gradient(100% 40% at 0% 0%, rgba(255,214,180,.5), transparent 60%),
+  radial-gradient(100% 50% at 100% 100%, rgba(190,220,255,.45), transparent 60%), #fff7f0 !important; }
+.pg-chatlist li.me .b { background: linear-gradient(160deg, #ff8a52, var(--brand)) !important; color: #fff !important; border-radius: 22px 22px 6px 22px !important; box-shadow: 0 6px 14px var(--brand-glow) !important; border: 0 !important; }
+.pg-chatlist li.them .b { background: #fff !important; border-radius: 22px 22px 22px 6px !important; box-shadow: var(--e1), inset 0 0 0 1px rgba(122,100,88,.08) !important; border: 0 !important; }
+.pg-chatlist li .b { animation: ux-msgin .35s var(--spring) both; }
+@keyframes ux-msgin { from { transform: translateY(10px) scale(.96); opacity: 0; } }
+.pg-chatform { background: rgba(255,255,255,.7) !important; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 0 !important; box-shadow: 0 -1px 0 rgba(255,255,255,.9), 0 -8px 24px rgba(80,40,20,.08) !important; }
+.pg-chatform input { border-radius: 99px !important; border: 0 !important; background: rgba(122,100,88,.08) !important; }
+.pg-chatform .pg-btn { border-radius: 50% !important; }
+.pg-chatlist li.pg-chatday { font-family: var(--display); font-weight: 600; color: var(--ink-2); }
+
+/* ---------- rooms ---------- */
+#g-rooms .pg-playbody > *:not(.pg-hint):not(p), #g-roompage .pg-card { border-radius: 22px !important; }
+#g-rooms li, .pg-roomrow { border: 0 !important; border-radius: 20px !important; background: rgba(255,255,255,.85) !important; box-shadow: var(--glass-rim), var(--e1) !important; }
+
+/* ---------- the store: pet cards and the coin pill ---------- */
+.pg-stcard, #g-store .pg-petcard, #g-store [class*="card"]:not(.pg-feedcard) { border-radius: 22px; }
+#g-store .pg-seg, #g-store .pg-tabs { background: rgba(122,100,88,.1) !important; border-radius: 99px !important; padding: 4px !important; border: 0 !important; }
+
+/* ---------- small things everywhere ---------- */
+.pg-tabs button { font-family: var(--display); font-weight: 600; }
+.pg-chip, .pg-pillbtn { transition: transform .3s var(--spring); }
+.pg-pillbtn:active { transform: scale(.94); }
+.pg-x { width: 36px !important; height: 36px !important; }
+input, select, textarea { border-radius: 14px; }
+.pg-ask, .pg-msgcard, #g-ask .pg-card { border-radius: 28px !important; border: 0 !important; box-shadow: var(--glass-rim), var(--e3) !important; }
+
+/* ---------- home: floating specks in the sky, and a shine on Feed while it waits ---------- */
+.ux-motes { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity 1.2s; }
+.stage.ux-sky .ux-motes { opacity: 1; }
+.ux-motes i { position: absolute; border-radius: 50%; background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.95), rgba(255,236,210,.35) 55%, transparent 72%); filter: blur(.5px);
+  animation-name: ux-drift, ux-twinkle; animation-timing-function: ease-in-out, ease-in-out; animation-iteration-count: infinite, infinite; animation-direction: alternate, alternate; }
+@keyframes ux-drift { from { transform: translate(-14px, 10px); } to { transform: translate(18px, -22px); } }
+@keyframes ux-twinkle { from { opacity: .25; } to { opacity: .9; } }
+:root[data-phase="evening"] .ux-motes i { background: radial-gradient(circle at 35% 35%, rgba(255,240,200,.95), rgba(255,170,120,.35) 55%, transparent 72%); }
+.pg-feed { position: relative; overflow: hidden; }
+.pg-feed:not([disabled])::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-20deg); animation: ux-shine 4.5s ease-in-out 1.5s infinite; }
+@keyframes ux-shine { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .pg-feed::after { animation: none !important; display: none; } }
+.pg-calgrid .day { background: #f8efe7; } .pg-calgrid .day.off { background: none; }
+@media (max-width: 380px) { .ux-pill .in { margin-left: 96px; max-width: calc(100% - 104px); font-size: .82rem; } }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#2f7fe0">
+<meta name="theme-color" content="#e0663a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pet Streak">
@@ -4105,15 +4356,23 @@ body, .stage { font-family: var(--body); color: var(--ink); -webkit-font-smoothi
     <!-- a postcard: the envelope opens, then the card and the souvenir -->
     <div class="pg pw-post" id="g-post" hidden role="dialog" aria-label="Postcard">
       <div class="pw-bigenv" aria-hidden="true"><i class="body"></i><i class="flap"></i><i class="seal">🐾</i></div>
-      <div class="pw-card" id="g-postcard" hidden>
-        <span class="pw-stamp" id="g-poststamp">🏖️</span><span class="pw-mark" id="g-postmark"></span>
-        <div id="g-postpic"></div>
-        <small class="pw-postwhere" id="g-postplace"></small>
-        <p class="pw-hand" id="g-postnote"></p>
-        <p class="pw-hand pw-sign" id="g-postsign"></p>
+      <div class="pw-card" id="g-postcard" hidden role="button" tabindex="0" aria-label="Postcard: tap to turn it over">
+        <div class="pw-flip" id="g-postflip">
+          <div class="pw-face pw-front">
+            <div id="g-postpic"></div>
+            <div class="pw-frontcap"><small class="pw-postwhere" id="g-postplace"></small><em class="pw-turn">↻ Turn over</em></div>
+          </div>
+          <div class="pw-face pw-back">
+            <span class="pw-stamp" id="g-poststamp">🏖️</span><span class="pw-mark" id="g-postmark"></span>
+            <div class="pw-backcols">
+              <div class="pw-backmsg"><p class="pw-hand" id="g-postnote"></p><p class="pw-hand pw-sign" id="g-postsign"></p></div>
+              <div class="pw-addr"><i></i><i id="g-postto"></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="pw-souv" id="g-postsouv" hidden><span class="ic" id="g-souvic">💎</span><span class="pg-grow"><b id="g-souvname"></b><small id="g-souvsub"></small></span></div>
-      <div class="pw-postacts" id="g-postacts" hidden><button type="button" class="pg-btn" id="g-postalbum">🧳 Souvenirs</button><button type="button" class="pg-btn pg-primary" id="g-postok">Lovely! 💛</button></div>
+      <div class="pw-postacts" id="g-postacts" hidden><button type="button" class="pg-btn" id="g-postalbum">🧳 Souvenirs</button><button type="button" class="pg-btn" id="g-postshare">📤 Share</button><button type="button" class="pg-btn pg-primary" id="g-postok">Lovely! 💛</button></div>
     </div>
     <!-- growing up: the big moment when the pet reaches a new stage -->
     <div class="pg pw-grow" id="g-grow" hidden role="dialog" aria-label="Growing up">
@@ -9510,6 +9769,8 @@ body, .stage { font-family: var(--body); color: var(--ink); -webkit-font-smoothi
       $("g-postnote").textContent = pl.notes[(r.note || 0) % pl.notes.length];
       $("g-postsign").textContent = "— " + p.name + " 🐾";
       $("g-postplace").textContent = "Greetings from the " + pl.name;
+      $("g-postto").textContent = "To: " + (p.members || []).map(function (m) { return m.me ? "you" : m.name; }).join(" & ");
+      $("g-postflip").classList.remove("over"); lastPost = { pic: pic, place: pl.name, name: p.name };
       $("g-souvic").textContent = sv[0];
       $("g-souvname").innerHTML = esc(sv[1]) + (r.rare ? ' <span class="pw-rare">Rare</span>' : "") + (r.new ? ' <span class="pw-new">New</span>' : "");
       $("g-souvsub").textContent = (r.set_done ? "🏆 Set complete! " : r.have + "/4 of the " + pl.name + " set · ") + "+" + r.paws + " 🐾";
@@ -9519,6 +9780,8 @@ body, .stage { font-family: var(--body); color: var(--ink); -webkit-font-smoothi
         $("g-postcard").hidden = false;
         burst(window.innerWidth / 2, window.innerHeight * 0.4, { n: r.set_done ? 120 : 70, star: true, speed: 9 });
       }, 650);
+      // after a look at the picture, the card turns over by itself to show the note (tap to turn it back)
+      setTimeout(function () { if (!$("g-post").hidden) { $("g-postflip").classList.add("over"); api.sfx("pat"); } }, 2300);
       setTimeout(function () { $("g-postsouv").hidden = false; $("g-postacts").hidden = false; api.sfx("coin"); }, 1300);
       if (r.set_done) setTimeout(function () { burst(window.innerWidth / 2, window.innerHeight * 0.3, { n: 140, speed: 11 }); api.sfx("levelUp"); }, 1500);
       postBusy = false;
@@ -9544,11 +9807,31 @@ body, .stage { font-family: var(--body); color: var(--ink); -webkit-font-smoothi
       $("g-growcard").innerHTML =
         '<div class="pw-growtop"><span class="pw-growic">' + s.ic + '</span><span class="pg-grow"><b>' + esc(p.name) + " is " + (st === 0 ? "a " : st === 4 ? "a " : "") + s.name + "</b>" +
         "<small>" + e.days + (e.days === 1 ? " day" : " days") + " fed · " + (nx ? (nx.days - e.days) + " more to " + nx.name + " " + nx.ic : "the highest stage!") + "</small></span></div>" +
-        '<div class="pw-track">' + STAGES.map(function (x, i) {
-          return '<span class="' + (i <= st ? "have" : "") + (i === st ? " cur" : "") + '"><i>' + x.ic + "</i><small>" + x.name + "</small></span>";
-        }).join("") + '<b style="width:' + Math.min(100, (st + (nx ? Math.max(0, (e.days - s.days) / (nx.days - s.days)) : 0)) / 4 * 100).toFixed(1) + '%"></b></div>';
+        journey(p, e, st, nx ? Math.min(1, Math.max(0, (e.days - s.days) / (nx.days - s.days))) : 0);
       if (tab === "trip") drawTrips(p, e);
       if (tab === "souv") drawSouv(p, e);
+    }
+    // the journey map: a winding trail through the five stages, walked as far as the pet has grown
+    var JPTS = [[34, 112], [98, 46], [166, 104], [234, 44], [296, 98]];
+    function journey(p, e, st, part) {
+      var d = "M" + JPTS[0].join(" ");
+      for (var i = 1; i < JPTS.length; i++) {
+        var a = JPTS[i - 1], b = JPTS[i], mx = (a[0] + b[0]) / 2;
+        d += " C" + mx + " " + a[1] + " " + mx + " " + b[1] + " " + b[0] + " " + b[1];
+      }
+      var pct = Math.min(100, (st + part) / 4 * 100), pic = null;
+      try { pic = api.snap(160); } catch (er) {}
+      var nodes = STAGES.map(function (x, i) {
+        var pt = JPTS[i], have = i <= st, cur = i === st;
+        return '<g class="pw-jn' + (have ? " have" : "") + (cur ? " cur" : "") + '" transform="translate(' + pt[0] + " " + pt[1] + ')">' +
+          (cur ? '<circle r="27" class="pw-jglow"/>' : "") + '<circle r="' + (cur ? 22 : 17) + '" class="pw-jdot"/>' +
+          (cur && pic ? '<clipPath id="pw-jclip"><circle r="20"/></clipPath><image href="' + pic + '" x="-24" y="-26" width="48" height="48" clip-path="url(#pw-jclip)"/>'
+                      : '<text y="7" text-anchor="middle" class="pw-jic">' + (have ? x.ic : "❔") + "</text>") +
+          '<text y="' + (pt[1] < 80 ? -30 : 40) + '" text-anchor="middle" class="pw-jname">' + x.name + "</text>" +
+          '<text y="' + (pt[1] < 80 ? -18 : 52) + '" text-anchor="middle" class="pw-jdays">' + (have ? (cur ? "now" : "✓") : x.days + " days") + "</text></g>";
+      }).join("");
+      return '<svg class="pw-journey" viewBox="0 0 330 160" role="img" aria-label="' + esc(p.name) + " is at the " + STAGES[st].name + ' stage">' +
+        '<path d="' + d + '" class="pw-jpath"/><path d="' + d + '" class="pw-jdone" pathLength="100" style="stroke-dasharray:' + pct.toFixed(1) + ' 100"/>' + nodes + "</svg>";
     }
     function drawTrips(p, e) {
       var box = $("g-wt-trip"), t = e.trip; box.innerHTML = "";
@@ -9828,6 +10111,21 @@ body, .stage { font-family: var(--body); color: var(--ink); -webkit-font-smoothi
     $("g-envelope").addEventListener("click", openPostcard);
     $("g-tripcall").addEventListener("click", callHome);
     $("g-tripmore").addEventListener("click", function () { openWorld("souv"); });
+    var lastPost = null;
+    function flipPost() { $("g-postflip").classList.toggle("over"); api.sfx("pat"); buzz(10); }
+    $("g-postcard").addEventListener("click", flipPost);
+    $("g-postcard").addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flipPost(); } });
+    // share the postcard's picture (the phone's share sheet, or a download on a computer)
+    $("g-postshare").addEventListener("click", function () {
+      if (!lastPost) return;
+      lastPost.pic.toBlob(function (b) {
+        if (!b) return;
+        var file = new File([b], "postcard.png", { type: "image/png" }), txt = lastPost.name + " sent us a postcard from the " + lastPost.place + "! 🐾 #PetStreak";
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], text: txt }).catch(function () {}); return; }
+        var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "postcard.png"; document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      }, "image/png");
+    });
     $("g-postalbum").addEventListener("click", function () { $("g-post").hidden = true; openWorld("souv"); });
     $("g-postok").addEventListener("click", function () { $("g-post").hidden = true; api.playOnce("Happy"); api.render(); });
     $("g-growok").addEventListener("click", endGrow);
@@ -9870,6 +10168,19 @@ body, .stage { font-family: var(--body); color: var(--ink); -webkit-font-smoothi
     new MutationObserver(placeBlob).observe(tabs, { subtree: true, attributes: true, attributeFilter: ["class", "hidden"] });
     window.addEventListener("resize", placeBlob);
     setTimeout(placeBlob, 300);
+
+    // ---------- the sky's floating specks (behind the pet, only on the living sky) ----------
+    var stageEl = document.querySelector(".stage");
+    if (stageEl && !reduce) {
+      var motes = document.createElement("div"); motes.className = "ux-motes"; motes.setAttribute("aria-hidden", "true");
+      for (var mi = 0; mi < 14; mi++) {
+        var m = document.createElement("i"), sz = 6 + Math.random() * 22;
+        m.style.cssText = "left:" + (Math.random() * 100).toFixed(1) + "%;top:" + (8 + Math.random() * 70).toFixed(1) + "%;width:" + sz.toFixed(0) + "px;height:" + sz.toFixed(0) + "px;animation-duration:" +
+          (14 + Math.random() * 16).toFixed(1) + "s," + (3 + Math.random() * 4).toFixed(1) + "s;animation-delay:-" + (Math.random() * 20).toFixed(1) + "s,-" + (Math.random() * 4).toFixed(1) + "s";
+        motes.appendChild(m);
+      }
+      stageEl.insertBefore(motes, stageEl.firstChild);
+    }
 
     // ---------- confetti ----------
     var cc = null, parts = [], running = false;
@@ -10100,9 +10411,88 @@ body, .stage { font-family: var(--body); color: var(--ink); -webkit-font-smoothi
         })();
       }
     }
-    function onRender(p) { if (!storyOn) checkStreak(p); placeBlob(); }
+    // ---------- the status pill under the header: one line on how today is going; it morphs as things change ----------
+    var pill = document.createElement("div"); pill.className = "ux-pill"; pill.setAttribute("role", "status"); pill.setAttribute("aria-live", "polite");
+    pill.innerHTML = '<span class="in"><i class="dot"></i><span class="tx"></span></span>';
+    $("g-top").appendChild(pill);
+    var pillTxt = "";
+    function pillState(p) {
+      var who = api.others(p), fed = who.filter(function (m) { return m.fed_today; }), wait = who.filter(function (m) { return !m.fed_today; });
+      var names = function (l) { return l.map(function (m) { return m.name; }).join(" & "); };
+      var e = api.world && api.world.extras(p);
+      if (api.world && api.world.away(p)) return ["trip", "🎒 " + p.name + " is exploring" + (e && e.trip && e.trip.place && api.world.places[e.trip.place] ? " the " + api.world.places[e.trip.place].name : "")];
+      if (e && e.trip && e.trip.back && !e.trip.opened) return ["post", "📮 Postcard waiting!"];
+      if (api.fullToday(p)) return ["done", "✨ All fed · 🔥 " + p.streak];
+      if (api.iFed(p)) return ["wait", "✓ Waiting on " + names(wait)];
+      if (fed.length) return ["turn", "👋 " + names(fed) + " fed · you next!"];
+      return ["start", "🍎 First feed is yours"];
+    }
+    function drawPill(p) {
+      if (!p) return;
+      var st = pillState(p), txt = st[1];
+      pill.dataset.s = st[0];
+      if (txt === pillTxt) return;
+      var tx = pill.querySelector(".tx"), first = !pillTxt;
+      pillTxt = txt;
+      // morph: measure the new width, animate to it, swap the words mid-way
+      var inner = pill.querySelector(".in"), from = inner.getBoundingClientRect().width;
+      tx.textContent = txt; var to = inner.getBoundingClientRect().width;
+      if (first || reduce || !from) return;
+      tx.textContent = tx.dataset.old || txt; tx.classList.add("swap");
+      inner.style.width = from + "px"; void inner.offsetWidth; inner.style.width = to + "px";
+      setTimeout(function () { tx.textContent = txt; tx.classList.remove("swap"); }, 180);
+      setTimeout(function () { inner.style.width = ""; }, 520);
+      pill.classList.remove("bump"); void pill.offsetWidth; pill.classList.add("bump");
+    }
+    var _drawPill = drawPill;
+    drawPill = function (p) { var tx = pill.querySelector(".tx"); tx.dataset.old = tx.textContent; _drawPill(p); };
+    function onRender(p) { if (!storyOn) checkStreak(p); placeBlob(); drawPill(p); }
 
-    return { onData: onData, onRender: onRender, story: function (h) { var p = api.pet(); if (p) openStory(p, (h || 6) * 3600000); }, streak: function (a, b) { var p = api.pet(); if (p) streakMoment(p, a, b); }, confetti: confetti };
+    // ---------- the gift box: tap it three times (it shakes harder each time), then it bursts open ----------
+    var giftEl = null;
+    function gift(pending) {
+      return new Promise(function (resolve, reject) {
+        if (!giftEl) {
+          giftEl = document.createElement("div"); giftEl.className = "ux-gift"; giftEl.hidden = true;
+          giftEl.setAttribute("role", "dialog"); giftEl.setAttribute("aria-label", "Today's gift");
+          document.body.appendChild(giftEl);
+        }
+        var taps = 0, result = null, failed = null, opened = false;
+        giftEl.className = "ux-gift"; giftEl.hidden = false;
+        giftEl.innerHTML = '<i class="ux-rays" aria-hidden="true"></i><div class="ux-gtitle"><small>Today\'s gift</small><b>Tap to open!</b></div>' +
+          '<button type="button" class="ux-box" aria-label="Open the gift"><i class="lid"><u></u></i><i class="body"><u></u></i><i class="bow">🎀</i></button>' +
+          '<div class="ux-prize" aria-live="polite"></div><div class="ux-gfoot"><button type="button" class="ux-collect" hidden>Collect</button></div>';
+        var boxB = giftEl.querySelector(".ux-box"), title = giftEl.querySelector(".ux-gtitle b");
+        pending.then(function (r) { result = r; if (taps >= 3) open(); }, function (e) { failed = e; giftEl.hidden = true; reject(e); });
+        function open() {
+          if (opened || !result) return; opened = true;
+          var r = result, kind = r.kind === "freeze" ? "freeze" : r.jackpot || r.amount >= 50 ? "jackpot" : "paws";
+          giftEl.classList.add("open", kind); boxB.disabled = true;
+          api.sfx(kind === "paws" ? "happy" : "levelUp"); buzz([20, 30, 80]);
+          var prize = giftEl.querySelector(".ux-prize");
+          if (kind === "freeze") prize.innerHTML = '<div class="ic">❄️</div><b>A streak freeze!</b><small>It saves your streak if a day gets missed. Cosy 🧣</small>';
+          else {
+            prize.innerHTML = '<div class="ic">' + (kind === "jackpot" ? "💰" : "🐾") + '</div><b class="num">+<span>0</span></b><small>' + (kind === "jackpot" ? "JACKPOT! That's the biggest gift there is 🎉" : "paws for the store") + "</small>";
+            var n = prize.querySelector("span"), to = r.amount || 0, t0 = performance.now();
+            (function step(t) { var k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3); n.textContent = Math.round(to * e); if (k < 1) requestAnimationFrame(step); else api.sfx("coin"); })(t0);
+          }
+          title.textContent = kind === "jackpot" ? "WOW!" : kind === "freeze" ? "Ooh, frosty!" : "Yay!";
+          var cols = kind === "freeze" ? ["#bfe9ff", "#ffffff", "#7cc4f2", "#d9f2ff"] : kind === "jackpot" ? ["#b78bff", "#ffd27a", "#ff5c8a", "#8be0ff", "#ffffff"] : null;
+          setTimeout(function () { confetti(kind === "jackpot" ? 260 : 130, { x: innerWidth / 2, y: innerHeight * 0.45, cols: cols }); }, 120);
+          var c = giftEl.querySelector(".ux-collect"); c.hidden = false;
+          c.onclick = function () { giftEl.hidden = true; resolve(r); };
+        }
+        boxB.onclick = function () {
+          if (opened) return;
+          taps++; api.sfx("pat"); buzz(12 * taps);
+          boxB.classList.remove("s1", "s2", "s3"); void boxB.offsetWidth; boxB.classList.add("s" + Math.min(3, taps));
+          title.textContent = taps === 1 ? "Again!" : taps === 2 ? "One more…" : "…";
+          if (taps >= 3) { if (result) setTimeout(open, 350); else if (!failed) title.textContent = "Opening…"; }
+        };
+      });
+    }
+
+    return { gift: gift, pill: function () { pillTxt = ""; drawPill(api.pet()); }, onData: onData, onRender: onRender, story: function (h) { var p = api.pet(); if (p) openStory(p, (h || 6) * 3600000); }, streak: function (a, b) { var p = api.pet(); if (p) streakMoment(p, a, b); }, confetti: confetti };
   }
 
   // ---------- Pet Streak (real version) ----------
@@ -10119,7 +10509,7 @@ body, .stage { font-family: var(--body); color: var(--ink); -webkit-font-smoothi
     // The phone keeps a saved copy of the app (sw.js), so after an update the first open can still be the old
     // version. Each build stamps the page and writes version.json with the same stamp; when they differ, a banner
     // offers the new version, and Update fetches it fresh (sw.js saves it) before reloading.
-    var APP_BUILD = "20261216151010";   // replaced by build_real.ps1
+    var APP_BUILD = "20261217001706";   // replaced by build_real.ps1
     function checkForUpdate() {
       if (APP_BUILD === "dev" || !navigator.onLine) return;
       fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
@@ -10176,12 +10566,12 @@ body, .stage { font-family: var(--body); color: var(--ink); -webkit-font-smoothi
 
     // ---------- App colour themes (chosen in the menu, remembered on this phone) ----------
     var THEME_KEY = "petstreak.theme";
-    var THEMES = [["ocean", "Ocean blue", "#2175db"], ["lavender", "Lavender dream", "#7655ff"], ["coral", "Sunset coral", "#dc3912"],
+    var THEMES = [["panda", "Red panda", "#e0663a"], ["ocean", "Ocean blue", "#2175db"], ["lavender", "Lavender dream", "#7655ff"], ["coral", "Sunset coral", "#dc3912"],
                   ["berry", "Berry pink", "#dc2e6a"], ["green", "Forest green", "#2d8460"]];
     function applyTheme(id) {
       var t = THEMES.filter(function (x) { return x[0] === id; })[0] || THEMES[0], root = document.documentElement;
       THEMES.forEach(function (x) { root.classList.remove("theme-" + x[0]); });
-      if (t[0] !== "ocean") root.classList.add("theme-" + t[0]);   // ocean is the default colour set
+      if (t[0] !== "panda") root.classList.add("theme-" + t[0]);   // red panda (v2.css) is the default colour set
       var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute("content", t[2]);
       return t[0];
     }
@@ -14553,6 +14943,36 @@ body, .stage { font-family: var(--body); color: var(--ink); -webkit-font-smoothi
       var s = (Date.now() - Date.parse(at)) / 1000;
       return s < 60 ? "now" : s < 3600 ? Math.floor(s / 60) + "m" : s < 86400 ? Math.floor(s / 3600) + "h" : Math.floor(s / 86400) + "d";
     }
+    // the top of Chats: a row of friend bubbles (a glowing ring when they're online), then your pet's crew today
+    function drawSocTop() {
+      var top = $("g-soctop");
+      if (!top) { top = document.createElement("div"); top.id = "g-soctop"; top.className = "ux-soctop"; $("g-socchats").parentNode.insertBefore(top, $("g-socchats")); }
+      top.hidden = socialTab !== "chats";
+      if (top.hidden) return;
+      var fr = friends.filter(function (f) { return f.kind === "friend"; }).sort(function (a, b) { return (online[b.id] ? 1 : 0) - (online[a.id] ? 1 : 0); });
+      var html = '<div class="ux-bubbles" role="list"><button type="button" class="ux-bub add" data-add="1" role="listitem"><span class="ring"><span class="av">➕</span></span><small>Add</small></button>';
+      fr.forEach(function (f) {
+        var on = online[f.id];
+        html += '<button type="button" class="ux-bub' + (on ? " on" : "") + (on && on.busy ? " busy" : "") + '" data-id="' + esc(f.id) + '" role="listitem" aria-label="' + esc(f.name) + (on ? (on.busy ? ", playing" : ", online") : "") + '">' +
+          '<span class="ring"><span class="av"><img alt="" src="' + esc(petPic(f.pet && f.pet.variant)) + '"></span></span>' + (on ? '<i class="tag">' + (on.busy ? "🎮" : "LIVE") + "</i>" : "") + "<small>" + esc(f.name) + "</small></button>";
+      });
+      html += "</div>";
+      var p = pet();
+      if (p) {
+        var crew = (p.members || []), fedN = crew.filter(function (m) { return m.fed_today; }).length;
+        html += '<div class="ux-crew"><div class="hd"><b>' + esc(p.name) + "'s crew</b><small>" + fedN + "/" + crew.length + " fed today · 🔥 " + p.streak + "</small></div><div class=\"row\">" +
+          crew.map(function (m) {
+            return '<span class="m' + (m.fed_today ? " fed" : "") + '"><span class="av">' + esc((m.me ? "You" : m.name || "?").slice(0, 1).toUpperCase()) + "</span><small>" + esc(m.me ? "You" : m.name) + "</small><em>" + (m.fed_today ? "✓ fed" : "not yet") + "</em></span>";
+          }).join("") + "</div></div>";
+      }
+      top.innerHTML = html;
+      Array.prototype.forEach.call(top.querySelectorAll(".ux-bub"), function (b) {
+        b.onclick = function () {
+          if (b.dataset.add) { socialTab = "add"; renderSocial(); return; }
+          var f = friendOf(b.dataset.id); if (f) openChat(f);
+        };
+      });
+    }
     function renderSocial() {
       if ($("g-social").hidden) return;
       Array.prototype.forEach.call(document.querySelectorAll("#g-soctabs [data-tab]"), function (b) { b.setAttribute("aria-selected", b.dataset.tab === socialTab ? "true" : "false"); });
@@ -14562,6 +14982,7 @@ body, .stage { font-family: var(--body); color: var(--ink); -webkit-font-smoothi
       $("g-socreqdot").hidden = !reqs.length; $("g-socreqdot").textContent = reqs.length;
       var un = Object.keys(unread).reduce(function (a, k) { return a + unread[k]; }, 0);
       $("g-socchatdot").hidden = !un; $("g-socchatdot").textContent = un > 9 ? "9+" : un;
+      drawSocTop();
       // chats: everyone you can message, the newest conversation first
       var box = $("g-socchats"); box.innerHTML = "";
       var list = chatList || friends.filter(function (f) { return f.kind === "friend"; }).map(function (f) { return { id: f.id, name: f.name, pet: f.pet }; });
@@ -15789,6 +16210,15 @@ body, .stage { font-family: var(--body); color: var(--ink); -webkit-font-smoothi
     $("g-dailyclose").addEventListener("click", function () { $("g-daily").hidden = true; });
     $("g-giftbox").addEventListener("click", async function () {
       var box = this, p = pet(); if (box.disabled) return;
+      if (ux) {   // the big reveal (ux.js): tap the box three times, it bursts open
+        box.disabled = true;
+        try {
+          var got = await ux.gift(rpc("open_gift", { p_pet: p ? p.id : null }));
+          if (got.kind !== "freeze") floatText("+" + got.amount + " 🐾");
+          daily = daily || {}; daily.gift = got; drawDaily(); await loadAll({ quiet: true }); render();
+        } catch (e) { say(friendly(e.message)); box.disabled = false; }
+        return;
+      }
       box.disabled = true; box.classList.add("shake"); sfx("pat");
       var r; try { r = await rpc("open_gift", { p_pet: p ? p.id : null }); } catch (e) { say(friendly(e.message)); box.classList.remove("shake"); box.disabled = false; return; }
       setTimeout(async function () {
