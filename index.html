@@ -4432,6 +4432,42 @@ svg.ux-l { display: block; }
 .tg-sheet.solo .tg-q, .tg-sheet.solo .tg-notes, .tg-sheet.solo .tg-compose, .tg-sheet.solo .tg-pad { display: none !important; }
 #g-playbtn { display: none !important; }
 .tg-solo[hidden] { display: none !important; }
+/* ---------- (update_084) tricks and the memory book ---------- */
+.pg-trickbtn { position: relative; }
+.pg-trickbtn i { font-style: normal; font-size: 22px; line-height: 1; }
+.pg-trickbtn .pg-dotcount { position: absolute; top: -4px; right: -4px; }
+.tk-big { font-size: 74px; line-height: 1.2; display: block; }
+.tk-sub { margin: 0; color: #5a4336; font-size: .9rem; }
+.tk-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; overflow-y: auto; }
+.tk-item { border: 0; border-radius: 18px; padding: 12px 10px; background: linear-gradient(135deg, #fff4e8, #ffe3d3); box-shadow: var(--e1); display: grid; justify-items: center; gap: 2px; cursor: pointer; font: inherit; color: #3b2a20; }
+.tk-item i { font-style: normal; font-size: 2rem; }
+.tk-item b { font: 700 .95rem var(--display); }
+.tk-item small { color: #6b5446; font-size: .75rem; }
+.tk-item.locked { background: #f3ece6; opacity: .75; cursor: default; }
+.tk-sheet, .bk-sheet { display: flex; flex-direction: column; gap: 10px; max-height: min(86vh, 760px); overflow: hidden; }
+.tk-sheet h2, .bk-sheet h2 { margin: 0; }
+.tg-bookbtn { border: 0; border-radius: 18px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #fff7e0, #ffe6c4); box-shadow: var(--e1); text-align: left; font: inherit; color: #3b2a20; cursor: pointer; }
+.tg-bookbtn i { font-style: normal; font-size: 1.6rem; }
+.tg-bookbtn b { display: block; font: 700 1rem var(--display); }
+.tg-bookbtn small { color: #6b5446; font-size: .78rem; }
+.bk-cover { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 22px; background: linear-gradient(135deg, #ffe3d3 0%, #ffd0e0 100%); box-shadow: var(--e1); }
+.bk-cover:empty { display: none; }
+.bk-cover img { width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(120,50,20,.25)); }
+.bk-cover b { display: block; font: 700 1.25rem var(--display); color: #3b2a20; }
+.bk-cover small { display: block; color: #5a4336; }
+.bk-cover em { display: block; font-style: normal; font-weight: 700; font-size: .78rem; color: #b4532a; margin-top: 2px; }
+.bk-list { list-style: none; margin: 0; padding: 0 2px 8px 0; overflow-y: auto; flex: 1; min-height: 0; position: relative; }
+.bk-month { font: 800 .72rem var(--body); letter-spacing: .06em; text-transform: uppercase; color: #b4532a; margin: 12px 0 6px 2px; }
+.bk-ev { display: grid; grid-template-columns: 36px 1fr; gap: 10px; padding: 6px 0; position: relative; }
+.bk-ev::before { content: ""; position: absolute; left: 17px; top: 38px; bottom: -6px; width: 2px; background: #f1dccb; }
+.bk-ev:last-child::before { display: none; }
+.bk-ev > i { font-style: normal; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #fff; box-shadow: var(--e1); font-size: 1.1rem; position: relative; }
+.bk-ev small { display: block; color: #8a6f5f; font-size: .72rem; font-weight: 700; }
+.bk-ev b { font-weight: 700; color: #3b2a20; font-size: .95rem; }
+.bk-body { margin-top: 4px; font-size: .88rem; color: #5a4336; display: grid; gap: 3px; }
+.bk-ev.big .bk-body { background: #fff; border-radius: 14px; padding: 8px 10px; box-shadow: var(--e1); }
+.bk-body q { font-style: italic; }
+.bk-body .tg-doodle { width: 120px; height: 120px; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <link rel="manifest" href="manifest.json">
@@ -4562,6 +4598,7 @@ svg.ux-l { display: block; }
       <button type="button" class="pg-feed" id="g-feed">🍎 Feed</button>
       <button type="button" class="pg-wardrobe pg-bathbtn" id="g-bathbtn" hidden aria-label="Give your pet a bath">🛁<span class="pg-lbl"> Bath</span></button>
       <button type="button" class="pg-wardrobe" id="g-wardrobe" aria-label="Dress up">🎀<span class="pg-lbl"> Dress up</span></button>
+      <button type="button" class="pg-wardrobe pg-capbtn pg-trickbtn" id="g-trickbtn" aria-label="Tricks your pet has learned"><small class="pg-cap" aria-hidden="true">Tricks</small><i aria-hidden="true">🎪</i><span class="pg-dotcount" id="g-trickdot" hidden>1</span></button>
       <button type="button" class="pg-wardrobe pg-capbtn" id="g-sharebtn" aria-label="Capture and share your pet"><small class="pg-cap pg-capphoto" aria-hidden="true">Photo</small><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4A1.5 1.5 0 0 1 9.9 5h4.2a1.5 1.5 0 0 1 1.3.6L17 8h3a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 8z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
     </div>
 
@@ -5005,6 +5042,17 @@ svg.ux-l { display: block; }
     </div>
     <!-- Daily: the gift box and today's quests -->
     <!-- (update_083) Together: the question of the day and the notes the pet carries between co-parents -->
+    <!-- (update_084) tricks the pet has learned, and the memory book -->
+    <div class="pg pg-card pg-sheet tk-sheet" id="g-tricks" hidden role="dialog" aria-label="Tricks">
+      <h2><span id="g-trickstitle">🎪 Tricks</span> <button type="button" class="pg-x" id="g-tricksclose" aria-label="Close">✕</button></h2>
+      <p class="tk-sub" id="g-trickssub"></p>
+      <div class="tk-list" id="g-tricklist"></div>
+    </div>
+    <div class="pg pg-card pg-sheet bk-sheet" id="g-book" hidden role="dialog" aria-label="Memory book">
+      <h2><span id="g-bookhead">📖 Memory book</span> <button type="button" class="pg-x" id="g-bookclose" aria-label="Close">✕</button></h2>
+      <div class="bk-cover" id="g-bookcover"></div>
+      <ol class="bk-list" id="g-booklist"></ol>
+    </div>
     <div class="pg pg-card pg-sheet tg-sheet" id="g-together" hidden role="dialog" aria-label="Together">
       <h2><span>💞 Together</span> <button type="button" class="pg-x" id="g-togetherclose" aria-label="Close">✕</button></h2>
       <div class="tg-solo" id="g-tgsolo" hidden>
@@ -5012,6 +5060,7 @@ svg.ux-l { display: block; }
         <small>Invite someone you love. You'll leave each other notes, answer a question a day, and get a together bonus on days you both feed.</small>
         <button type="button" class="tg-send" id="g-tginvite">💞 Invite someone</button>
       </div>
+      <button type="button" class="tg-bookbtn" id="g-bookbtn"><i aria-hidden="true">📖</i><span class="pg-grow"><b id="g-booktitle">Memory book</b><small>Every note, answer, trick and milestone</small></span><span aria-hidden="true">›</span></button>
       <div class="tg-games" role="group" aria-label="Play together">
         <button type="button" data-tggame="memory"><i aria-hidden="true">🃏</i><span>Memory</span></button>
         <button type="button" data-tggame="bamboo"><i aria-hidden="true">🎋</i><span>Bamboo</span></button>
@@ -10868,7 +10917,7 @@ svg.ux-l { display: block; }
     // The phone keeps a saved copy of the app (sw.js), so after an update the first open can still be the old
     // version. Each build stamps the page and writes version.json with the same stamp; when they differ, a banner
     // offers the new version, and Update fetches it fresh (sw.js saves it) before reloading.
-    var APP_BUILD = "20261217025926";   // replaced by build_real.ps1
+    var APP_BUILD = "20261217031954";   // replaced by build_real.ps1
     function checkForUpdate() {
       if (APP_BUILD === "dev" || !navigator.onLine) return;
       fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
@@ -11106,6 +11155,17 @@ svg.ux-l { display: block; }
       prizeCheck(); noteVisit(); loadSale();
       if (world) world.refresh(pet(), opts && opts.quiet ? 60000 : 0);
       if (ux) ux.onData();
+      if (pet()) loadMemory(pet(), opts && opts.memo);
+      greetSoon();
+    }
+    // the greeting waits until the screen is clear (no story, sheet or tour on top)
+    var greetT = null;
+    function greetSoon(tries) {
+      clearTimeout(greetT); tries = tries || 0; if (tries > 40) return;
+      greetT = setTimeout(function () {
+        var busy = document.querySelector(".ux-story:not([hidden]), #g-grow:not([hidden]), #g-post:not([hidden]), #g-howto:not([hidden]), #g-tour:not([hidden]), #g-celebrate:not([hidden]), .pg-sheet:not([hidden]), .pg-playpage:not([hidden]), #g-store:not([hidden]), #g-menu:not([hidden])");
+        if (busy || document.hidden) greetSoon(tries + 1); else greet();
+      }, tries ? 3000 : 2500);
     }
     // note that the player opened the app today (for the admin's "came back next day"); at most once an hour
     var visitNotedAt = 0;
@@ -11465,7 +11525,7 @@ svg.ux-l { display: block; }
         else if ([7, 30, 100, 365].indexOf(r.my_streak) >= 0) say("🔥 " + r.my_streak + " days in a row for you! Bonus paws 🐾");
         if (r.ranked_up) { var lv = r.level; setTimeout(function () { rankUp({ name: p.name, level: lv }); }, 2600); }
       } else floatText("😋 Fed!");
-      await loadAll();
+      await loadAll({ memo: true });
       // new players hear about bonus XP after their first feed
       setTimeout(maybeBonusIntro, 4500);
       // after their first feed, point new players at reminders once
@@ -16659,6 +16719,125 @@ svg.ux-l { display: block; }
         if (await sendNote(null, tgStrokes)) { tgStrokes = []; pad(false); }
       };
     })();
+    // ---------- (update_084) a pet worth knowing: what it remembers, its tricks, the memory book ----------
+    var memo = {}, memoAt = {};
+    async function loadMemory(p, force) {
+      if (!p || (!force && memo[p.id] && Date.now() - memoAt[p.id] < 5 * 60000)) return memo[p && p.id];
+      try { memo[p.id] = await rpc("pet_memory", { p_id: p.id }); memoAt[p.id] = Date.now(); } catch (e) { return null; }
+      checkTricks(p); return memo[p.id];
+    }
+    function foodName(id) { var f = FOODS.filter(function (x) { return x.id === id; })[0]; return f ? f.name.toLowerCase() + (/s$/.test(f.name) ? "" : "s") + " " + f.icon : null; }
+    function partOfDay(h) { return h == null ? null : h < 5 ? "late at night 🌙" : h < 12 ? "in the morning ☀️" : h < 17 ? "in the afternoon 🌤️" : h < 22 ? "in the evening 🌆" : "late at night 🌙"; }
+    // the pet greets each parent by name, with something it remembers
+    var GREET_KEY = "petstreak.greet.";
+    async function greet() {
+      var p = pet(); if (!p || !me || $("g-together").hidden === false) return;
+      var k = GREET_KEY + p.id + "." + me.id; if (localStorage.getItem(k) === p.today) return;
+      var m = await loadMemory(p); if (!m || pet() !== p) return;
+      var mine = (m.members || []).filter(function (x) { return x.me; })[0] || {}, mates = (m.members || []).filter(function (x) { return !x.me && x.days > 0; });
+      var hi = "Hi " + (profile && profile.display_name && profile.display_name !== "Player" ? profile.display_name.split(" ")[0] : "you") + "! ", lines = [];
+      var h = new Date().getHours();
+      mates.forEach(function (o) {
+        var fo = (p.members || []).filter(function (x) { return x.id === o.id; })[0];
+        if (fo && fo.fed_today) lines.push(o.name + " was here already today 💛");
+        if (o.fav_food) lines.push(o.name + " always brings me " + foodName(o.fav_food));
+        if (o.usual_hour != null && partOfDay(o.usual_hour)) lines.push(o.name + " usually visits " + partOfDay(o.usual_hour));
+      });
+      if (mine.usual_hour != null && Math.abs(mine.usual_hour - h) <= 1 && mine.days > 3) lines.push("Right on time! You always come by " + partOfDay(h));
+      if (mine.fav_food && mine.days > 3) lines.push("Did you bring " + foodName(mine.fav_food) + "? Those are my favourite from you");
+      if (m.together_days > 1 && isPair(p)) lines.push("We've had " + m.together_days + " days all together 💞");
+      if (!lines.length) lines.push(mine.days > 1 ? "I missed you 🧡" : "I'm so happy you're here 🧡");
+      localStorage.setItem(k, p.today);
+      setTimeout(function () { if (pet() === p && $("g-together").hidden) { wake(); playOnce("Happy"); petSay(hi + lines[Math.floor(Math.random() * lines.length)], 6500); } }, 900);
+    }
+    // tricks: learned on the pair's days together (a solo pet: days fed)
+    var TRICKS = [
+      { days: 3, name: "Ear wiggle", ic: "👂", clips: ["EarTwitch", "EarTwitch"] },
+      { days: 7, name: "Take a bow", ic: "🙇", clips: ["PlayBow"] },
+      { days: 10, name: "Happy dance", ic: "💃", clips: ["Dance"] },
+      { days: 14, name: "Shake it off", ic: "💦", clips: ["Shake"] },
+      { days: 21, name: "Peekaboo", ic: "🙈", clips: ["LookUpLeft", "LookUpRight", "Giggle"] },
+      { days: 30, name: "Jump for joy", ic: "🎉", clips: ["LevelUp"] },
+      { days: 50, name: "The big show", ic: "🎪", clips: ["Dance", "PlayBow", "LevelUp"] }
+    ];
+    var TRICK_KEY = "petstreak.tricks.";
+    function tricksKnown(p) { var m = p && memo[p.id]; return m ? TRICKS.filter(function (t) { return m.trick_days >= t.days; }).length : 0; }
+    function checkTricks(p) {
+      var n = tricksKnown(p), k = TRICK_KEY + p.id + "." + (me ? me.id : ""), seen = +(localStorage.getItem(k) || -1);
+      $("g-trickdot").hidden = !(seen >= 0 && n > seen);
+      if (seen < 0) { localStorage.setItem(k, n); return; }   // first time: no fanfare for old tricks
+      if (n > seen && pet() === p) {
+        var t = TRICKS[n - 1], pair = isPair(p);
+        localStorage.setItem(k, n); $("g-trickdot").hidden = true;
+        celebrate({ pic: '<span class="tk-big">' + t.ic + "</span>", title: p.name + " learned a trick! " + t.ic,
+          text: "“" + t.name + "”: " + (pair ? "a gift for your " + t.days + " days together 💞" : "a reward for " + t.days + " days of care 🧡"),
+          ok: "Show me", go: function () { doTrick(t); } });
+      }
+    }
+    var trickBusy = 0;
+    function doTrick(t) {
+      if (Date.now() < trickBusy) return; trickBusy = Date.now() + 1200 * t.clips.length;
+      wake(); t.clips.forEach(function (c, i) { setTimeout(function () { playOnce(c); }, i * 1300); });
+      setTimeout(function () { petSay(t.ic + " " + t.name + "! Ta-da!", 3000); }, 300);
+    }
+    async function openTricks() {
+      var p = pet(); if (!p) return;
+      var m = await loadMemory(p); if (!m) { say("Couldn't load the tricks. Try again in a moment."); return; }
+      var pair = isPair(p) || m.together_days > 0, n = tricksKnown(p), nx = TRICKS[n];
+      $("g-trickstitle").textContent = "🎪 " + p.name + "'s tricks";
+      $("g-trickssub").textContent = (pair ? "A new trick on special days together 💞 (" + m.trick_days + " so far)." : "A new trick as you keep caring (" + m.trick_days + " days fed).") +
+        (nx ? " Next: " + (nx.days - m.trick_days) + " more " + (pair ? "days together" : "days") + "." : " Every trick learned!");
+      $("g-tricklist").innerHTML = TRICKS.map(function (t, i) {
+        var got = i < n;
+        return '<button type="button" class="tk-item' + (got ? "" : " locked") + '" data-i="' + i + '"' + (got ? "" : " disabled") + '><i>' + (got ? t.ic : "🔒") + "</i><b>" + esc(t.name) + "</b><small>" +
+          (got ? "Tap to see it" : t.days + (pair ? " days together" : " days fed")) + "</small></button>";
+      }).join("");
+      $("g-tricklist").querySelectorAll(".tk-item:not(.locked)").forEach(function (b) { b.onclick = function () { $("g-tricks").hidden = true; doTrick(TRICKS[+b.dataset.i]); }; });
+      $("g-trickdot").hidden = true; localStorage.setItem(TRICK_KEY + p.id + "." + (me ? me.id : ""), n);
+      $("g-tricks").hidden = false;
+    }
+    $("g-trickbtn").addEventListener("click", openTricks);
+    $("g-tricksclose").addEventListener("click", function () { $("g-tricks").hidden = true; });
+    // the memory book: the pet's whole life, newest first
+    var STAGE_NAMES = ["Baby", "Cub", "Young", "Grown", "Legend"], STAGE_IC = ["🍼", "🌱", "🌿", "🌳", "👑"];
+    var PLACE_NAMES = { beach: "the Moonlit Beach 🏖️", bamboo: "the Bamboo Forest 🎋", market: "the Lantern Market 🏮", snow: "the Snowy Peaks 🏔️", stars: "Starlight Island 🌌" };
+    function bookItem(e, p) {
+      var who = function (n, mine) { return mine ? "You" : esc(n); };
+      switch (e.kind) {
+        case "start": return ["🏡", esc(e.name || p.name) + " came home", ""];
+        case "joined": return ["🤝", (e.me ? "You" : esc(e.who)) + " started raising " + esc(p.name) + (e.me ? "" : " with you"), ""];
+        case "stage": return [STAGE_IC[e.stage] || "🌱", esc(p.name) + " grew up: " + (STAGE_NAMES[e.stage] || "bigger") + "!", e.days + " days fed"];
+        case "trick": var t = TRICKS[e.n - 1]; return t ? [t.ic, esc(p.name) + " learned “" + esc(t.name) + "”", t.days + (isPair(p) ? " days together" : " days fed")] : null;
+        case "together": return ["💞", e.n === 1 ? "Your first day feeding " + esc(p.name) + " together" : e.n + " days together", ""];
+        case "note": return ["💌", who(e.from, e.mine) + (e.doodle ? " drew a doodle" : " left a note"), (e.body ? "<q>" + esc(e.body) + "</q>" : "") + (e.doodle ? doodleSVG(e.doodle) : ""), true];
+        case "question": return ["❓", esc(e.q), (e.answers || []).map(function (a) { return "<span><b>" + who(a.who, a.me) + ":</b> " + esc(a.answer) + "</span>"; }).join(""), true];
+        case "trip": return ["📮", esc(p.name) + " came home from " + (PLACE_NAMES[e.place] || "an adventure"), ""];
+      }
+      return null;
+    }
+    async function openBook() {
+      var p = pet(); if (!p) return;
+      $("g-bookhead").textContent = "📖 " + p.name + "'s memory book";
+      $("g-booklist").innerHTML = '<li class="pg-logempty">Opening the book…</li>'; $("g-bookcover").innerHTML = "";
+      bookFromTogether = !$("g-together").hidden; $("g-together").hidden = true;
+      $("g-book").hidden = false;
+      var both;
+      try { both = await Promise.all([rpc("memory_book", { p_id: p.id }), loadMemory(p, true)]); } catch (e) { $("g-booklist").innerHTML = '<li class="pg-logempty">' + esc(e.message) + "</li>"; return; }
+      var list = both[0] || [], m = both[1] || {}, names = (m.members || []).map(function (x) { return x.me ? "you" : x.name; });
+      $("g-bookcover").innerHTML = '<img alt="" src="' + esc(petPic(p.variant)) + '"><span class="pg-grow"><b>' + esc(p.name) + "</b><small>Raised by " + esc(names.join(" and ")) + "</small>" +
+        "<em>" + (m.fed_days || 0) + " days fed" + (m.together_days ? " · " + m.together_days + " together 💞" : "") + " · " + tricksKnown(p) + (tricksKnown(p) === 1 ? " trick" : " tricks") + "</em></span>";
+      var last = null, html = "";
+      list.forEach(function (e) {
+        var it = bookItem(e, p); if (!it) return;
+        var d = new Date(e.day + "T12:00:00"), month = d.toLocaleDateString([], { month: "long", year: "numeric" });
+        if (month !== last) { html += '<li class="bk-month">' + esc(month) + "</li>"; last = month; }
+        html += '<li class="bk-ev' + (it[3] ? " big" : "") + '"><i>' + it[0] + '</i><div><small>' + esc(d.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" })) + "</small><b>" + it[1] + "</b>" + (it[2] ? '<div class="bk-body">' + it[2] + "</div>" : "") + "</div></li>";
+      });
+      $("g-booklist").innerHTML = html || '<li class="pg-logempty">The first pages are still blank. Feed, leave notes and answer the daily question: it all ends up here 📖</li>';
+    }
+    $("g-bookbtn").addEventListener("click", openBook);
+    var bookFromTogether = false;
+    $("g-bookclose").addEventListener("click", function () { $("g-book").hidden = true; if (bookFromTogether) openTogether(); });
     function openDaily() { $("g-daily").hidden = false; drawDaily(); dailyCheck(); }
     // a quest's "Go" button: straight to where it's done
     function questGo(key) {
