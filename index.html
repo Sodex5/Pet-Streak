@@ -1092,39 +1092,11 @@ button.pg-onlinenow.has { background: rgba(255,255,255,0.9); box-shadow: 0 2px 1
 .pg-gamegrid .pg-gamecard.ball { background: linear-gradient(150deg, #4fb3ff, #2f6fe0); }
 .pg-gametile.ball { background: linear-gradient(150deg, #4fb3ff, #2f6fe0); }
 .pg-pickgames { display: grid; grid-template-columns: 1fr 1fr; }
-.pg-game.pg-ball { background: linear-gradient(180deg, #bfe8ff 0%, #e9f8e6 62%, #9fcf7f 62.2%, #8cc46c 100%); overflow: hidden; }
-.pg-ball .pg-gamehud .lbl { margin-right: auto; }
-.pb-pet { position: absolute; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none; }
-.pb-pet.them { top: calc(78px + env(safe-area-inset-top, 0px)); }
-.pb-pet.me { bottom: calc(60px + env(safe-area-inset-bottom, 0px)); }
-.pb-pet img { width: 110px; height: 110px; object-fit: contain; filter: drop-shadow(0 6px 6px rgba(0,0,0,0.15)); }
-.pb-pet.them img { width: 96px; height: 96px; }
-.pb-pet img.kick { animation: pb-kick 0.25s ease-out; }
 @keyframes pb-kick { 40% { transform: translateY(-14px) scale(1.06); } }
-.pb-pet .who { display: flex; align-items: center; gap: 4px; font-weight: 800; color: #2b1d3a; white-space: nowrap; }
-.pb-pet .pg-bubble { top: -10px; right: -30px; }
-.pb-ring { position: absolute; left: 50%; top: 40%; width: 120px; height: 120px; border-radius: 50%; border: 5px solid rgba(255,255,255,0.95); box-shadow: 0 0 0 3px rgba(47,127,224,0.35); transform: translate(-50%,-50%); opacity: 0; pointer-events: none; }
-.pb-ring.now { border-color: #36c38a; box-shadow: 0 0 0 4px rgba(54,195,138,0.45), 0 0 24px rgba(54,195,138,0.6); }
-.pb-ball { position: absolute; left: 0; top: 0; width: 44px; height: 44px; font-size: 40px; line-height: 44px; text-align: center; pointer-events: none; will-change: transform; filter: drop-shadow(0 6px 4px rgba(0,0,0,0.2)); }
-.pb-ball.fall { transition: transform 0.9s ease-in, opacity 0.9s; opacity: 0; }
-.pb-score { position: absolute; left: 0; right: 0; top: 40%; text-align: center; font-family: var(--display); font-size: 4.2rem; font-weight: 800; color: rgba(43,29,58,0.18); pointer-events: none; }
-.pb-say { position: absolute; left: 0; right: 0; bottom: calc(220px + env(safe-area-inset-bottom, 0px)); text-align: center; font-family: var(--display); font-size: 1.6rem; font-weight: 800; color: #2b1d3a; opacity: 0; transform: translateY(10px); transition: opacity 0.15s, transform 0.15s; pointer-events: none; }
-.pb-say.show { opacity: 1; transform: none; }
-.pb-say.good { color: #1f8a5b; }
-.pb-say.bad { color: #b3261e; }
-.pg-ball .pg-gamemsg { top: 30%; color: #2b1d3a; text-shadow: 0 2px 0 #fff; }
-.pb-hint { position: absolute; left: 24px; right: 24px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); margin: 0; text-align: center; font-weight: 700; font-size: 0.9rem; color: #1f4d17; pointer-events: none; transition: opacity 0.4s; }
-.pb-hint.gone { opacity: 0; }
 /* Ball pass: Together / Versus, and the versus score */
 .pg-modevs[hidden] { display: none; }
 .pg-modevs { margin: 0 0 4px; }
-.pg-ball.vs .pb-score { display: flex; flex-direction: column; align-items: center; gap: 0; top: 34%; font-size: 3.4rem; line-height: 1; color: rgba(43,29,58,0.28); }
-.pg-ball.vs .pb-score i { font-style: normal; font-size: 1.6rem; }
-.pg-ball.vs .pb-score .m { color: rgba(47,127,224,0.55); }
-.pb-score.bump { animation: pb-bump 0.4s; }
 @keyframes pb-bump { 40% { transform: scale(1.25); } }
-.pb-ball.out { transition: opacity 0.5s; opacity: 0; }
-.pb-ball.fast { filter: drop-shadow(0 0 10px rgba(255,140,40,0.9)); }
 /* chat: a clear background so the message bubbles stand out */
 .pg-chatpage { background: #dfe7f3; }
 .pg-chatpage .pg-playhead { background: #fff; box-shadow: 0 2px 10px rgba(20,35,43,0.08); padding-bottom: 10px; }
@@ -1248,44 +1220,19 @@ button.pg-onlinenow.has { background: rgba(255,255,255,0.9); box-shadow: 0 2px 1
 .pg-newtag { position: absolute; top: 12px; right: 12px; padding: 2px 9px; border-radius: 999px; background: #fff; color: #128a63; font-style: normal; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; }
 .pg-gametile.penalty { background: linear-gradient(150deg, #34c38f, #128a63); }
 .pg-pickgames .pg-gametile:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.pg-game.pg-pen { display: flex; flex-direction: column; background: linear-gradient(180deg, #a8dcff 0%, #d9f1ff 30%, #7fcf6a 30.2%, #5fb54c 100%); touch-action: manipulation; overflow: hidden; }
-.pg-pen .pg-gamehud .lbl { margin-right: auto; }
 /* the scoreboard: a dot per kick (green goal, red miss) */
-.pk-board { position: absolute; top: calc(62px + env(safe-area-inset-top, 0px)); left: 12px; right: 12px; display: flex; gap: 8px; }
-.pk-side { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 6px 10px; border-radius: 14px; background: rgba(255,255,255,0.9); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-.pk-side .who { display: flex; align-items: center; gap: 4px; font-weight: 800; font-size: 0.85rem; color: #2b1d3a; white-space: nowrap; overflow: hidden; }
-.pk-side .who small { font-weight: 600; color: #6b7a82; }
-.pk-side .dots { display: flex; gap: 4px; flex-wrap: wrap; }
-.pk-side .dots i { width: 13px; height: 13px; border-radius: 50%; background: #e3eaed; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08); }
-.pk-side .dots i.in { background: #2fbf71; }
-.pk-side .dots i.out { background: #e5484d; }
-.pk-side .pg-bubble { top: -8px; right: 8px; }
+
 /* how long is left to choose */
-.pk-timer { position: absolute; top: calc(128px + env(safe-area-inset-top, 0px)); left: 24px; right: 24px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.5); overflow: hidden; }
-.pk-timer i { display: block; height: 100%; background: #ffcf5c; transform-origin: left; transform: scaleX(0); }
+
 /* the goal */
-.pk-goal { position: absolute; top: calc(148px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); width: min(86vw, 380px); height: min(30vh, 190px);
-  border: 7px solid #fff; border-bottom: 0; border-radius: 6px 6px 0 0; box-shadow: 0 6px 14px rgba(0,0,0,0.12); }
-.pk-net { position: absolute; inset: 0; background: rgba(255,255,255,0.25);
-  background-image: linear-gradient(rgba(255,255,255,0.55) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.55) 1px, transparent 1px); background-size: 14px 14px; }
+
 .pk-spots { position: absolute; inset: 6px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 6px; z-index: 2; }
 .pk-spot { border: 3px dashed rgba(255,255,255,0.95); border-radius: 50%; background: rgba(255,255,255,0.15); cursor: pointer; width: 64%; aspect-ratio: 1; justify-self: center; align-self: center; animation: pk-pulse 1.6s ease-in-out infinite; }
 .pk-spot.on { border-style: solid; border-color: #ffcf5c; background: rgba(255,207,92,0.45); animation: none; }
 .pk-spots.locked .pk-spot { pointer-events: none; }
 @keyframes pk-pulse { 50% { transform: scale(1.08); } }
-.pk-keeper { position: absolute; left: 50%; bottom: -6px; width: 92px; height: 92px; margin-left: -46px; object-fit: contain; z-index: 1; transition: transform 0.45s cubic-bezier(.2,.9,.3,1.1); filter: drop-shadow(0 4px 4px rgba(0,0,0,0.2)); }
-.pk-keeper.dive0 { transform: translate(-105%, -18%) rotate(-50deg); }
-.pk-keeper.dive1 { transform: translateY(-22%); }
-.pk-keeper.dive2 { transform: translate(105%, -18%) rotate(50deg); }
 /* the spot, the ball and the shooter */
-.pk-pitch { position: absolute; left: 0; right: 0; top: calc(148px + env(safe-area-inset-top, 0px) + min(30vh, 190px) + 40px); display: flex; justify-content: center; align-items: flex-end; gap: 4px; pointer-events: none; }
-.pk-shooter { width: 96px; height: 96px; object-fit: contain; filter: drop-shadow(0 6px 5px rgba(0,0,0,0.2)); }
-.pk-ball { font-size: 44px; line-height: 1; transition: transform 0.5s cubic-bezier(.25,.8,.4,1); filter: drop-shadow(0 6px 4px rgba(0,0,0,0.25)); }
-.pk-ball.slow { transition-duration: 0.85s; }
-.pk-say { position: absolute; left: 16px; right: 16px; bottom: calc(150px + env(safe-area-inset-bottom, 0px)); margin: 0; text-align: center; font-weight: 800; font-size: 1.05rem; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,0.35); }
-.pk-say.big { font-family: var(--display); font-size: 2.2rem; }
-.pk-say.good { color: #fff7c2; }
-.pk-say.bad { color: #ffe1e1; }
+
 /* the controls: the power bar, or the keeper's three dives */
 .pk-controls { position: absolute; left: 16px; right: 16px; bottom: calc(26px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 10px; min-height: 96px; align-items: stretch; }
 .pk-dive { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; border-radius: 20px; background: rgba(255,255,255,0.95); font: inherit; color: #14232b; box-shadow: 0 6px 0 rgba(0,0,0,0.12); }
@@ -1298,7 +1245,6 @@ button.pg-onlinenow.has { background: rgba(255,255,255,0.9); box-shadow: 0 2px 1
 .pk-meter .zone { position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); background: #3ccf7a; z-index: 1; }
 .pk-meter .mark { position: absolute; top: 6px; bottom: 6px; width: 8px; margin-left: -4px; border-radius: 4px; background: #14232b; box-shadow: 0 0 0 2px #fff; z-index: 2; }
 .pk-meter b { position: absolute; left: 0; right: 0; bottom: 6px; z-index: 3; font-family: var(--display); font-size: 1.1rem; color: #14232b; text-shadow: 0 1px 0 #fff; pointer-events: none; }
-.pg-pen .pg-gamemsg { top: 42%; }
 /* game tiles: a little more compact; Penalty kicks is a slim strip across the bottom */
 .pg-gamegrid { gap: 10px; }
 .pg-gamegrid .pg-gamecard { min-height: 122px; padding: 12px 14px; }
@@ -1321,15 +1267,9 @@ button.pg-onlinenow.has { padding: 10px 12px; gap: 10px; border-radius: 18px; co
 .pg-ontext small { font-weight: 600; font-size: 0.78rem; opacity: 0.9; }
 button.pg-onlinenow.has .see { flex: none; padding: 6px 12px; border-radius: 999px; background: #fff; color: #12a05c; font-weight: 800; font-size: 0.85rem; }
 /* the keeper: six spots to dive to (blue gloves), and high dives */
-.pg-pen.keeping .pk-spot { border-color: #bfe3ff; background: rgba(120,190,255,0.18); }
-.pg-pen.keeping .pk-spot.on { border-style: solid; border-color: #4aa8ff; background: rgba(74,168,255,0.45); }
-.pg-pen.keeping .pk-spot::after { content: "🧤"; font-size: 1.2rem; opacity: 0.55; }
-.pg-pen.keeping .pk-spot.on::after { opacity: 1; }
+
 .pk-spot { display: grid; place-items: center; }
 .pk-keephint { flex: 1; margin: 0; align-self: center; padding: 14px; border-radius: 18px; background: rgba(255,255,255,0.92); text-align: center; font-weight: 800; color: #14232b; }
-.pk-keeper.high.dive0 { transform: translate(-100%, -78%) rotate(-62deg); }
-.pk-keeper.high.dive1 { transform: translateY(-80%); }
-.pk-keeper.high.dive2 { transform: translate(100%, -78%) rotate(62deg); }
 /* ⚡ Fast rallies (Ball pass invites) */
 .pg-pickopt { display: flex; align-items: center; gap: 10px; margin: 2px 0 6px; padding: 10px 12px; border-radius: 14px; background: linear-gradient(135deg, #fff7e0, #ffe9d6); border: 1px solid #ffd59a; cursor: pointer; }
 .pg-pickopt[hidden] { display: none; }
@@ -1482,24 +1422,9 @@ html, body { overflow-x: hidden; }
 .pg-foods { max-height: min(42vh, 340px); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 2px; }
 
 /* Ball pass: the how-to card, and the word over your pet that says whose turn it is and when to tap */
-.pb-cue { position: absolute; left: 50%; bottom: calc(262px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); padding: 6px 18px; border-radius: 999px; font-family: var(--display); font-weight: 800; font-size: 1.15rem; white-space: nowrap; pointer-events: none; opacity: 0; }
-.pb-cue.show { opacity: 1; }
-.pb-cue.wait { background: rgba(255,255,255,0.7); color: #55666e; }
-.pb-cue.ready { background: #fff; color: #2f7fe0; }
-.pb-cue.tap { background: #36c38a; color: #fff; font-size: 1.7rem; box-shadow: 0 0 22px rgba(54,195,138,0.7); }
-.pb-helpbtn[hidden] { display: none; }
-.pb-how { position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(20,35,43,0.45); }
-.pb-howcard { width: 100%; max-width: 380px; max-height: 100%; overflow-y: auto; background: #fff; border-radius: 22px; padding: 16px 18px; color: #14232b; }
-.pb-howcard h3 { margin: 0 0 6px; text-align: center; font-family: var(--display); font-size: 1.3rem; }
-.pb-howcard ol { margin: 8px 0 14px; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 0.95rem; line-height: 1.35; }
-.pb-howcard .pg-feed { width: 100%; }
-.pb-demo { position: relative; width: 140px; height: 120px; margin: 0 auto; display: flex; align-items: center; justify-content: center; }
-.pb-demo img { width: 64px; height: 64px; object-fit: contain; }
-.pb-demo i { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; border: 5px solid #2f7fe0; box-sizing: border-box; animation: pb-demoring 2.4s linear infinite; }
-.pb-demo b { position: absolute; right: -6px; top: 6px; padding: 2px 10px; border-radius: 999px; background: #36c38a; color: #fff; font-family: var(--display); opacity: 0; animation: pb-demotap 2.4s linear infinite; }
+
 @keyframes pb-demoring { 0% { transform: scale(1.55); border-color: #2f7fe0; } 62% { border-color: #2f7fe0; } 66%, 86% { transform: scale(1); border-color: #36c38a; box-shadow: 0 0 16px rgba(54,195,138,0.7); } 100% { transform: scale(1); border-color: #36c38a; opacity: 0; } }
-@keyframes pb-demotap { 0%, 64% { opacity: 0; } 66%, 86% { opacity: 1; } 100% { opacity: 0; } }
-.pb-ball:not(.on) { opacity: 0; }   /* no ball parked in the corner before kick-off */
+@keyframes pb-demotap { 0%, 64% { opacity: 0; } 66%, 86% { opacity: 1; } 100% { opacity: 0; } }   /* no ball parked in the corner before kick-off */
 
 /* How to play: the ? on a game's sheet, and the step-by-step tutorial with its little moving pictures */
 .pg-modecard { position: relative; }
@@ -2513,25 +2438,10 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
 @keyframes pg-memcombo { 0% { opacity: 0; transform: scale(0.6); } 20% { opacity: 1; transform: scale(1.1); } 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-20px); } }
 
 /* Ball pass: a pitch, a shadow under the ball, a rally count */
-.pg-game.pg-ball { background: repeating-linear-gradient(180deg, #7cc35c 0 54px, #6db650 54px 108px); }
-.pg-ball::before { content: ""; position: absolute; left: 16px; right: 16px; top: calc(66px + env(safe-area-inset-top, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); border: 3px solid rgba(255,255,255,0.75); border-radius: 8px; pointer-events: none; }
-.pg-ball .pb-score { color: rgba(255,255,255,0.55); text-shadow: 0 2px 0 rgba(0,0,0,0.06); z-index: 1; }
-.pg-ball.vs .pb-score, .pg-ball.vs .pb-score .m { color: rgba(255,255,255,0.8); }
-.pg-ball .pb-pet .who { color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.35); }
-.pg-ball .pb-say, .pg-ball .pg-gamemsg { color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,0.3); }
-.pg-ball .pb-say.good { color: #fff7c2; } .pg-ball .pb-say.bad { color: #ffe1e1; }
-.pg-ball .pb-hint { color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.35); }
-.pb-ring { width: 128px; height: 128px; border-width: 6px; }
-.pb-shadow { position: absolute; left: 0; top: 0; width: 40px; height: 14px; border-radius: 50%; background: rgba(20,40,10,0.9); opacity: 0; pointer-events: none; will-change: transform; }
-.pb-shadow:not(.on) { opacity: 0 !important; }
-.pb-rally { position: absolute; right: 14px; top: calc(66px + env(safe-area-inset-top, 0px)); padding: 6px 12px; border-radius: 999px; background: #ffc23d; color: #5a3a00; font-weight: 800; box-shadow: 0 3px 8px rgba(0,0,0,0.15); pointer-events: none; z-index: 2; }
-.pb-rally[hidden] { display: none; }
+
 
 /* Penalty kicks: a mown pitch and a net that ripples on a goal */
-.pg-game.pg-pen { background:
-  linear-gradient(180deg, #a8dcff 0%, #d9f1ff 30%, transparent 30.2%),
-  repeating-linear-gradient(90deg, #6ec457 0 44px, #63b84d 44px 88px); }
-.pk-goal.rip .pk-net { animation: pk-rip 0.6s ease-out; }
+
 @keyframes pk-rip { 30% { transform: scale(1.05, 1.08); background-color: rgba(255,255,255,0.45); } }
 
 /* Treat race: lanes that look like a running track, a chequered finish */
@@ -2551,17 +2461,7 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
 .pg-race.rhythm .pg-tapbtn { height: 96px; margin-top: 0; transition: background 0.15s; }
 .pg-race.rhythm .pg-tapbtn.jump { background: linear-gradient(150deg, #ffc23d, #f08a1c); box-shadow: 0 10px 0 #b8650e; color: #4a2a00; }
 .rc-helpbtn[hidden] { display: none; }
-.rc-beat { position: relative; flex: none; height: 64px; margin: 0 16px 12px; border-radius: 999px; background: rgba(255,255,255,0.85); box-shadow: inset 0 2px 6px rgba(0,0,0,0.08); overflow: hidden; }
-.rc-zone { position: absolute; left: 18%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; border: 4px solid #e2456f; box-sizing: border-box; background: rgba(226,69,111,0.08); }
-.rc-zone.pulse { animation: rc-pulse 0.25s ease-out; }
 @keyframes rc-pulse { 0% { transform: scale(1.18); background: rgba(226,69,111,0.3); } 100% { transform: none; } }
-.rc-dots { position: absolute; inset: 0; pointer-events: none; }
-.rc-dots i { position: absolute; left: 0; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: #ff8a5c; box-shadow: 0 2px 0 #c4502c; will-change: transform; }
-.rc-dots i.used { background: #4cc38a; box-shadow: 0 2px 0 #2b8a5e; opacity: 0.5; }
-.rc-dots i.gone { opacity: 0; }
-.rc-judge { position: absolute; right: 16px; top: 50%; transform: translateY(-50%) scale(0.8); font-family: var(--display); font-size: 1.15rem; font-weight: 800; opacity: 0; transition: opacity 0.12s, transform 0.12s; white-space: nowrap; pointer-events: none; }
-.rc-judge.show { opacity: 1; transform: translateY(-50%); }
-.rc-judge.good { color: #1f8a5b; } .rc-judge.ok { color: #2f7fe0; } .rc-judge.bad { color: #b3261e; }
 /* the logs across each lane */
 .rc-log { position: absolute; top: 50%; width: 14px; height: 46px; margin-top: -23px; border-radius: 7px; z-index: 0;
   background: repeating-linear-gradient(180deg, #8a5a2b 0 6px, #a0703c 6px 12px); box-shadow: inset 0 0 0 2px rgba(0,0,0,0.15); }
@@ -2574,7 +2474,7 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
 @keyframes rc-jump { 0% { transform: none; } 45% { transform: translateY(-30px) rotate(-10deg); } 100% { transform: none; } }
 .pg-lane img.trip { animation: rc-trip 0.45s ease-out; }
 @keyframes rc-trip { 0%,100% { transform: none; } 25% { transform: rotate(18deg) translateY(4px); } 60% { transform: rotate(-8deg); } }
-@media (max-height: 700px) { .pg-race.rhythm .pg-tapbtn { height: 78px; } .rc-beat { height: 54px; } .pg-race.rhythm .pg-lane .track { height: 58px; } .pg-race.rhythm .pg-lane img { width: 54px; height: 54px; } }
+@media (max-height: 700px) { .pg-race.rhythm .pg-tapbtn { height: 78px; } .pg-race.rhythm .pg-lane .track { height: 58px; } .pg-race.rhythm .pg-lane img { width: 54px; height: 54px; } }
 
 .rc-info { flex: none; display: flex; flex-direction: column; align-items: center; padding-top: calc(88px + env(safe-area-inset-top, 0px)); color: #2b1d3a; pointer-events: none; }
 .rc-info .rc-left { font-family: var(--display); font-size: 3.6rem; font-weight: 800; line-height: 1; color: #e2456f; text-shadow: 0 3px 0 #fff; }
@@ -2591,62 +2491,8 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
 .pg-gamecard { position: relative; }
 .pg-newtag { position: absolute; top: 10px; right: 10px; padding: 2px 8px; border-radius: 999px; background: #ffc23d; color: #4a2a00; font-style: normal; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.04em; }
 .pg-endever { color: #c98a00 !important; font-weight: 800 !important; }
-.pg-game.pg-beat { display: flex; flex-direction: column; background: #26215c; overflow: hidden;
-  background-image: radial-gradient(circle at 12% 18%, rgba(255,255,255,0.8) 0 1.5px, transparent 2px), radial-gradient(circle at 68% 9%, rgba(255,255,255,0.7) 0 1.5px, transparent 2px),
-  radial-gradient(circle at 84% 26%, rgba(255,255,255,0.6) 0 1px, transparent 1.5px), radial-gradient(circle at 38% 30%, rgba(255,255,255,0.6) 0 1px, transparent 1.5px),
-  radial-gradient(circle at 55% 22%, rgba(206,203,246,0.8) 0 1.5px, transparent 2px), radial-gradient(circle at 26% 6%, rgba(206,203,246,0.6) 0 1px, transparent 1.5px); }
-.pg-beat .pg-gamehud .sc::before { content: "🎵 "; }
-.pg-beat .pg-gamehud .bd-mid { margin-left: auto; background: rgba(255,255,255,0.14) !important; color: #fff !important; box-shadow: none !important; letter-spacing: 1px; }
-.pg-beat .pg-gamehud .bd-mid.low { background: #ffe1df !important; color: #b3261e !important; }
-.pg-beat .pg-gamehud .bd-best { background: rgba(255,255,255,0.14) !important; color: #cecbf6 !important; box-shadow: none !important; font-size: 0.9rem !important; }
-.pg-beat .pg-gamehud .op { background: rgba(255,255,255,0.92); }
-.bd-helpbtn[hidden] { display: none; }
-.bd-tug { position: absolute; left: 16px; right: 16px; top: calc(66px + env(safe-area-inset-top, 0px)); height: 8px; border-radius: 999px; background: #d4537e; overflow: hidden; }
-.bd-tug i { display: block; height: 100%; width: 50%; background: #5dcaa5; transition: width 0.3s; }
-.bd-combo { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: calc(70px + env(safe-area-inset-top, 0px)); pointer-events: none; }
-.bd-combo .x { font-family: var(--display); font-size: 4rem; font-weight: 800; line-height: 1; color: #cecbf6; transition: transform 0.15s; }
-.bd-combo .x.m2 { color: #5dcaa5; } .bd-combo .x.m3 { color: #fac775; } .bd-combo .x.m4 { color: #ff8a5c; transform: scale(1.12); }
-.bd-combo .pf { margin-top: 2px; color: #cecbf6; font-weight: 700; font-size: 0.9rem; }
-.bd-stage { position: relative; flex: none; height: min(300px, 38vh); }
-.bd-hills { position: absolute; left: 0; right: 0; bottom: 70px; background-repeat: repeat-x; pointer-events: none; }
-.bd-hills.far { height: 120px; opacity: 0.55; background-image: radial-gradient(ellipse 90px 70px at 90px 120px, #3c3489 98%, transparent 100%); background-size: 180px 120px; }
-.bd-hills.near { height: 80px; bottom: 60px; background-image: radial-gradient(ellipse 70px 50px at 60px 80px, #4a40a8 98%, transparent 100%); background-size: 150px 80px; }
-.bd-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: #534ab7; box-shadow: inset 0 6px 0 #7f77dd;
-  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.0) 0 60px, rgba(255,255,255,0.12) 60px 92px); }
-.bd-pet { position: absolute; left: 30%; bottom: 58px; width: 92px; height: 92px; margin-left: -46px; object-fit: contain; z-index: 3; filter: drop-shadow(0 6px 4px rgba(0,0,0,0.35)); transition: scale 0.1s; }
-.bd-stage.beat .bd-pet { scale: 1.06 0.94; }
-.bd-pet.hop { animation: pg-hop 0.25s ease-out; }
-.bd-pet.jump { animation: rc-jump 0.45s ease-out; }
-.bd-pet.trip { animation: rc-trip 0.45s ease-out; }
-.bd-rival { position: absolute; left: 13%; bottom: 60px; width: 66px; height: 66px; margin-left: -33px; object-fit: contain; opacity: 0.85; z-index: 1; filter: drop-shadow(0 4px 3px rgba(0,0,0,0.3)); }
-.bd-rival.hop { animation: pg-hop 0.25s ease-out; }
-.bd-objs { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
-.bd-obj { position: absolute; left: 0; will-change: transform; }
-.bd-obj.log { bottom: 58px; width: 18px; height: 40px; margin-left: 50px; border-radius: 8px; background: repeating-linear-gradient(180deg, #8a5a2b 0 7px, #a0703c 7px 14px); box-shadow: inset 0 0 0 2px rgba(0,0,0,0.2); }
-.bd-obj.log::before { content: ""; position: absolute; left: 50%; top: -6px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #d9b07a; box-shadow: inset 0 0 0 2px #a0703c; }
-.bd-obj.log.jumped { opacity: 0.4; }
-.bd-obj.coin { bottom: 128px; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff2b0, #ffc23d 55%, #c98a00); box-shadow: 0 0 12px rgba(255,194,61,0.6); }
-.bd-obj.coin.got { animation: bd-coin 0.35s ease-out forwards; }
 @keyframes bd-coin { to { transform: translateY(-40px) scale(0.2); opacity: 0; } }
-.bd-pop { position: absolute; left: 30%; bottom: 160px; transform: translateX(-50%); font-family: var(--display); font-size: 1.4rem; font-weight: 800; color: #fff; opacity: 0; pointer-events: none; z-index: 4; text-shadow: 0 2px 6px rgba(0,0,0,0.35); }
-.bd-pop.show { animation: bd-pop 0.6s ease-out; }
-.bd-pop.coin { color: #ffc23d; } .bd-pop.bad { color: #ff9a9a; }
 @keyframes bd-pop { 0% { opacity: 0; transform: translate(-50%, 10px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -30px); } }
-.pg-beat .pg-gamemsg { top: 34%; }
-.pg-beat .rc-beat { background: rgba(255,255,255,0.12); box-shadow: inset 0 2px 6px rgba(0,0,0,0.25); margin-top: 10px; }
-.pg-beat .rc-zone { border-color: #ed93b1; background: rgba(237,147,177,0.12); }
-.pg-beat .rc-judge.good { color: #5dcaa5; } .pg-beat .rc-judge.ok { color: #85b7eb; } .pg-beat .rc-judge.bad { color: #ff9a9a; }
-.rc-dots i.log { background: #a0703c; box-shadow: 0 2px 0 #6b4220; border-radius: 5px; }
-.rc-dots i.coin { background: #ffc23d; box-shadow: 0 2px 0 #c98a00; }
-.pg-beat .pg-tapbtn { height: 92px; background: linear-gradient(150deg, #ed93b1, #d4537e); box-shadow: 0 10px 0 #993556; }
-.pg-beat .pg-tapbtn.jump { background: linear-gradient(150deg, #ffc23d, #f08a1c); box-shadow: 0 10px 0 #b8650e; color: #4a2a00; }
-@media (max-height: 700px) { .bd-combo { padding-top: calc(78px + env(safe-area-inset-top, 0px)); } .bd-combo .x { font-size: 2.2rem; } .pg-beat .pg-tapbtn { height: 76px; } .bd-pet { width: 76px; height: 76px; margin-left: -38px; } }
-
-.pg-beat .pg-gamehud { gap: 6px; }
-.pg-beat .pg-gamehud span { white-space: nowrap; padding: 7px 11px; font-size: 1rem; }
-.pg-beat.duel .pg-gamehud .op { max-width: 38%; }
-.pg-beat.duel .pg-gamehud .op .nm .pg-tag { font-size: 0.8rem; }
-.pg-beat.duel .bd-tug { top: calc(64px + env(safe-area-inset-top, 0px)); }
 
 /* ===================== The game page ===================== */
 .pg-gamepage { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; background: #f4f1ec; }
@@ -2717,12 +2563,7 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
 
 .pg-gamehud .pw { background: #d4537e !important; color: #fff !important; }
 .pg-gamehud .pw[hidden] { display: none; }
-
-.pk-trail { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; overflow: visible; }
-.pk-trail path { fill: none; stroke: rgba(255,255,255,0.85); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(255,207,92,0.8)); }
-.pg-pen.shooting .pk-ball { cursor: grab; animation: pk-ballhint 1.4s ease-in-out infinite; }
 @keyframes pk-ballhint { 50% { translate: 0 -6px; } }
-@media (prefers-reduced-motion: reduce) { .pg-pen.shooting .pk-ball { animation: none; } }
 
 #g-modesize[hidden] { display: none; }
 #g-modesize button { font-size: 0.86rem; padding-left: 6px; padding-right: 6px; }
@@ -2770,65 +2611,18 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
 .pg-lane.boosted img { filter: drop-shadow(0 0 10px rgba(255,194,61,0.95)); }
 
 /* ===== Beat dash 2: two moves, fever, stages ===== */
-.bd-btns { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 16px calc(22px + env(safe-area-inset-bottom, 0px)); }
-.bd-btns .pg-tapbtn { margin: 0 !important; height: 88px; font-size: 1.5rem; }
-.pg-beat .bd-btns .bd-jump { background: linear-gradient(150deg, #ffc23d, #f08a1c); box-shadow: 0 9px 0 #b8650e; color: #4a2a00; }
-.pg-beat .bd-btns .bd-duck { background: linear-gradient(150deg, #5dcaa5, #1d9e75); box-shadow: 0 9px 0 #0f6e56; color: #04342c; }
-.bd-btns .pg-tapbtn.hot { animation: bd-hot 0.45s ease-in-out infinite alternate; outline: 4px solid #fff; outline-offset: 2px; }
+
 @keyframes bd-hot { to { transform: translateY(-3px); filter: brightness(1.15); } }
-@media (prefers-reduced-motion: reduce) { .bd-btns .pg-tapbtn.hot { animation: none; } }
-.bd-btns .pg-tapbtn:active { transform: translateY(6px); }
-.bd-fever { position: absolute; left: 50%; top: calc(66px + env(safe-area-inset-top, 0px)); width: min(70vw, 260px); height: 10px; margin-left: min(-35vw, -130px); border-radius: 999px; background: rgba(255,255,255,0.15); overflow: visible; }
-.pg-beat.duel .bd-fever { top: calc(80px + env(safe-area-inset-top, 0px)); }
-.bd-fever i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #ffc23d, #ff5d8f); transition: width 0.2s; }
-.bd-fever b { position: absolute; right: -2px; top: -18px; font-size: 0.7rem; letter-spacing: 0.08em; color: #ffc23d; }
-.pg-beat.fever .bd-fever i { background: linear-gradient(90deg, #ff5d8f, #a07bff, #5dcaa5, #ffc23d); animation: bd-feverbar 0.6s linear infinite; background-size: 200% 100%; }
 @keyframes bd-feverbar { to { background-position: -200% 0; } }
-.bd-combo .x.fever { color: #ff5d8f !important; }
-.bd-stage-name { margin-top: 6px; color: rgba(255,255,255,0.55); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
-.pg-beat.st1 { background-color: #4b1f4e; }
-.pg-beat.st1 .bd-ground { background-color: #d4537e; box-shadow: inset 0 6px 0 #f4c0d1; }
-.pg-beat.st1 .bd-hills.far { background-image: radial-gradient(ellipse 90px 70px at 90px 120px, #72243e 98%, transparent 100%); }
-.pg-beat.st1 .bd-hills.near { background-image: radial-gradient(ellipse 70px 50px at 60px 80px, #993556 98%, transparent 100%); }
-.pg-beat.st2 { background-color: #071d33; }
-.pg-beat.st2 .bd-ground { background-color: #0c447c; box-shadow: inset 0 6px 0 #5dcaa5; }
-.pg-beat.st2 .bd-hills.far { background-image: linear-gradient(#0c3a5e, #0c3a5e); background-size: 46px 110px; opacity: 0.8; }
-.pg-beat.st2 .bd-hills.near { background-image: linear-gradient(#105a8a, #105a8a); background-size: 64px 70px; }
-.pg-beat.fever .bd-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 30% 70%, rgba(255,93,143,0.25), transparent 60%); animation: bd-feverglow 0.5s ease-in-out infinite alternate; }
 @keyframes bd-feverglow { to { opacity: 0.5; } }
-.bd-obj.branch { bottom: 132px; width: 70px; height: 18px; margin-left: 20px; border-radius: 10px; background: repeating-linear-gradient(90deg, #6b4220 0 10px, #8a5a2b 10px 20px); }
-.bd-obj.branch::before { content: "🌿"; position: absolute; left: 20px; top: 8px; font-size: 1.6rem; }
-.bd-obj.branch.passed, .bd-obj.log.passed { opacity: 0.4; }
-.bd-pet.duck { animation: bd-duck 0.4s ease-out; }
 @keyframes bd-duck { 40% { transform: scale(1.2, 0.6) translateY(22px); } }
-.rc-dots i.branch { background: #1d9e75; box-shadow: 0 2px 0 #0f6e56; border-radius: 3px 3px 9px 9px; }
-.bd-pop.fever { color: #ff9ac0; }
-@media (max-height: 700px) { .bd-btns .pg-tapbtn { height: 72px; font-size: 1.25rem; } }
 
 /* ===== Ball pass: three lanes ===== */
-.pb-pet { transition: left 0.18s cubic-bezier(.3,.9,.3,1.1); }
-.pg-ball > .pb-ring { position: absolute; z-index: 2; }
-.pb-lanes { position: absolute; left: 16px; right: 16px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); height: 36%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; pointer-events: none; }
-.pb-lanes b { border-radius: 18px 18px 8px 8px; background: rgba(255,255,255,0); transition: background 0.2s; }
-.pb-lanes b.on { background: rgba(255,255,255,0.16); box-shadow: inset 0 -4px 0 rgba(255,255,255,0.4); }
-.pb-star { position: absolute; top: 46%; transform: translate(-50%, -50%); font-size: 2rem; pointer-events: none; animation: pb-star 1.2s ease-in-out infinite; z-index: 1; }
-.pb-star[hidden] { display: none; }
+
 @keyframes pb-star { 50% { transform: translate(-50%, -58%) scale(1.15) rotate(12deg); } }
 
 /* ===== Penalty kicks 2 ===== */
 #g-modepen[hidden] { display: none; }
-.pen2 .pk-keeper { transition: transform 0.32s cubic-bezier(.2,.9,.3,1.1); }
-.pen2 .pk-target { position: absolute; top: 8%; width: 46px; height: 46px; border-radius: 50%; border: 3px dashed rgba(255,194,61,0.95); display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 0.85rem; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.4); pointer-events: none; z-index: 1; }
-.pen2 .pk-target.l { left: 4%; } .pen2 .pk-target.r { right: 4%; }
-.pen2.keeping .pk-target { opacity: 0.35; }
-.pen2 .pk-mark { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 3px solid #4aa8ff; background: rgba(74,168,255,0.3); pointer-events: none; z-index: 3; }
-.pen2 .pk-mark[hidden] { display: none; }
-.pen2.keeping .pk-goal { cursor: pointer; }
-.pk-streak { margin-left: auto; background: #ff8a4c !important; color: #fff !important; }
-.pen2.streak .pk-timer { top: calc(66px + env(safe-area-inset-top, 0px)); }
-.pen2.streak .pk-goal { top: calc(90px + env(safe-area-inset-top, 0px)); }
-.pen2.streak .pk-pitch { top: calc(90px + env(safe-area-inset-top, 0px) + min(30vh, 190px) + 40px); }
-.pk-side .dots i { display: grid; place-items: center; font-size: 0.6rem; font-weight: 800; color: #fff; font-style: normal; }
 
 /* ===== The room: pets live here ===== */
 .pg-roompage { background: #eef1f4; }
@@ -4495,16 +4289,19 @@ svg.ux-l { display: block; }
 .pg-bottom #g-feed.is-done { background: rgba(255,250,244,.92); color: var(--ink-2); box-shadow: 0 3px 0 rgba(122,100,88,.18), inset 0 0 0 1px rgba(122,100,88,.14); }
 .pg-bottom #g-feed.nudge { animation: ux-nudgex .42s var(--ease-out); }
 @keyframes ux-nudgex { 20% { transform: translateX(-5px); } 45% { transform: translateX(4px); } 70% { transform: translateX(-2px); } }
-.pg-bottom > #g-wardrobe, .pg-bottom > #g-trickbtn, .pg-bottom > #g-sharebtn { display: none; }
-.pg-bottom.more-open > #g-wardrobe, .pg-bottom.more-open > #g-trickbtn, .pg-bottom.more-open > #g-sharebtn {
+.pg-bottom > #g-wardrobe, .pg-bottom > #g-moreshop, .pg-bottom > #g-trickbtn, .pg-bottom > #g-sharebtn { display: none; }
+.pg-bottom.more-open > #g-moreshop, .pg-bottom.more-open > #g-trickbtn, .pg-bottom.more-open > #g-sharebtn {
   display: flex; position: absolute; right: 0; width: 168px !important; height: 52px; padding: 0 16px !important; gap: 10px;
   align-items: center; justify-content: flex-start; flex-direction: row; font-size: 1rem; text-align: left;
   transform-origin: 85% 100%; animation: ux-morein .26s var(--snap) both;
 }
 .pg-bottom.more-open > #g-sharebtn { bottom: calc(100% + 10px); animation-delay: 0s; }
 .pg-bottom.more-open > #g-trickbtn { bottom: calc(100% + 70px); animation-delay: .03s; }
-.pg-bottom.more-open > #g-wardrobe { bottom: calc(100% + 130px); animation-delay: .06s; }
-.pg-bottom.more-open > #g-wardrobe .pg-lbl { display: inline !important; }
+.pg-bottom.more-open > #g-moreshop { bottom: calc(100% + 130px); animation-delay: .06s; }
+.pg-bottom.more-open > #g-moreshop .pg-lbl { display: inline !important; }
+.pg-bottom > #g-moreshop i { font-style: normal; }
+#g-tabs #g-storebtn { display: none !important; }
+#g-chatdot { font-size: .62rem; }
 .pg-bottom.more-open > .pg-capbtn { display: flex !important; }
 .pg-bottom.more-open > .pg-capbtn .pg-cap { position: static; order: 2; font-size: 1rem; font-family: var(--display); font-weight: 600; color: inherit; opacity: 1; transform: none; }
 .pg-bottom.more-open > .pg-capbtn > i, .pg-bottom.more-open > .pg-capbtn > svg { order: 1; font-style: normal; }
@@ -4579,6 +4376,12 @@ button.sent { animation: ux-sent .5s var(--snap); }
 }
 .pg-next.mini.act::after { background: var(--gold-2) !important; }   /* (UI) quiet: red is only for notes */
 .ln-start a { color: var(--brand-dark); font-weight: 800; white-space: nowrap; }
+/* (UI) with 💬 back in the top bar, small phones get slimmer chips so the pet's name still fits */
+@media (max-width: 380px) {
+  .pg-bar { gap: 4px; }
+  .pg-bar .pg-chip { padding-left: 9px; padding-right: 9px; }
+  .pg-bar .pg-dailychip, .pg-bar #g-menubtn { padding-left: 8px; padding-right: 8px; }
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <link rel="manifest" href="manifest.json">
@@ -4588,7 +4391,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pet Streak">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
-<link rel="preload" href="pet-model.js?v=46951534ea" as="script">
+<link rel="preload" href="pet-model.js?v=6d88a98990" as="script">
 </head>
 <body>
 <main class="wrap">
@@ -4627,6 +4430,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
       <button type="button" class="pg-chip pg-petbtn" id="g-petbtn" aria-label="Switch pet"><span id="g-petbtnname">My pets</span> <small id="g-petcount"></small> ▾</button>
       <span class="pg-grow2"></span>
       <button type="button" class="pg-chip pg-dailychip" id="g-togetherbtn" aria-label="Notes and today's question" hidden>💌<span class="pg-dotcount" id="g-togetherdot" hidden></span></button>
+      <button type="button" class="pg-chip pg-dailychip" id="g-chatbtn" aria-label="Chats with your co-parents and friends">💬<span class="pg-dotcount" id="g-chatdot" hidden></span></button>
       <button type="button" class="pg-chip pg-dailychip" id="g-dailybtn" aria-label="Daily gift and quests">🎁<span class="pg-dotcount" id="g-dailydot" hidden></span></button>
       <button type="button" class="pg-chip" id="g-coins" aria-label="Paws">🐾 <span id="g-coinnum">0</span></button>
       <button type="button" class="pg-chip" id="g-menubtn" aria-label="Menu">☰<span class="pg-dotcount" id="g-menudot" hidden></span></button>
@@ -4635,6 +4439,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
       <button type="button" class="pg-tab on" id="g-tabhome" aria-label="Home" aria-current="page"><i aria-hidden="true">🏠</i><small>Home</small></button>
       <button type="button" class="pg-tab" id="g-socialbtn" aria-label="Together: notes, today's question and games"><i aria-hidden="true">💞</i><small>Together</small><span class="pg-dotcount" id="g-tabtgdot" hidden></span><span class="pg-dotcount" id="g-socialdot" hidden></span><span class="pg-ondot" id="g-socialon" hidden></span></button>
       <button type="button" class="pg-tab" id="g-playbtn" aria-label="Playground: mini-games" hidden><i aria-hidden="true">🎮</i><small>Play</small></button>
+      <button type="button" class="pg-tab" id="g-tabdress" aria-label="Dress up"><i aria-hidden="true">🎀</i><small>Dress up</small></button>
       <button type="button" class="pg-tab" id="g-storebtn" aria-label="Shop"><i aria-hidden="true">🛍️</i><small>Shop</small></button>
     </nav>
     <div class="pg pg-dock" id="g-dock">
@@ -4711,7 +4516,8 @@ button.sent { animation: ux-sent .5s var(--snap); }
       <button type="button" class="pg-wardrobe" id="g-wardrobe" aria-label="Dress up">🎀<span class="pg-lbl"> Dress up</span></button>
       <button type="button" class="pg-wardrobe pg-capbtn pg-trickbtn" id="g-trickbtn" aria-label="Tricks your pet has learned"><small class="pg-cap" aria-hidden="true">Tricks</small><i aria-hidden="true">🎪</i><span class="pg-dotcount" id="g-trickdot" hidden>1</span></button>
       <button type="button" class="pg-wardrobe pg-capbtn" id="g-sharebtn" aria-label="Capture and share your pet"><small class="pg-cap pg-capphoto" aria-hidden="true">Photo</small><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4A1.5 1.5 0 0 1 9.9 5h4.2a1.5 1.5 0 0 1 1.3.6L17 8h3a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 8z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
-      <button type="button" class="pg-wardrobe pg-morebtn" id="g-more" aria-label="More: dress up, tricks and photo" aria-expanded="false"><i aria-hidden="true"><b></b><b></b><b></b></i><span class="pg-dotcount quiet" id="g-moredot" hidden></span></button>
+      <button type="button" class="pg-wardrobe" id="g-moreshop" aria-label="Shop"><i aria-hidden="true">🛍️</i><span class="pg-lbl"> Shop</span></button>
+      <button type="button" class="pg-wardrobe pg-morebtn" id="g-more" aria-label="More: shop, tricks and photo" aria-expanded="false"><i aria-hidden="true"><b></b><b></b><b></b></i><span class="pg-dotcount quiet" id="g-moredot" hidden></span></button>
     </div>
 
     <!-- bath time: rub the pet with the sponge until the ring fills, then rinse -->
@@ -5961,7 +5767,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
 (function () {
   "use strict";
   var GLB_B64 = "";
-  var GLB_BYTES = 2712696;
+  var GLB_BYTES = 2331456;
 
   var stage = document.getElementById("stage");
   var veil = document.getElementById("veil");
@@ -6295,7 +6101,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
     var tries = 0;
     (function go() {
       var s = document.createElement("script");
-      s.src = "pet-model.js?v=46951534ea";
+      s.src = "pet-model.js?v=6d88a98990";
       s.onload = function () { var b = window.PET_GLB_B64; window.PET_GLB_B64 = null; if (b) cb(b); else fail("The pet couldn't be read. Please reload."); };
       s.onerror = function () { s.remove(); if (++tries < 3) setTimeout(go, 1500 * tries); else fail("The pet couldn't be downloaded. Check your connection and reload."); };
       document.head.appendChild(s);
@@ -8884,260 +8690,13 @@ button.sent { animation: ux-sent .5s var(--snap); }
     return { stop: function () { alive = false; }, n: function () { return n; } };
   }
 
-  // ---------- Beat dash ----------
-  // Your pet runs to a song. Dots slide into the circles above the two buttons. On a plain beat, tap either button;
-  // a 🪵 log needs JUMP, a 🌿 low branch needs DUCK. Right on the beat is Perfect (10), a little off is Good (5),
-  // times your combo (x2 after 8 hits in a row, x3 after 16, x4 after 24). 🪙 Coins +20. The wrong move, a tap off the
-  // beat or an obstacle you didn't answer trips your pet. Perfects fill FEVER: 10 beats of double points. Every
-  // 30 seconds a new stage (Night forest, Candy town, Neon city), each with its own colours and song.
-  //  * Solo: 3 hearts; every trip costs one. (High scores.)
-  //  * Duel (opts.live): 45 seconds, the same beats for both phones (shared seed); a trip costs 15. Highest score wins.
-  // startBeatDash({ pic, seed, live, them: { pic, html }, best, onScore(n), onQuick(i), onGo(), onEnd(score, close, wrap, stats), onQuit() })
-  //   -> { wrap, start(), opp(n), quick(i), status(t), score(), close() }
-  var BEAT_PERFECT = 70, BEAT_GOOD = 140, BEAT_DUEL = 45, BEAT_HEARTS = 3, BEAT_GAP = 92, BEAT_FEVER_AT = 12, BEAT_FEVER_LEN = 10;
-  var BEAT_STAGES = ["Night forest", "Candy town", "Neon city"];
-  function beatGap(i, duel) { return duel ? Math.max(410, 560 - i * 1.8) : Math.max(360, 560 - i * 1.4); }   // ms to the next beat
-  function beatKind(rnd, i, prev) {
-    if (i < 6) return "";
-    var r = rnd(), side = rnd();
-    if (prev !== "log" && prev !== "branch" && r < Math.min(0.32, 0.1 + i * 0.002)) return i < 14 || side < 0.5 ? "log" : "branch";
-    return r > 0.86 ? "coin" : "";
-  }
-  function beatObstacle(k) { return k === "log" || k === "branch"; }
-  var BEAT_HOW_KEY = "petstreak.beathow2";
-  function startBeatDash(opts) {
-    var duel = !!opts.live, rnd = opts.seed ? seeded(opts.seed) : Math.random;
-    var wrap = document.createElement("div"); wrap.className = "pg-game pg-beat st0" + (duel ? " duel" : "");
-    wrap.innerHTML =
-      '<div class="pg-gamehud"><span class="sc">0</span><span class="bd-mid"></span>' +
-        (duel ? '<span class="op"><span class="nm"></span> <b class="opn">0</b></span>' : '<span class="bd-best">Best ' + (opts.best || 0) + "</span>") +
-        '<button type="button" class="pg-qcbtn bd-helpbtn" aria-label="How to play">?</button>' +
-        (opts.onQuick ? '<button type="button" class="pg-qcbtn" aria-label="Send an emoji">💬</button>' : "") +
-        '<button type="button" class="pg-gamex" aria-label="Stop the game">✕</button></div>' +
-      '<div class="pg-qcpal" hidden></div><div class="pg-duelbubbles"></div>' +
-      (duel ? '<div class="bd-tug" aria-hidden="true"><i></i></div>' : "") +
-      '<div class="bd-fever" aria-hidden="true"><i></i><b>FEVER</b></div>' +
-      '<div class="bd-combo" aria-live="polite"><b class="x">x1</b><small class="pf">Tap on the beat!</small><small class="bd-stage-name">' + BEAT_STAGES[0] + "</small></div>" +
-      '<div class="bd-stage"><i class="bd-hills far"></i><i class="bd-hills near"></i><i class="bd-ground"></i>' +
-        (duel ? '<img class="bd-rival" alt="">' : "") +
-        '<div class="bd-objs"></div><img class="bd-pet" alt=""><b class="bd-pop"></b></div>' +
-      '<div class="pg-gamemsg big">Get ready…</div>' +
-      '<div class="rc-beat bd-track" aria-hidden="true"><i class="rc-zone"></i><div class="rc-dots"></div><b class="rc-judge"></b></div>' +
-      '<div class="bd-btns"><button type="button" class="pg-tapbtn bd-jump" disabled>⤴ JUMP</button><button type="button" class="pg-tapbtn bd-duck" disabled>⤵ DUCK</button></div>';
-    document.body.appendChild(wrap);
-    var q = function (s) { return wrap.querySelector(s); };
-    var msg = q(".pg-gamemsg"), btnJ = q(".bd-jump"), btnD = q(".bd-duck"), petEl = q(".bd-pet"), objs = q(".bd-objs"), stage = q(".bd-stage");
-    var hudScore = q(".sc"), hudMid = q(".bd-mid"), comboX = q(".bd-combo .x"), comboPf = q(".bd-combo .pf"), stageName = q(".bd-stage-name"), popEl = q(".bd-pop");
-    var beatEl = q(".rc-beat"), dotsEl = q(".rc-dots"), judgeEl = q(".rc-judge"), zoneEl = q(".rc-zone"), feverBar = q(".bd-fever i");
-    petEl.src = opts.pic;
-    var rival = q(".bd-rival"), opEl = q(".op .opn");
-    if (duel) { if (rival && opts.them && opts.them.pic) rival.src = opts.them.pic; q(".op .nm").innerHTML = (opts.them && opts.them.html) || ""; }
-    var bubbles = q(".pg-duelbubbles");
-    function duelBubble(text, mine) { var b = document.createElement("span"); b.className = "pg-bubble" + (mine ? " mine" : ""); b.textContent = (mine ? "You " : "") + text; bubbles.appendChild(b); setTimeout(function () { b.remove(); }, 2600); }
-    if (opts.onQuick) quickPalette(wrap, function (i, t) { duelBubble(t, true); opts.onQuick(i); });
-
-    var live = false, over = false, timers = [], raf = 0, t0 = 0, endAt = 0;
-    var score = 0, hearts = BEAT_HEARTS, combo = 0, bestCombo = 0, perfects = 0, theirs = 0, stumbleUntil = 0;
-    var beats = [], nextI = 0, prevKind = "", jdT = null, feverMeter = 0, feverLeft = 0, stageAt = 0;
-    function mult() { return Math.min(4, 1 + Math.floor(combo / 8)); }
-    function showHud() {
-      hudScore.textContent = score.toLocaleString();
-      if (!duel) hudMid.textContent = "❤️".repeat(Math.max(0, hearts)) + "🤍".repeat(Math.max(0, BEAT_HEARTS - hearts));
-      comboX.textContent = (feverLeft ? "🔥 " : "") + "x" + mult() * (feverLeft ? 2 : 1); comboX.className = "x m" + mult() + (feverLeft ? " fever" : "");
-      comboPf.textContent = combo ? combo + " in a row · " + perfects + " perfect" : "Tap on the beat!";
-      feverBar.style.width = (feverLeft ? feverLeft / BEAT_FEVER_LEN * 100 : feverMeter / BEAT_FEVER_AT * 100) + "%";
-      if (duel) { var all = score + theirs; q(".bd-tug i").style.width = (all ? Math.round(score / all * 100) : 50) + "%"; }
-      if (opts.onScore) opts.onScore(score);
-    }
-    function addBeats(now) {
-      while (!beats.length || beats[beats.length - 1].t < now + 3200) {
-        var t = beats.length ? beats[beats.length - 1].t + beatGap(nextI - 1, duel) : t0 + 900;
-        var kind = beatKind(rnd, nextI, prevKind); prevKind = kind;
-        var b = { i: nextI++, t: t, kind: kind, used: false, done: false, ticked: false, el: null };
-        beats.push(b);
-        // the song: this beat's drums, bass and melody, scheduled right on its time
-        if (typeof beatMusic === "function") beatMusic(Math.max(0, (t - performance.now()) / 1000), b.i, Math.floor((t - t0) / 30000) % 3, beatGap(b.i, duel) / 1000);
-      }
-    }
-    function judge(text, cls) { judgeEl.textContent = text; judgeEl.className = "rc-judge show " + cls; clearTimeout(jdT); jdT = setTimeout(function () { judgeEl.className = "rc-judge"; }, 520); }
-    function pop(text, cls) { popEl.textContent = text; popEl.className = "bd-pop show " + (cls || ""); clearTimeout(pop.t); pop.t = setTimeout(function () { popEl.className = "bd-pop"; }, 600); }
-    function petAnim(cls) { petEl.classList.remove("hop", "trip", "jump", "duck"); void petEl.offsetWidth; petEl.classList.add(cls); }
-    function trip(why) {
-      combo = 0; feverMeter = Math.max(0, feverMeter - 4); stumbleUntil = performance.now() + beatGap(nextI, duel) * 1.05;
-      petAnim("trip"); judge(why, "bad"); fxShake(q(".bd-btns"));
-      if (duel) { score = Math.max(0, score - 15); pop("-15", "bad"); }
-      else { hearts--; pop("💔", "bad"); }
-      if (typeof sfx === "function") sfx("splat");
-      showHud();
-      if (!duel && hearts <= 0) finish();
-    }
-    function tap(e, move) {
-      if (e) e.preventDefault();
-      if (!live || over) return;
-      var now = performance.now();
-      if (now < stumbleUntil) { judge("Wait for it…", "bad"); return; }
-      var best = null;
-      beats.forEach(function (b) { if (!b.used && !b.done && (!best || Math.abs(b.t - now) < Math.abs(best.t - now))) best = b; });
-      var d = best ? now - best.t : 1e9;
-      if (!best || Math.abs(d) > BEAT_GOOD) { trip(d < 0 ? "Too soon!" : "Off the beat!"); return; }
-      if (best.kind === "log" && move !== "jump") { best.used = best.done = true; trip("Jump the logs! 🪵"); return; }
-      if (best.kind === "branch" && move !== "duck") { best.used = best.done = true; trip("Duck the branches! 🌿"); return; }
-      best.used = true; best.done = true;
-      var perfect = Math.abs(d) <= BEAT_PERFECT, m = mult(), pts = (perfect ? 10 : 5) * m * (feverLeft ? 2 : 1);
-      combo++; bestCombo = Math.max(bestCombo, combo); if (perfect) perfects++;
-      if (best.kind === "coin") pts += 20;
-      score += pts;
-      if (best.el) best.el.classList.add(beatObstacle(best.kind) ? "passed" : "got");
-      petAnim(best.kind === "log" ? "jump" : best.kind === "branch" ? "duck" : move === "duck" ? "duck" : "hop");
-      judge(best.kind === "log" ? "Jump! 🪵" : best.kind === "branch" ? "Duck! 🌿" : perfect ? "Perfect!" : "Good", perfect || beatObstacle(best.kind) ? "good" : "ok");
-      pop("+" + pts, best.kind === "coin" ? "coin" : feverLeft ? "fever" : "");
-      // FEVER: perfects fill the meter; when it's full, 10 beats of double points
-      if (feverLeft) { if (--feverLeft === 0) { wrap.classList.remove("fever"); } }
-      else if (perfect && ++feverMeter >= BEAT_FEVER_AT) {
-        feverMeter = 0; feverLeft = BEAT_FEVER_LEN; wrap.classList.add("fever"); judge("FEVER! x2 🔥", "good");
-        var fc = fxCentre(wrap, comboX); fxBurst(wrap, fc.x, fc.y, { n: 16, spread: 60, colors: ["#ff5d8f", "#ffc23d", "#a07bff", "#5dcaa5"] });
-        if (typeof sfx === "function") sfx("levelUp");
-      }
-      var zc = fxCentre(wrap, zoneEl);
-      if (perfect) fxBurst(wrap, zc.x, zc.y, { n: 6, spread: 18, colors: ["#ffc23d", "#ffffff", "#5DCAA5"] });
-      if (best.kind === "coin") { var pc = fxCentre(wrap, petEl); fxBurst(wrap, pc.x, pc.y - 20, { n: 8, spread: 26, colors: ["#ffc23d", "#fff2b0"] }); }
-      if (mult() > m) { var cc = fxCentre(wrap, comboX); fxBurst(wrap, cc.x, cc.y, { n: 12, spread: 40 }); if (typeof sfx === "function") sfx("sparkle"); }
-      else if (best.kind === "coin" && typeof sfx === "function") sfx("coin");
-      if (navigator.vibrate) try { navigator.vibrate(perfect ? 16 : 8); } catch (er) {}
-      showHud();
-    }
-    btnJ.addEventListener("pointerdown", function (e) { tap(e, "jump"); });
-    btnD.addEventListener("pointerdown", function (e) { tap(e, "duck"); });
-    function onKey(e) {
-      if (e.target.tagName === "INPUT") return;
-      if (e.key === " " || e.key === "ArrowUp" || e.key === "Enter") tap(e, "jump");
-      else if (e.key === "ArrowDown") tap(e, "duck");
-    }
-    window.addEventListener("keydown", onKey);
-
-    var DOTS = 7, dotEls = [];
-    for (var i = 0; i < DOTS; i++) { var dEl = document.createElement("i"); dEl.className = "gone"; dotsEl.appendChild(dEl); dotEls.push(dEl); }
-    function frame() {
-      raf = requestAnimationFrame(frame);
-      if (!live) return;
-      var now = performance.now(); addBeats(now);
-      beats.forEach(function (b) {
-        if (!b.done && now > b.t + BEAT_GOOD) { b.done = true; if (beatObstacle(b.kind)) trip(b.kind === "log" ? "Trip! 🪵" : "Bonk! 🌿"); else if (combo) { combo = 0; showHud(); } }
-      });
-      if (over) return;
-      // a new stage every 30 seconds: colours, a name, and the song changes key
-      var st = Math.floor((now - t0) / 30000) % 3;
-      if (st !== stageAt) {
-        wrap.classList.remove("st0", "st1", "st2"); wrap.classList.add("st" + st); stageAt = st;
-        stageName.textContent = BEAT_STAGES[st]; msg.className = "pg-gamemsg wave"; msg.textContent = "Stage " + (Math.floor((now - t0) / 30000) + 1) + " · " + BEAT_STAGES[st];
-        timers.push(setTimeout(function () { if (!over) { msg.className = "pg-gamemsg"; msg.textContent = ""; } }, 1800));
-      }
-      beats = beats.filter(function (b) { if (b.t < now - 900) { if (b.el) b.el.remove(); return false; } return true; });
-      var sw = stage.clientWidth, px = sw * 0.3, gapMs = beatGap(nextI, duel);
-      var run = (now - t0) / gapMs * BEAT_GAP;
-      q(".bd-hills.far").style.backgroundPositionX = -Math.round(run * 0.25) + "px";
-      q(".bd-hills.near").style.backgroundPositionX = -Math.round(run * 0.55) + "px";
-      q(".bd-ground").style.backgroundPositionX = -Math.round(run) + "px";
-      var zx = zoneEl.offsetLeft + zoneEl.offsetWidth / 2, gap = Math.max(56, (beatEl.clientWidth - zx) / 4.2), k = 0;
-      beats.forEach(function (b) {
-        var x = px + (b.t - now) / gapMs * BEAT_GAP;
-        if (b.kind && !b.el && x < sw + 40) { b.el = document.createElement("i"); b.el.className = "bd-obj " + b.kind; objs.appendChild(b.el); }
-        if (b.el) b.el.style.transform = "translateX(" + Math.round(x) + "px)";
-        if (!b.ticked && now >= b.t) {
-          b.ticked = true;
-          stage.classList.add("beat"); setTimeout(function () { stage.classList.remove("beat"); }, 130);
-          zoneEl.classList.remove("pulse"); void zoneEl.offsetWidth; zoneEl.classList.add("pulse");
-        }
-        if (k >= DOTS || b.t < now - BEAT_GOOD - 60) return;
-        var dx = zx + (b.t - now) / gapMs * gap, el = dotEls[k++];
-        el.style.transform = "translateX(" + Math.round(dx - 9) + "px)";
-        el.className = (b.kind || "") + (b.used ? " used" : b.done ? " gone" : "");
-      });
-      for (; k < DOTS; k++) dotEls[k].className = "gone";
-      // the next obstacle lights up its button
-      var nx = beats.filter(function (b) { return !b.done; })[0], soon = nx && nx.t - now < gapMs * 1.2 ? nx.kind : "";
-      btnJ.classList.toggle("hot", soon === "log"); btnD.classList.toggle("hot", soon === "branch");
-      if (duel) { var left = Math.max(0, Math.ceil((endAt - now) / 1000)); hudMid.textContent = "⏱ " + left + "s"; hudMid.classList.toggle("low", left <= 5); if (now >= endAt) finish(); }
-    }
-    raf = requestAnimationFrame(frame);
-    function finish() {
-      if (over) return; over = true; live = false; btnJ.disabled = btnD.disabled = true; wrap.classList.remove("fever");
-      msg.className = "pg-gamemsg big"; msg.textContent = duel ? "Time's up!" : "Out of hearts!";
-      timers.push(setTimeout(function () { opts.onEnd(score, close, wrap, { perfect: perfects, combo: bestCombo, stage: Math.floor((performance.now() - t0) / 30000) + 1 }); }, 900));
-    }
-    function close() { over = true; live = false; cancelAnimationFrame(raf); timers.forEach(clearTimeout); window.removeEventListener("keydown", onKey); wrap.remove(); }
-    q(".pg-gamex").addEventListener("click", function () {
-      if (live && !over && !confirm(duel ? "Leave the duel?" : "Stop the game? This score won't count.")) return;
-      close(); if (opts.onQuit) opts.onQuit();
-    });
-    var howEl = null;
-    function closeHow() { if (howEl) { howEl.remove(); howEl = null; } }
-    function showHow(then) {
-      closeHow();
-      howEl = document.createElement("div"); howEl.className = "pb-how";
-      howEl.innerHTML = '<div class="pb-howcard"><h3>🎵 How to play Beat dash</h3><ol>' +
-        "<li>Dots slide into the circle. <b>Tap as each one arrives</b>, right on the beat of the song.</li>" +
-        "<li>A plain dot: tap either button. <b>🟤 Log: JUMP.</b> <b>🌿 Branch: DUCK.</b> The button lights up when one's coming.</li>" +
-        "<li>Perfect taps build your combo (up to x4) and fill <b>FEVER</b>: double points for 10 beats! 🪙 Coins are +20.</li>" +
-        (duel ? "<li>The wrong move, or a tap off the beat, trips your pet (-15). 45 seconds: highest score wins!</li>"
-              : "<li>The wrong move, or a tap off the beat, trips your pet. <b>3 trips and the run is over.</b> A new stage every 30 seconds!</li>") +
-        '</ol><button type="button" class="pg-feed">' + (then ? "Got it, let's go!" : "Got it") + "</button></div>";
-      howEl.querySelector("button").addEventListener("click", function () { closeHow(); if (then) then(); });
-      wrap.appendChild(howEl);
-      try { localStorage.setItem(BEAT_HOW_KEY, "1"); } catch (e) {}
-    }
-    function go() {
-      live = true; btnJ.disabled = btnD.disabled = false; closeHow(); q(".bd-helpbtn").hidden = true;
-      t0 = performance.now(); endAt = t0 + BEAT_DUEL * 1000 + 900; beats = []; addBeats(t0); showHud();
-      if (opts.onGo) opts.onGo();
-    }
-    showHud();
-    return {
-      wrap: wrap, close: close,
-      start: function () {
-        var seen = false;
-        try { seen = !!localStorage.getItem(BEAT_HOW_KEY); } catch (e) {}
-        function count() { countdownFrom(msg, opts.onQuick ? LIVE_COUNTDOWN : 3, "Go!", timers, function () { return over; }, go); }
-        q(".bd-helpbtn").addEventListener("click", function () {
-          if (opts.onQuick) { showHow(null); return; }
-          timers.forEach(clearTimeout); timers.length = 0; msg.textContent = "";
-          showHow(count);
-        });
-        if (opts.onQuick) { count(); if (!seen) showHow(null); }
-        else if (!seen) showHow(count);
-        else count();
-      },
-      opp: function (n) {
-        if (n > theirs && rival) { rival.classList.remove("hop"); void rival.offsetWidth; rival.classList.add("hop"); }
-        theirs = n; if (opEl) opEl.textContent = n.toLocaleString(); if (duel) showHud();
-      },
-      quick: function (i) { var t = quickText(i); if (t) duelBubble(t, false); },
-      status: function (t) { msg.className = "pg-gamemsg big"; msg.textContent = t; },
-      score: function () { return score; }
-    };
-  }
-  // Bamboo the bot in a Beat dash duel: the same beats, hit right as often as its level says (1-8)
-  var BOT_BEAT_P = [0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.83, 0.9], BOT_BEAT_G = [0.45, 0.42, 0.38, 0.33, 0.27, 0.2, 0.14, 0.08];
-  function beatBot(game, level, seed) {
-    var L = Math.max(1, Math.min(8, level || 3)) - 1, rnd = seeded(seed), i = 0, prev = "", combo = 0, score = 0, alive = true, skip = 0, fever = 0, meter = 0;
-    function step() {
-      if (!alive) return;
-      var kind = beatKind(rnd, i, prev); prev = kind;
-      if (skip > 0) { skip--; combo = 0; if (beatObstacle(kind)) score = Math.max(0, score - 15); }
-      else {
-        var r = Math.random(), hit = r < BOT_BEAT_P[L] ? 10 : r < BOT_BEAT_P[L] + BOT_BEAT_G[L] ? 5 : 0;
-        if (hit) {
-          var m = Math.min(4, 1 + Math.floor(combo / 8)); combo++; score += hit * m * (fever ? 2 : 1) + (kind === "coin" ? 20 : 0);
-          if (fever) fever--; else if (hit === 10 && ++meter >= BEAT_FEVER_AT) { meter = 0; fever = BEAT_FEVER_LEN; }
-        }
-        else { combo = 0; meter = Math.max(0, meter - 4); if (beatObstacle(kind) || Math.random() < 0.3) { score = Math.max(0, score - 15); skip = 1; } }
-      }
-      game.opp(score);
-      timers = setTimeout(step, beatGap(i++, true));
-    }
-    var timers = setTimeout(step, 900);
-    return { stop: function () { alive = false; clearTimeout(timers); }, score: function () { return score; } };
-  }
+  // (Dec 2026) Beat dash, Ball pass and Penalty kicks were retired (FIX-PLAN.md) and their code taken out to make
+  // the app lighter. These stand-ins keep any old path from crashing: every method does nothing.
+  function retiredGame() { return new Proxy({}, { get: function (t, k) { return k === "then" ? undefined : function () { return 0; }; } }); }
+  function startBeatDash() { return retiredGame(); }
+  function startBallPass() { return retiredGame(); }
+  function startPenalty() { return retiredGame(); }
+  function beatBot() { return retiredGame(); }
 
   // ---------- Memory match ----------
   // 24 face-down cards: 12 pairs of things from the app (foods, hats, glasses, the red pandas). Flip two at a time;
@@ -9348,531 +8907,6 @@ button.sent { animation: ux-sent .5s var(--snap); }
       quick: function (i, who) { var t = quickText(i); if (t) bubble(t, who || "🐾"); },
       stop: function () { finish(false); },
       result: function () { return T ? { pairs: pairsBy } : { pairs: found, moves: moves, secs: secs() }; }
-    };
-  }
-
-  // ---------- Ball pass (together, or versus) ----------
-  // Three lanes (2026-11): the ball flies to the left, middle or right. Tap that side of the screen as the ring turns
-  // green: your pet dashes over and hits it. A tap on the wrong side is a miss. (Tap a side early to get there first.)
-  // A good hit goes straight back; a perfect hit angles it to another side, which is harder for them.
-  // Together mode: ⭐ stars appear mid-court now and then; a pass through one is +3.
-  // The ball flies between your pet (bottom) and the other pet (top). Tap anywhere as it reaches your pet: the ring
-  // around your pet shrinks to show when. Each pass is a little faster. Miss (or tap too soon) and the ball drops.
-  //  * Together: the team score is how many passes you made; one drop ends the game.
-  //  * Versus (opts.versus): a drop is a point to the other player. First to 5 wins; the serve swaps every point.
-  //    A perfect tap sends a faster, curving shot that's harder to catch.
-  // Only the player the ball is flying to judges their own tap, so both phones always agree: onHit(n, fast) sends
-  // "I hit pass n", onDrop(n) "I dropped it".
-  // startBallPass({ me: { pic, html }, them: { pic, html, bot }, iServe, live, versus, onHit(n, fast), onDrop(n), onQuick(i), onEnd(score, why, points), onQuit() })
-  //   -> { wrap, start(), hit(n, fast), drop(), quick(i), left(), close() }
-  var BALL_POINTS = 5;
-  // ms for pass n (versus speeds up faster and gets quicker at the top)
-  function ballTravel(n, vs) { return vs ? Math.max(560, 1400 * Math.pow(0.958, n)) : Math.max(560, 1500 * Math.pow(0.962, n)); }
-  var BALL_LANES = [0.18, 0.5, 0.82];
-  function startBallPass(opts) {
-    var VS = !!opts.versus, meLane = 1, themLane = 1, star = null, starEl = null;
-    // 🔥 Challenge (the bot at levels 6-8, in versus): the ball speeds up faster, the timing window is tighter and power
-    // shots are quicker. (Tuned with a simulation: only very precise tappers beat level 8, about 1 time in 5.)
-    // (⚡ Fast rallies with a real player use the middle Challenge speed)
-    var CHL = VS && opts.them.bot && (opts.them.level || 0) >= 6 ? Math.min(8, opts.them.level) - 6 : VS && opts.fast ? 1 : -1;
-    var wrap = document.createElement("div"); wrap.className = "pg-game pg-ball" + (VS ? " vs" : "");
-    wrap.innerHTML =
-      '<div class="pg-gamehud"><span class="lbl">⚽ Ball pass' + (VS ? " · first to " + BALL_POINTS : "") + "</span>" +
-        '<button type="button" class="pg-qcbtn pb-helpbtn" aria-label="How to play">?</button>' +
-        (opts.onQuick ? '<button type="button" class="pg-qcbtn" aria-label="Send an emoji">💬</button>' : "") +
-        '<button type="button" class="pg-gamex" aria-label="Stop the game">✕</button></div>' +
-      '<div class="pg-qcpal" hidden></div>' +
-      '<div class="pb-pet them"><span class="who"></span><img alt=""></div>' +
-      '<div class="pb-score" aria-live="polite">' + (VS ? '<b class="t">0</b><i>–</i><b class="m">0</b>' : "0") + "</div>" +
-      '<div class="pb-pet me"><img alt=""><span class="who"></span></div><i class="pb-ring" aria-hidden="true"></i><i class="pb-lanes" aria-hidden="true"><b></b><b></b><b></b></i><span class="pb-star" hidden>⭐</span>' +
-      '<span class="pb-shadow" aria-hidden="true"></span><span class="pb-ball" aria-hidden="true">⚽</span><span class="pb-rally" hidden></span>' +
-      '<div class="pb-cue" aria-live="polite"></div><div class="pb-say"></div><p class="pb-hint">' + (VS ? "Tap the side the ball is coming to, on the green 🟢 A perfect tap angles it away!" : "Tap the side the ball is coming to when the ring turns green 🟢") + "</p>" +
-      '<div class="pg-gamemsg big">Get ready…</div>';
-    document.body.appendChild(wrap);
-    var themEl = wrap.querySelector(".pb-pet.them"), meEl = wrap.querySelector(".pb-pet.me"), ring = wrap.querySelector(".pb-ring");
-    var ball = wrap.querySelector(".pb-ball"), scoreEl = wrap.querySelector(".pb-score"), sayEl = wrap.querySelector(".pb-say"), msg = wrap.querySelector(".pg-gamemsg");
-    var shadowEl = wrap.querySelector(".pb-shadow"), rallyEl = wrap.querySelector(".pb-rally");
-    starEl = wrap.querySelector(".pb-star");
-    function laneX(l) { return wrap.clientWidth * BALL_LANES[l]; }
-    function moveTo(el, l) { el.style.left = (BALL_LANES[l] * 100) + "%"; }
-    var laneEls = wrap.querySelectorAll(".pb-lanes b");
-    themEl.querySelector("img").src = opts.them.pic; meEl.querySelector("img").src = opts.me.pic;
-    themEl.querySelector(".who").innerHTML = opts.them.html || ""; meEl.querySelector(".who").innerHTML = (opts.me.html || "") + " <small>(you)</small>";
-    var live = false, over = false, timers = [], flight = null, score = 0, raf = 0, lateT = null, hits = 0;
-    var pts = { me: 0, them: 0 }, rally = 0, whyLost = "", cueEl = wrap.querySelector(".pb-cue"), cueNow = "";
-    // the big word over your pet for your first few passes: whose turn it is, and exactly when to tap
-    function cue(text, cls) {
-      if (hits >= 8) text = "";
-      if (text === cueNow) return;
-      cueNow = text; cueEl.textContent = text; cueEl.className = "pb-cue" + (text ? " show " + cls : "");
-    }
-    // how to play: on the first game of each kind, and any time before kick-off from the ? button
-    var HOW_KEY = "petstreak.ballhow." + (VS ? "vs" : "co"), howEl = null;
-    function closeHow() { if (howEl) { howEl.remove(); howEl = null; } }
-    function showHow(then) {
-      closeHow();
-      howEl = document.createElement("div"); howEl.className = "pb-how";
-      howEl.innerHTML = '<div class="pb-howcard"><h3>⚽ How to play</h3>' +
-        '<div class="pb-demo" aria-hidden="true"><i></i><img alt=""><b>TAP!</b></div><ol>' +
-        "<li>The ball flies between the two pets.</li>" +
-        "<li>It can come to the <b>left, middle or right</b>. A ring shrinks where it will land.</li>" +
-        "<li><b>Tap that side of the screen when the ring turns green.</b> Your pet dashes over and hits it back. The wrong side is a miss!</li>" +
-        "<li>A good hit goes straight back. A <b>perfect</b> hit angles it to another side, which is harder to reach.</li>" +
-        (VS ? "<li>Too soon or too late and they get a point. <b>First to " + BALL_POINTS + " wins!</b></li><li>Tap at the very last moment for a faster Power shot 🔥</li>"
-            : "<li>Work together: every pass counts, and it gets faster. ⭐ A pass through a star is +3. <b>One miss ends the game.</b></li>") +
-        '</ol><button type="button" class="pg-feed">' + (then ? "Got it, let's play!" : "Got it") + "</button></div>";
-      howEl.querySelector(".pb-demo img").src = opts.me.pic;
-      howEl.querySelector("button").addEventListener("click", function () { closeHow(); if (then) then(); });
-      wrap.appendChild(howEl);
-      try { localStorage.setItem(HOW_KEY, "1"); } catch (e) {}
-    }
-    function bubble(el, text) {
-      var b = document.createElement("span"); b.className = "pg-bubble"; b.textContent = text;
-      el.appendChild(b); setTimeout(function () { b.remove(); }, 2600);
-    }
-    quickPalette(wrap, function (i, t) { bubble(meEl, t); opts.onQuick(i); });
-    function centre(el) { var r = el.querySelector("img").getBoundingClientRect(), w = wrap.getBoundingClientRect(); return { x: r.left - w.left + r.width / 2, y: r.top - w.top + r.height * 0.35 }; }
-    function ballSay(text, cls, ms) { sayEl.textContent = text; sayEl.className = "pb-say show " + (cls || ""); clearTimeout(ballSay.t); ballSay.t = setTimeout(function () { sayEl.className = "pb-say"; }, ms || 900); }
-    function showScore() {
-      if (!VS) { scoreEl.textContent = score; return; }
-      scoreEl.querySelector(".t").textContent = pts.them; scoreEl.querySelector(".m").textContent = pts.me;
-    }
-    // send the ball on its way: to "me" or to "them", as pass n (fast: a perfect hit's quicker, curvier shot)
-    function launch(to, n, fast, lane) {
-      ball.classList.remove("fall", "out"); ball.classList.add("on"); shadowEl.classList.add("on");
-      if (VS) { rallyEl.hidden = n < 3; rallyEl.textContent = "Rally " + n; }
-      lane = lane === undefined || lane === null ? 1 : Math.max(0, Math.min(2, lane | 0));
-      var from = to === "me" ? themLane : meLane;
-      if (to === "them") setTimeout(function () { themLane = lane; moveTo(themEl, lane); }, 250);   // (they run to it)
-      // Together: sometimes a star mid-court
-      if (!VS && !opts.live && !star && n >= 3 && Math.random() < 0.3) { star = { lane: Math.floor(Math.random() * 3) }; starEl.hidden = false; starEl.style.left = (BALL_LANES[star.lane] * 100) + "%"; }
-      flight = { to: to, n: n, lane: lane, from: from, t0: performance.now(), dur: (CHL >= 0 ? Math.max(430, 1400 * Math.pow([0.93, 0.922, 0.918][CHL], n)) : ballTravel(n, VS)) * (fast ? (CHL >= 0 ? [0.76, 0.72, 0.71][CHL] : 0.78) : 1), fast: !!fast,
-                 sway: (Math.random() < 0.5 ? -1 : 1) * (fast ? 0.28 + Math.random() * 0.08 : 0.12 + Math.random() * 0.16) };
-      clearTimeout(lateT);
-      if (to === "them" && opts.them.bot) {
-        // Bamboo the bot: never misses together; in versus it misses more as the rally speeds up
-        // (its level, 1-5: how often it misses, more as the rally speeds up and on power shots, and how often it sends one)
-        // (levels 6-8 are the Challenge)
-        var L = Math.max(1, Math.min(8, opts.them.level || 2)) - 1;
-        var f = flight, miss = VS && Math.random() < Math.min(0.45, [0.045, 0.018, 0.01, 0.005, 0.003, 0.0016, 0.001, 0.0007][L] + n * [0.018, 0.008, 0.005, 0.003, 0.0025, 0.0012, 0.0007, 0.0005][L] + (fast ? [0.1, 0.06, 0.04, 0.03, 0.025, 0.015, 0.01, 0.008][L] : 0));
-        timers.push(setTimeout(function () {
-          if (flight !== f || over) return;
-          if (miss) { pointTo("me"); return; }
-          if (!VS) { score++; showScore(); }
-          var pw = Math.random() < [0.15, 0.3, 0.4, 0.5, 0.55, 0.65, 0.74, 0.78][L];
-          pop(themEl); launch("me", f.n + 1, VS && pw, pw ? otherLane(f.lane) : f.lane);
-        }, f.dur + (miss ? 180 : Math.random() * 80 - 40)));
-      } else if (to === "them") {
-        // no word from the other phone long after the ball got there: we've lost touch
-        lateT = setTimeout(function () { if (!over && flight && flight.to === "them") end("lost"); }, flight.dur + 8000);
-      }
-    }
-    function otherLane(l) { var o = [0, 1, 2].filter(function (x) { return x !== l; }); return o[Math.floor(Math.random() * 2)]; }
-    function pop(el) { var img = el.querySelector("img"); img.classList.remove("kick"); void img.offsetWidth; img.classList.add("kick"); if (typeof sfx === "function") sfx("click"); }
-    // how close to the ball's arrival a tap must be (tighter in versus as the rally goes on)
-    function windowMs(n) {
-      if (CHL >= 0) return Math.max([95, 86, 82][CHL], [190, 178, 170][CHL] - n * 8);
-      return VS ? Math.max(120, 210 - n * 5) : Math.max(125, 225 - n * 4);
-    }
-    function ballFrame(now) {
-      raf = requestAnimationFrame(ballFrame);
-      if (!flight) { ring.style.opacity = 0; cue("", ""); return; }
-      var a = centre(flight.to === "me" ? themEl : meEl), b = centre(flight.to === "me" ? meEl : themEl);
-      a.x = laneX(flight.from); b.x = laneX(flight.lane);
-      var s = Math.min(1.08, (now - flight.t0) / flight.dur), W = wrap.clientWidth;
-      var x = a.x + (b.x - a.x) * s + Math.sin(Math.PI * Math.min(1, s)) * flight.sway * W * 0.35;
-      var y = a.y + (b.y - a.y) * s;
-      var big = 1 + Math.sin(Math.PI * Math.min(1, s)) * 0.6;
-      ball.style.transform = "translate(" + (x - 22) + "px," + (y - 22) + "px) scale(" + big + ") rotate(" + (s * (flight.fast ? 900 : 540)) + "deg)";
-      var lift = Math.sin(Math.PI * Math.min(1, s));   // the shadow stays on the grass and shrinks while the ball is high
-      shadowEl.style.transform = "translate(" + (x - 20) + "px," + (y + 14 + lift * 26) + "px) scale(" + (1 - lift * 0.45) + ")";
-      shadowEl.style.opacity = 0.35 - lift * 0.18;
-      ball.classList.toggle("fast", flight.fast);
-      // a star caught mid-court (Together)
-      if (star && s > 0.42 && s < 0.6 && Math.abs(x - laneX(star.lane)) < 46) {
-        score += 3; showScore(); star = null; starEl.hidden = true;
-        var stc = { x: x, y: y }; fxBurst(wrap, stc.x, stc.y, { n: 14, spread: 50, colors: ["#ffc23d", "#fff2b0", "#ff8a4c"] });
-        ballSay("⭐ +3!", "good"); if (typeof sfx === "function") sfx("sparkle");
-      }
-      Array.prototype.forEach.call(laneEls, function (le, i) { le.className = flight.to === "me" && i === flight.lane ? "on" : ""; });
-      if (flight.to === "me") {
-        var left = flight.t0 + flight.dur - now, w = windowMs(flight.n);
-        ring.style.opacity = 1;
-        ring.style.left = b.x + "px"; ring.style.top = b.y + "px";
-        ring.style.transform = "translate(-50%,-50%) scale(" + Math.max(1, 1 + left / flight.dur * 1.6) + ")";
-        ring.classList.toggle("now", Math.abs(left) <= w);
-        if (Math.abs(left) <= w) cue("TAP!", "tap"); else cue("Get ready…", "ready");
-        if (live && !over && left < -Math.min(170, w)) { whyLost = "Too late!"; drop(); }
-      } else { ring.style.opacity = 0; cue("Their turn", "wait"); Array.prototype.forEach.call(laneEls, function (le) { le.className = ""; }); }
-    }
-    raf = requestAnimationFrame(ballFrame);
-    // my tap: only counts while the ball is coming to me
-    function tap(e) {
-      if (e && e.target && e.target.closest && e.target.closest("button, .pg-qcpal, .pb-how")) return;
-      if (e) e.preventDefault();
-      // which side: where you tapped (keyboard: the side the ball is coming to)
-      var wr = wrap.getBoundingClientRect(), side = e && e.clientX !== undefined && e.type !== "keydown" ? Math.max(0, Math.min(2, Math.floor((e.clientX - wr.left) / wr.width * 3))) : flight ? flight.lane : meLane;
-      if (!live || over) return;
-      if (!flight || flight.to !== "me") { meLane = side; moveTo(meEl, side); return; }   // (getting into place early)
-      var left = flight.t0 + flight.dur - performance.now(), w = windowMs(flight.n);
-      if (left > w + 450) { meLane = side; moveTo(meEl, side); return; }               // way too soon: just move there
-      if (left > w) { whyLost = "Too soon!"; ballSay(whyLost, "bad"); drop(); return; }
-      if (side !== flight.lane) { meLane = side; moveTo(meEl, side); whyLost = "Wrong side!"; ballSay(whyLost, "bad"); drop(); return; }
-      meLane = side; moveTo(meEl, side);
-      hits++; if (!VS) { score++; showScore(); }
-      pop(meEl);
-      if (hits >= 4) wrap.querySelector(".pb-hint").classList.add("gone");
-      var perfect = Math.abs(left) < 60, fast = VS && perfect;
-      if (perfect) { var pc = fxCentre(wrap, meEl.querySelector("img")); fxBurst(wrap, pc.x, pc.y - 20, { n: 10, colors: ["#ffc23d", "#ffffff", "#ff8a4c"] }); }
-      if (perfect) ballSay(fast ? "Power shot! 🔥" : "Perfect! ✨", "good"); else ballSay(["Nice!", "Good!", "Got it!"][hits % 3]);
-      if (navigator.vibrate) try { navigator.vibrate(15); } catch (er) {}
-      var n = flight.n + 1, outLane = perfect ? otherLane(side) : side;   // a perfect hit angles it away
-      launch("them", n, fast, outLane);
-      if (opts.onHit) opts.onHit(n, fast, outLane);
-    }
-    wrap.addEventListener("pointerdown", tap);
-    function onKey(e) { if (e.target.tagName === "INPUT") return; if (e.key === " " || e.key === "Enter") tap(e); }
-    window.addEventListener("keydown", onKey);
-    function drop() {
-      if (over || !flight) return;
-      if (opts.onDrop) opts.onDrop(flight.n);
-      if (VS) pointTo("them"); else end("dropped-me");
-    }
-    // versus: a point, then the next rally (the serve swaps every point), or the end at 5
-    function pointTo(who) {
-      if (over) return;
-      flight = null; clearTimeout(lateT);
-      ball.classList.add("out"); shadowEl.classList.remove("on"); rallyEl.hidden = true;
-      pts[who]++; showScore();
-      if (who === "me") { var sc = fxCentre(wrap, scoreEl); fxBurst(wrap, sc.x, sc.y, { n: 12 }); } else fxShake(wrap);
-      scoreEl.classList.remove("bump"); void scoreEl.offsetWidth; scoreEl.classList.add("bump");
-      if (typeof sfx === "function") sfx(who === "me" ? "coin" : "pat");
-      if (pts[who] >= BALL_POINTS) { end(who === "me" ? "won" : "lost-match"); return; }
-      ballSay(who === "me" ? "They missed! Your point 🎉" : (whyLost ? whyLost + " " : "") + "Their point", who === "me" ? "good" : "bad", 1500);
-      whyLost = "";
-      rally++;
-      timers.push(setTimeout(serve, 1700));
-    }
-    function serve() {
-      if (over) return;
-      var mine = (rally % 2 === 0) === !!opts.iServe;
-      if (mine) { pop(meEl); launch("them", 0, false, meLane); if (opts.onHit) opts.onHit(0, false, meLane); }
-      else if (opts.them.bot) { pop(themEl); launch("me", 0, false, Math.floor(Math.random() * 3)); }
-      else ballSay("Their serve…");
-    }
-    function end(why) {
-      if (over) return; over = true; live = false; clearTimeout(lateT); flight = null;
-      ball.classList.add("fall"); shadowEl.classList.remove("on"); rallyEl.hidden = true;
-      cue("", "");
-      msg.textContent = why === "won" ? "🏆 You win!" : why === "lost-match" ? "" : why === "lost" || why === "left" ? "" : (whyLost || "Dropped!") + " 😮";
-      if (typeof sfx === "function") sfx(why === "won" ? "levelUp" : "pat");
-      timers.push(setTimeout(function () { opts.onEnd(score, why, { me: pts.me, them: pts.them }); }, 1100));
-    }
-    function close() { over = true; live = false; cancelAnimationFrame(raf); clearTimeout(lateT); timers.forEach(clearTimeout); window.removeEventListener("keydown", onKey); wrap.remove(); }
-    wrap.querySelector(".pg-gamex").addEventListener("click", function () {
-      if (live && !over && !opts.live && !confirm("Stop the game?")) return;
-      close(); if (opts.onQuit) opts.onQuit();
-    });
-    function go() {
-      live = true;
-      msg.textContent = "";
-      closeHow(); wrap.querySelector(".pb-helpbtn").hidden = true;
-      if (!opts.iServe && !opts.them.bot) ballSay("Here it comes!");
-      serve();
-    }
-    return {
-      pts: function () { return pts; },
-      wrap: wrap, close: close,
-      start: function () {
-        var seen = false;
-        try { seen = !!localStorage.getItem(HOW_KEY); } catch (e) {}
-        function count() {
-          [["3", 0], ["2", 700], ["1", 1400], ["Go!", 2100]].forEach(function (s) {
-            timers.push(setTimeout(function () { if (over) return; msg.textContent = s[0]; if (s[0] === "Go!") { go(); timers.push(setTimeout(function () { if (!over) msg.textContent = ""; }, 500)); } }, s[1]));
-          });
-        }
-        // against a real player the clock is shared, so the card just sits over the countdown and closes at Go
-        wrap.querySelector(".pb-helpbtn").addEventListener("click", function () {
-          if (opts.live) { showHow(null); return; }
-          timers.forEach(clearTimeout); timers.length = 0; msg.textContent = "";
-          showHow(count);
-        });
-        if (opts.live) { countdownFrom(msg, LIVE_COUNTDOWN, "Go!", timers, function () { return over; }, go); if (!seen) showHow(null); }
-        else if (!seen) showHow(count);
-        else count();
-      },
-      // the other player hit pass n: it's coming to me
-      hit: function (n, fast, lane) { if (over) return; if (!VS && n > 0) { score = Math.max(score, n); showScore(); } pop(themEl); launch("me", n, fast, lane); },
-      // the other player dropped it
-      drop: function () { if (over) return; if (VS) pointTo("me"); else { msg.textContent = ""; end("dropped-them"); } },
-      left: function () { end("left"); },
-      quick: function (i) { var t = quickText(i); if (t) bubble(themEl, t); },
-      score: function () { return score; }
-    };
-  }
-
-  // ---------- Penalty kicks ----------
-  // Live and quick (2026-11). Five kicks each, taking turns, then sudden death.
-  //  * Shooting: swipe from the ball to where you want it in the goal; how fast you swipe is the power (a firm, quick
-  //    swipe is a perfect strike; too hard flies over, too soft is slow). Or tap a spot in the goal for a steady shot.
-  //    Against the bot the keeper sways side to side: shoot for the gap. 🎯 A goal in a top corner is worth 2.
-  //  * In goal: the ball flies at you; tap where it's going to dive there. You have to be quick and close.
-  //  * Streak (opts.streak, solo): shoot until the keeper saves one; it gets sharper after every goal. (High scores.)
-  // Live: the shooter sends the shot; the keeper's phone judges the save and sends the result back.
-  // startPenalty({ me: { pic, html }, them: { pic, html, bot }, iFirst, live, level, seed, streak, onShot(k, shot),
-  //   onResult(k, res), onQuick(i), onEnd({ me, them, won, why } or { streak, goals }), onQuit() })
-  //   -> { wrap, start(), theirShot(k, shot), theirResult(k, res), quick(i), left(), goals(), close() }
-  var PEN_KICKS = 5, PEN_MAX = 8, PEN_LIVE_WAIT = 10;
-  var PEN_REACT = [380, 340, 300, 270, 245, 220, 200, 180], PEN_SWAY = [0.0018, 0.002, 0.0022, 0.0024, 0.0026, 0.0029, 0.0032, 0.0035];
-  var PEN_PERFECT = [0.3, 0.4, 0.5, 0.58, 0.66, 0.74, 0.8, 0.86], PEN_CORNER = [0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5];
-  function penFlight(q) { return q === "perfect" ? 620 : q === "good" ? 780 : 1000; }
-  function penCorner(x, y) { return (x < 0.2 || x > 0.8) && y < 0.4; }
-  function startPenalty(opts) {
-    var bot = !!opts.them.bot, STREAK = !!opts.streak, L = Math.max(1, Math.min(8, opts.level || 3)) - 1;
-    var wrap = document.createElement("div"); wrap.className = "pg-game pg-pen pen2" + (STREAK ? " streak" : "");
-    wrap.innerHTML =
-      '<div class="pg-gamehud"><span class="lbl">🥅 Penalty kicks' + (STREAK ? " · Streak" : "") + "</span>" + (STREAK ? '<span class="pk-streak">🔥 0</span>' : "") +
-        (opts.onQuick ? '<button type="button" class="pg-qcbtn" aria-label="Send an emoji">💬</button>' : "") +
-        '<button type="button" class="pg-gamex" aria-label="Stop the game">✕</button></div>' +
-      '<div class="pg-qcpal" hidden></div>' +
-      (STREAK ? "" : '<div class="pk-board"><div class="pk-side them"><span class="who"></span><span class="dots"></span></div>' +
-        '<div class="pk-side me"><span class="who"></span><span class="dots"></span></div></div>') +
-      '<div class="pk-timer" aria-hidden="true"><i></i></div>' +
-      '<div class="pk-goal"><div class="pk-net"></div><i class="pk-target l">+2</i><i class="pk-target r">+2</i><i class="pk-mark" hidden></i><img class="pk-keeper" alt=""></div>' +
-      '<div class="pk-pitch"><img class="pk-shooter" alt=""><span class="pk-ball" aria-hidden="true">⚽</span></div>' +
-      '<svg class="pk-trail" aria-hidden="true"><path d=""/></svg>' +
-      '<p class="pk-say" aria-live="polite"></p>' +
-      '<div class="pg-gamemsg big">Get ready…</div>';
-    document.body.appendChild(wrap);
-    var q = function (s) { return wrap.querySelector(s); };
-    var goal = q(".pk-goal"), keeperImg = q(".pk-keeper"), shooterImg = q(".pk-shooter"), ball = q(".pk-ball"), say = q(".pk-say");
-    var msg = q(".pg-gamemsg"), timerBar = q(".pk-timer i"), trail = q(".pk-trail path"), mark = q(".pk-mark");
-    if (!STREAK) { q(".pk-side.them .who").innerHTML = opts.them.html || ""; q(".pk-side.me .who").innerHTML = (opts.me.html || "") + " <small>(you)</small>"; }
-    var over = false, live = false, timers = [], r = -1, phase = "", kickAt = 0, shotNow = null, waitT = null, lostT = null, raf = 0;
-    var pendingShot = {}, pts = { me: [], them: [] }, streakPts = 0, streakGoals = 0, kx = 0.5, swayPh = Math.random() * 6;
-    function bubble(el, text) { var b = document.createElement("span"); b.className = "pg-bubble"; b.textContent = text; el.appendChild(b); setTimeout(function () { b.remove(); }, 2600); }
-    if (!STREAK) quickPalette(wrap, function (i, t) { bubble(q(".pk-side.me"), t); opts.onQuick(i); });
-    function iShoot(k) { return STREAK || (k % 2 === 0) === !!opts.iFirst; }
-    function total(who) { return pts[who].reduce(function (a, b) { return a + b; }, 0); }
-    function dots() {
-      if (STREAK) { q(".pk-streak").textContent = "🔥 " + streakPts; return; }
-      ["me", "them"].forEach(function (who) {
-        var g = pts[who], n = Math.max(PEN_KICKS, g.length), html = "";
-        for (var i = 0; i < n; i++) html += '<i class="' + (i >= g.length ? "" : g[i] ? "in" : "out") + '">' + (g[i] === 2 ? "2" : "") + "</i>";
-        q(".pk-side." + who + " .dots").innerHTML = html;
-      });
-    }
-    dots();
-    // the winner, once it's certain (a goal is worth at most 2)
-    function decided() {
-      var a = pts.me.length, b = pts.them.length, ga = total("me"), gb = total("them");
-      if (a <= PEN_KICKS && b <= PEN_KICKS) {
-        if (ga > gb + 2 * (PEN_KICKS - b)) return "me";
-        if (gb > ga + 2 * (PEN_KICKS - a)) return "them";
-        if (a < PEN_KICKS || b < PEN_KICKS) return null;
-      }
-      if (a !== b) return null;
-      if (ga !== gb) return ga > gb ? "me" : "them";
-      return a >= PEN_MAX ? "draw" : null;
-    }
-    // where things are on screen: x, y from 0 to 1 across the goal
-    function goalPx(x, y) { var gr = goal.getBoundingClientRect(); return { x: gr.left + gr.width * x, y: gr.top + gr.height * y }; }
-    function placeKeeper(x) { keeperImg.style.left = (Math.max(0.12, Math.min(0.88, x)) * 100) + "%"; }
-    function resetKeeper() { keeperImg.className = "pk-keeper"; keeperImg.style.transform = ""; placeKeeper(0.5); }
-    function diveTo(x, y, got) {
-      var gr = goal.getBoundingClientRect(), from = parseFloat(keeperImg.style.left) / 100 || 0.5;
-      var dx = (Math.max(0.05, Math.min(0.95, x)) - from) * gr.width, up = Math.max(0, (0.75 - y)) * gr.height;
-      keeperImg.style.transform = "translate(" + Math.round(dx) + "px," + Math.round(-up) + "px) rotate(" + Math.round(Math.max(-70, Math.min(70, dx / 2))) + "deg)";
-      keeperImg.classList.toggle("got", !!got);
-    }
-    // the bot keeper sways from side to side (faster at higher levels, and after each goal in a Streak)
-    function swaySpeed() { return PEN_SWAY[L] * (STREAK ? 1 + streakGoals * 0.07 : 1); }
-    function frame(now) {
-      raf = requestAnimationFrame(frame);
-      if (phase === "aim" && bot && iShoot(r)) { kx = 0.5 + 0.32 * Math.sin(now * swaySpeed() + swayPh); placeKeeper(kx); }
-    }
-    raf = requestAnimationFrame(frame);
-
-    // ---- a new kick ----
-    function nextKick() {
-      if (over) return;
-      r++; shotNow = null; phase = "aim";
-      var shoot = iShoot(r);
-      wrap.classList.toggle("shooting", shoot); wrap.classList.toggle("keeping", !shoot);
-      var themPic = opts.them.picNow ? opts.them.picNow() : opts.them.pic;   // (their outfit picture may be ready by now)
-      keeperImg.src = shoot ? themPic : opts.me.pic; shooterImg.src = shoot ? opts.me.pic : themPic;
-      resetKeeper(); ball.className = "pk-ball"; ball.style.transition = "none"; ball.style.transform = ""; mark.hidden = true;
-      say.className = "pk-say"; say.textContent = shoot ? (r === 0 || STREAK && streakGoals === 0 ? "Swipe from the ball to the goal. 🎯 Top corners are worth 2!" : "Your kick! Swipe for the gap.") : "You're in goal! Tap where the ball is going.";
-      timerBar.style.transition = "none"; timerBar.style.transform = "scaleX(0)";
-      clearTimeout(waitT);
-      if (shoot && opts.live) {
-        // a live game: 10 seconds to shoot, or it's a soft one down the middle
-        void timerBar.offsetWidth; timerBar.style.transition = "transform " + PEN_LIVE_WAIT + "s linear"; timerBar.style.transform = "scaleX(1)";
-        var k = r; waitT = setTimeout(function () { if (r === k && phase === "aim") kick({ x: 0.5, y: 0.7, q: "bad" }); }, PEN_LIVE_WAIT * 1000);
-      }
-      if (!shoot && !bot && pendingShot[r]) { var k3 = r; timers.push(setTimeout(function () { if (r === k3 && phase === "aim") incoming(k3, pendingShot[k3]); }, 500)); }
-      if (!shoot && bot) { var k2 = r; timers.push(setTimeout(function () { if (r === k2 && !over) botShoots(); }, 1100 + Math.random() * 900)); }
-    }
-    // ---- shooting: a swipe, or a tap on the goal ----
-    var swipe = null;
-    function canShoot() { return live && !over && phase === "aim" && iShoot(r); }
-    wrap.addEventListener("pointerdown", function (e) {
-      if (!canShoot() || e.target.closest("button, .pg-qcpal")) return;
-      var b = ball.getBoundingClientRect(), gr = goal.getBoundingClientRect();
-      if (e.clientY >= gr.top && e.clientY <= gr.bottom && e.clientX >= gr.left && e.clientX <= gr.right) {   // a tap on the goal: a steady shot there
-        kick({ x: (e.clientX - gr.left) / gr.width, y: (e.clientY - gr.top) / gr.height, q: "good" }); return;
-      }
-      if (Math.hypot(e.clientX - (b.left + b.width / 2), e.clientY - (b.top + b.height / 2)) > 110) return;
-      swipe = { x: e.clientX, y: e.clientY, t: performance.now(), pts: [[e.clientX, e.clientY]] };
-      try { wrap.setPointerCapture(e.pointerId); } catch (er) {}
-    });
-    wrap.addEventListener("pointermove", function (e) {
-      if (!swipe) return;
-      swipe.pts.push([e.clientX, e.clientY]);
-      var w0 = wrap.getBoundingClientRect();
-      trail.setAttribute("d", "M" + swipe.pts.map(function (p) { return Math.round(p[0] - w0.left) + " " + Math.round(p[1] - w0.top); }).join(" L"));
-    });
-    wrap.addEventListener("pointerup", function (e) {
-      if (!swipe) return;
-      var s = swipe; swipe = null; trail.setAttribute("d", "");
-      if (!canShoot()) return;
-      var dx = e.clientX - s.x, dy = e.clientY - s.y, dist = Math.hypot(dx, dy), ms = Math.max(1, performance.now() - s.t);
-      if (dist < 50 || dy > -30) return;
-      var gr = goal.getBoundingClientRect(), endY = Math.max(gr.top + gr.height * 0.1, Math.min(gr.bottom - gr.height * 0.1, e.clientY));
-      var k = (endY - s.y) / dy, xAt = (s.x + dx * k - gr.left) / gr.width, yAt = (endY - gr.top) / gr.height;
-      var v = dist / ms, d = Math.max(0, Math.min(1, (v - 0.4) / 2.6)) - 0.5, W = 0.3 - L * 0.012;
-      var qq = Math.abs(d) < W / 2 ? "perfect" : Math.abs(d) < W ? "good" : "bad";
-      kick({ x: xAt, y: e.clientY < gr.top - 20 && qq !== "perfect" ? -0.2 : yAt, q: qq, hard: d > 0 });
-    });
-    wrap.addEventListener("pointercancel", function () { swipe = null; trail.setAttribute("d", ""); });
-    // my shot is on its way
-    function kick(shot) {
-      if (!canShoot()) return;
-      clearTimeout(waitT); phase = "flying"; shotNow = shot;
-      timerBar.style.transition = "none"; timerBar.style.transform = "scaleX(0)";
-      var missed = shot.x < -0.05 || shot.x > 1.05 || shot.y < 0 || (shot.q === "bad" && shot.hard);
-      fly(shot, missed);
-      if (opts.live && !bot) { if (opts.onShot) opts.onShot(r, { x: +shot.x.toFixed(3), y: +shot.y.toFixed(3), q: shot.q, hard: !!shot.hard }); waitResult(); return; }
-      // the bot keeper: it was at kx when you kicked; it reacts, then dives as far as it can get
-      var T = penFlight(shot.q), react = Math.max(120, PEN_REACT[L] - (STREAK ? streakGoals * 12 : 0));
-      var reach = (0.17 + L * 0.008) * (shot.y < 0.35 ? 0.8 : 1) * (shot.x < 0.15 || shot.x > 0.85 ? 0.85 : 1);
-      var can = Math.max(0, (T - react) / 1000) * (0.55 + L * 0.05) * (STREAK ? 1 + streakGoals * 0.03 : 1) + reach, dist = Math.abs(kx - shot.x);
-      var saved = !missed && dist <= can, k = r;
-      timers.push(setTimeout(function () {
-        if (r !== k || over) return;
-        diveTo(saved ? shot.x : kx + Math.sign(shot.x - kx) * Math.min(dist, can), saved ? shot.y : Math.max(0.3, shot.y), saved);
-      }, react));
-      timers.push(setTimeout(function () { if (r === k && !over) result(missed ? "miss" : saved ? "saved" : "goal", shot); }, T));
-    }
-    function fly(shot, missed) {
-      var gr = goal.getBoundingClientRect(), br = ball.getBoundingClientRect();
-      var tx = gr.left + gr.width * (missed && shot.y >= 0 && shot.x >= 0 && shot.x <= 1 ? 0.5 : Math.max(-0.4, Math.min(1.4, shot.x))) - (br.left + br.width / 2);
-      var ty = gr.top + gr.height * (missed && (shot.y < 0 || shot.hard) ? -0.6 : Math.max(0.12, Math.min(0.9, shot.y))) - (br.top + br.height / 2);
-      ball.style.transition = "transform " + penFlight(shot.q) + "ms cubic-bezier(.25,.8,.4,1)";
-      void ball.offsetWidth;
-      ball.style.transform = "translate(" + Math.round(tx) + "px," + Math.round(ty) + "px) scale(0.6)";
-      if (typeof sfx === "function") sfx("click");
-    }
-    // live: wait for the keeper's phone to say what happened
-    function waitResult() {
-      clearTimeout(lostT); var k = r;
-      lostT = setTimeout(function () { if (r === k && phase === "flying" && !over) end("lost"); }, 15000);
-    }
-    // ---- in goal ----
-    function botShoots() {
-      if (over || phase !== "aim") return;
-      var x = Math.random() < PEN_CORNER[L] ? (Math.random() < 0.5 ? 0.1 : 0.9) : 0.15 + Math.random() * 0.7, y = Math.random() < 0.45 ? 0.2 + Math.random() * 0.2 : 0.55 + Math.random() * 0.3;
-      var rr = Math.random(), qq = rr < PEN_PERFECT[L] ? "perfect" : rr < PEN_PERFECT[L] + (1 - PEN_PERFECT[L]) * 0.8 ? "good" : "bad";
-      incoming(r, { x: x, y: y, q: qq, hard: qq === "bad" && Math.random() < 0.5 });
-    }
-    var dive = null;
-    function incoming(k, shot) {
-      if (over || k !== r) return;
-      phase = "keep"; shotNow = shot; kickAt = performance.now(); dive = null;
-      var missed = shot.x < -0.05 || shot.x > 1.05 || shot.y < 0 || (shot.q === "bad" && shot.hard);
-      fly(shot, missed);
-      say.textContent = "Tap where it's going! 🧤";
-      timers.push(setTimeout(function () {
-        if (r !== k || over) return;
-        var saved = false;
-        if (!missed && dive) saved = Math.abs(dive.x - shot.x) < 0.2 && Math.abs(dive.y - shot.y) < 0.42;
-        var res = missed ? "miss" : saved ? "saved" : "goal";
-        if (opts.live && !bot && opts.onResult) opts.onResult(k, { res: res, dive: dive });
-        result(res, shot);
-      }, penFlight(shot.q)));
-    }
-    // a tap in goal: dive there (once, and only before the ball arrives)
-    goal.addEventListener("pointerdown", function (e) {
-      if (phase !== "keep" || dive || over) return;
-      var gr = goal.getBoundingClientRect(); e.stopPropagation();
-      dive = { x: (e.clientX - gr.left) / gr.width, y: (e.clientY - gr.top) / gr.height };
-      mark.hidden = false; mark.style.left = (dive.x * 100) + "%"; mark.style.top = (dive.y * 100) + "%";
-      diveTo(dive.x, dive.y, false);
-      if (typeof sfx === "function") sfx("pat");
-    });
-    // ---- what happened ----
-    function result(res, shot) {
-      if (over) return;
-      phase = "done";
-      var meShoot = iShoot(r), corner = res === "goal" && penCorner(shot.x, shot.y), points = res === "goal" ? (corner ? 2 : 1) : 0;
-      if (res === "saved" && meShoot && !bot) diveTo(shot.x, shot.y, true);
-      if (res === "saved") keeperImg.classList.add("got");
-      var good = res === "goal" ? meShoot : !meShoot;
-      say.className = "pk-say big " + (good ? "good" : "bad");
-      say.textContent = res === "goal" ? (corner ? "TOP CORNER! +2 🎯" : "GOAL! ⚽") : res === "saved" ? "SAVED! 🧤" : shot.y < 0 || shot.hard ? "Over the bar!" : "Wide!";
-      if (res === "goal") { goal.classList.remove("rip"); void goal.offsetWidth; goal.classList.add("rip"); }
-      if (good) { var gc = fxCentre(wrap, res === "saved" ? keeperImg : goal); fxBurst(wrap, gc.x, gc.y, { n: corner ? 22 : 14, spread: 60 }); } else fxShake(wrap);
-      if (typeof sfx === "function") sfx(good ? (corner ? "levelUp" : "coin") : "pat");
-      if (STREAK) {
-        if (res !== "goal") { timers.push(setTimeout(function () { end("streak"); }, 1300)); return; }
-        streakPts += points; streakGoals++; dots();
-        timers.push(setTimeout(nextKick, 1300)); return;
-      }
-      (meShoot ? pts.me : pts.them).push(points);
-      dots();
-      var w = decided();
-      if (w) { timers.push(setTimeout(function () { end(w); }, 1300)); return; }
-      timers.push(setTimeout(nextKick, 1600));
-    }
-    function end(why) {
-      if (over) return; over = true; live = false; phase = "done";
-      clearTimeout(waitT); clearTimeout(lostT);
-      if (STREAK) { msg.textContent = ""; timers.push(setTimeout(function () { opts.onEnd({ streak: streakPts, goals: streakGoals, why: why }); }, 400)); return; }
-      var res = { me: total("me"), them: total("them"), won: why === "me" ? true : why === "them" ? false : why === "draw" ? "draw" : null, why: why };
-      msg.textContent = why === "me" ? "🏆 You win!" : "";
-      timers.push(setTimeout(function () { opts.onEnd(res); }, 900));
-    }
-    function close() { over = true; clearTimeout(waitT); clearTimeout(lostT); cancelAnimationFrame(raf); timers.forEach(clearTimeout); wrap.remove(); }
-    q(".pg-gamex").addEventListener("click", function () {
-      if (live && !over && !opts.live && !confirm("Stop the game?")) return;
-      close(); if (opts.onQuit) opts.onQuit();
-    });
-    function go() { live = true; msg.textContent = ""; nextKick(); }
-    return {
-      goals: function () { return { me: total("me"), them: total("them") }; },
-      wrap: wrap, close: close,
-      start: function () {
-        if (opts.live) countdownFrom(msg, LIVE_COUNTDOWN, "Kick off!", timers, function () { return over; }, go);
-        else [["3", 0], ["2", 700], ["1", 1400], ["Kick off!", 2100]].forEach(function (s) {
-          timers.push(setTimeout(function () { if (over) return; msg.textContent = s[0]; if (s[0] === "Kick off!") { go(); timers.push(setTimeout(function () { if (!over) msg.textContent = ""; }, 600)); } }, s[1]));
-        });
-      },
-      // live: the other player shot (I'm in goal)
-      theirShot: function (k, shot) {
-        if (over || !shot) return;
-        // (if it arrives before this phone is ready for the kick, it waits for it)
-        pendingShot[k] = { x: +shot.x || 0.5, y: shot.y === undefined ? 0.6 : +shot.y, q: ["perfect", "good", "bad"].indexOf(shot.q) >= 0 ? shot.q : "bad", hard: !!shot.hard };
-        if (k === r && phase === "aim" && !iShoot(k)) incoming(k, pendingShot[k]);
-      },
-      // live: the keeper's phone says how my shot went
-      theirResult: function (k, x) {
-        if (over || k !== r || phase !== "flying" || !x) return;
-        clearTimeout(lostT);
-        if (x.dive) diveTo(+x.dive.x || 0.5, +x.dive.y || 0.6, x.res === "saved");
-        result(["goal", "saved", "miss"].indexOf(x.res) >= 0 ? x.res : "goal", shotNow);
-      },
-      quick: function (i) { var t = quickText(i); if (t && !STREAK) bubble(q(".pk-side.them"), t); },
-      left: function () { end("left"); }
     };
   }
 
@@ -11072,7 +10106,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
     // The phone keeps a saved copy of the app (sw.js), so after an update the first open can still be the old
     // version. Each build stamps the page and writes version.json with the same stamp; when they differ, a banner
     // offers the new version, and Update fetches it fresh (sw.js saves it) before reloading.
-    var APP_BUILD = "20261217050959";   // replaced by build_real.ps1
+    var APP_BUILD = "20261217145146";   // replaced by build_real.ps1
     function checkForUpdate() {
       if (APP_BUILD === "dev" || !navigator.onLine) return;
       fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
@@ -15430,7 +14464,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
     var TOUR_HOME = [
       ["#g-feed", "One button a day", "Feed your pet once a day: your feed always counts. Afterwards, this same button helps you leave your co-parent a note 💌"],
       ["#g-socialbtn", "Together", "Notes and doodles, a question a day, your memory book and games for two."],
-      ["#g-more", "Everything else", "Dress up, tricks and photos are in here. Friends and settings are in the ☰ menu. Tap your pet any time to play. Enjoy! 🎉"]
+      ["#g-more", "Everything else", "The shop, tricks and photos are in here. Chats are under 💬 at the top. Friends and settings are in the ☰ menu. Tap your pet any time to play. Enjoy! 🎉"]
     ];
     var TOUR_HOME_OLD = [
       [null, "Welcome to your pet! 🐾", "Here's a quick look around. Tap your pet any time to play with it."],
@@ -15644,7 +14678,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
     }
     function updateSocialBadge() {
       var n = Object.keys(unread).reduce(function (a, k) { return a + unread[k]; }, 0) + friends.filter(function (f) { return f.kind === "request"; }).length;
-      ["g-socialdot", "g-playsocialdot", "g-friendsmenudot"].forEach(function (id) { $(id).hidden = !n; $(id).textContent = n > 9 ? "9+" : n; });
+      ["g-socialdot", "g-playsocialdot", "g-friendsmenudot", "g-chatdot"].forEach(function (id) { $(id).hidden = !n; $(id).textContent = n > 9 ? "9+" : n; });
     }
     Array.prototype.forEach.call(document.querySelectorAll("#g-soctabs [data-tab]"), function (b) {
       b.addEventListener("click", function () { socialTab = b.dataset.tab; renderSocial(); });
@@ -16974,7 +16008,11 @@ button.sent { animation: ux-sent .5s var(--snap); }
       $("g-bottom").classList.toggle("more-open", open); $("g-more").setAttribute("aria-expanded", open ? "true" : "false");
     }
     $("g-more").addEventListener("click", function (e) { e.stopPropagation(); setMore(!$("g-bottom").classList.contains("more-open")); });
-    ["g-wardrobe", "g-trickbtn", "g-sharebtn"].forEach(function (id) { $(id).addEventListener("click", function () { setMore(false); }); });
+    ["g-moreshop", "g-trickbtn", "g-sharebtn"].forEach(function (id) { $(id).addEventListener("click", function () { setMore(false); }); });
+    // (UI) Dress up is a tab now and the Shop sits behind •••; chats are back on home as 💬
+    $("g-moreshop").addEventListener("click", function () { $("g-storebtn").click(); });
+    $("g-tabdress").addEventListener("click", function () { $("g-wardrobe").click(); });
+    $("g-chatbtn").addEventListener("click", function () { openSocial("chats"); });
     document.addEventListener("pointerdown", function (e) {
       if ($("g-bottom").classList.contains("more-open") && !(e.target.closest && e.target.closest("#g-bottom"))) setMore(false);
     }, true);
