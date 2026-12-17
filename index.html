@@ -4,9 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pet Streak</title>
-<meta name="description" content="An interactive 3D red panda cub by Adeniyi Sodiq Adebayo. It follows your cursor, blinks and breathes. Drag to turn it.">
-<meta property="og:title" content="Red Panda Cub: Web 3D Avatar">
-<meta property="og:description" content="An interactive 3D red panda cub that follows your cursor, blinks and breathes.">
+<meta name="description" content="Raise a 3D red panda with someone you love. Each of you feeds it from your own phone, leave each other notes and doodles, and it keeps a memory book of your days together.">
+<meta property="og:title" content="Pet Streak: raise a red panda together">
+<meta property="og:description" content="For couples, long-distance friends and siblings. Feed it from your own phones, leave each other notes, and watch it grow up and learn tricks.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sodex5.github.io/Pet-Streak/">
+<meta property="og:image" content="https://sodex5.github.io/Pet-Streak/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -10931,7 +10937,7 @@ svg.ux-l { display: block; }
     // The phone keeps a saved copy of the app (sw.js), so after an update the first open can still be the old
     // version. Each build stamps the page and writes version.json with the same stamp; when they differ, a banner
     // offers the new version, and Update fetches it fresh (sw.js saves it) before reloading.
-    var APP_BUILD = "20261217034453";   // replaced by build_real.ps1
+    var APP_BUILD = "20261217034822";   // replaced by build_real.ps1
     function checkForUpdate() {
       if (APP_BUILD === "dev" || !navigator.onLine) return;
       fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
