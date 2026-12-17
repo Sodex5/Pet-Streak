@@ -4468,6 +4468,13 @@ svg.ux-l { display: block; }
 .bk-ev.big .bk-body { background: #fff; border-radius: 14px; padding: 8px 10px; box-shadow: var(--e1); }
 .bk-body q { font-style: italic; }
 .bk-body .tg-doodle { width: 120px; height: 120px; }
+/* ---------- Phase 5: the sign-in screen is the landing page for pairs ---------- */
+.ln-card h2 { line-height: 1.15; }
+.ln-points { list-style: none; margin: 10px 0 6px; padding: 0; display: grid; gap: 8px; text-align: left; }
+.ln-points li { display: grid; grid-template-columns: 30px 1fr; gap: 8px; align-items: start; font-size: .88rem; color: #4b382c; line-height: 1.35; }
+.ln-points i { font-style: normal; font-size: 1.3rem; text-align: center; }
+.ln-start { margin: 6px 0 8px; font-size: .85rem; color: #6b5446; }
+@media (max-height: 800px) { .ln-card .tg-invpic { width: 70px; height: 70px; } .ln-card h2 { font-size: 1.35rem; margin-bottom: 4px; } .ln-card #g-signintext { font-size: .88rem; margin: 0; } .ln-points { gap: 5px; margin: 8px 0 4px; } .ln-points li { font-size: .8rem; line-height: 1.3; } .ln-start { margin: 4px 0 6px; font-size: .78rem; } }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <link rel="manifest" href="manifest.json">
@@ -5619,6 +5626,7 @@ svg.ux-l { display: block; }
         </div>
         <div class="pg-list">
           <button type="button" class="pg-li" id="g-friendsmenu"><span class="ic" aria-hidden="true">💬</span><span class="lbl">Friends and chats<small>Friends you've added by code</small></span><span class="val"><span class="pg-dotcount" id="g-friendsmenudot" hidden></span></span><span class="chev" aria-hidden="true">›</span></button>
+          <button type="button" class="pg-li" id="g-sharepairs"><span class="ic" aria-hidden="true">💌</span><span class="lbl">Share Pet Streak<small>With a couple or best friends</small></span><span class="chev" aria-hidden="true">›</span></button>
           <button type="button" class="pg-li" id="g-achbtn"><span class="ic" aria-hidden="true">🏆</span><span class="lbl">Achievements<small>Badges you've earned</small></span><span class="val" id="g-achmenu"></span><span class="chev" aria-hidden="true">›</span></button>
         </div>
 
@@ -5710,9 +5718,15 @@ svg.ux-l { display: block; }
 
     <!-- full-screen cards -->
     <div class="pg pg-adopt" id="g-signin" hidden>
-      <div class="pg-card">
-        <h2>Pet Streak</h2>
-        <p id="g-signintext">Raise a red panda with your friends. Sign in with your email and we'll send you a code.</p>
+      <div class="pg-card ln-card">
+        <h2><img class="tg-invpic" alt="" src="icons/panda_classic.png"><br>Raise a red panda together</h2>
+        <p id="g-signintext">For couples, long-distance friends, siblings: anyone you'd like a little daily hello with.</p>
+        <ul class="ln-points" id="g-lnpoints">
+          <li><i>🍎</i><span>Each of you feeds it from your own phone. Every feed counts, and days you both show up earn a together bonus 💞</span></li>
+          <li><i>💌</i><span>Leave each other notes and doodles. Your red panda carries them, and asks you both a question every day</span></li>
+          <li><i>📖</i><span>It remembers you, learns tricks, and keeps a memory book of your days together</span></li>
+        </ul>
+        <p class="ln-start">Free. Sign in with your email and we'll send you a code.</p>
         <form id="g-signinform">
           <input id="g-email" type="email" placeholder="you@example.com" autocomplete="email" aria-label="Email" required>
           <button type="submit" class="pg-feed" id="g-sendlink">Send me a code</button>
@@ -10917,7 +10931,7 @@ svg.ux-l { display: block; }
     // The phone keeps a saved copy of the app (sw.js), so after an update the first open can still be the old
     // version. Each build stamps the page and writes version.json with the same stamp; when they differ, a banner
     // offers the new version, and Update fetches it fresh (sw.js saves it) before reloading.
-    var APP_BUILD = "20261217031954";   // replaced by build_real.ps1
+    var APP_BUILD = "20261217034453";   // replaced by build_real.ps1
     function checkForUpdate() {
       if (APP_BUILD === "dev" || !navigator.onLine) return;
       fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
@@ -16797,6 +16811,21 @@ svg.ux-l { display: block; }
       $("g-tricks").hidden = false;
     }
     $("g-trickbtn").addEventListener("click", openTricks);
+    // (Phase 5) each pair that's settled in is asked to bring one other pair; asked again a month after sharing
+    var PAIRSHARE_KEY = "petstreak.pairshare";
+    function pairShareDue(p) {
+      var m = p && memo[p.id]; if (!m || !isPair(p) || m.together_days < 7 || safeOn()) return false;
+      var at = +(localStorage.getItem(PAIRSHARE_KEY) || 0); return Date.now() - at > 30 * 864e5;
+    }
+    async function sharePairs() {
+      var url = location.origin + location.pathname + "?from=pair", p = pet();
+      var text = "We've been raising " + (p ? p.name : "a red panda") + " together on Pet Streak 💞 You each feed it from your own phone, leave each other notes, and it keeps a memory book of your days. Try it with your person:";
+      localStorage.setItem(PAIRSHARE_KEY, Date.now()); render();
+      if (navigator.share) { try { await navigator.share({ title: "Pet Streak", text: text, url: url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+      try { await navigator.clipboard.writeText(text + " " + url); say("Copied! Paste it to a couple or best friends 💌"); }
+      catch (e) { prompt("Send this to a couple or best friends:", text + " " + url); }
+    }
+    $("g-sharepairs").addEventListener("click", function () { $("g-menu").hidden = true; sharePairs(); });
     $("g-tricksclose").addEventListener("click", function () { $("g-tricks").hidden = true; });
     // the memory book: the pet's whole life, newest first
     var STAGE_NAMES = ["Baby", "Cub", "Young", "Grown", "Legend"], STAGE_IC = ["🍼", "🌱", "🌿", "🌳", "👑"];
@@ -17057,6 +17086,7 @@ svg.ux-l { display: block; }
       else if (wn) set.apply(null, wn);
       else if (questsLeft) set("🎯", questsLeft === 1 ? "1 quest left today" : questsLeft + " quests left today", "Each one gives " + p.name + " " + RULES.quest_xp + " XP", "See", openDaily);
       else if (!daily) set("🎯", "Today's quests", "Feed, play and say hello for XP", "See", openDaily);
+      else if (pairShareDue(p)) set("💌", "Know another pair who'd love this?", "You two have " + memo[p.id].together_days + " days together. Share Pet Streak with a couple or best friends", "Share", sharePairs);
       else set("✅", "All done for today", p.name + " is happy. See you tomorrow!", "", null);
       var card = $("g-next"), key = $("g-nexttitle").textContent;
       card.classList.toggle("act", !$("g-nextbtn").hidden || !iFed(p));
