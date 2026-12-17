@@ -4270,6 +4270,92 @@ input, select, textarea { border-radius: 14px; }
 @media (prefers-reduced-motion: reduce) { .pg-feed::after { animation: none !important; display: none; } }
 .pg-calgrid .day { background: #f8efe7; } .pg-calgrid .day.off { background: none; }
 @media (max-width: 380px) { .ux-pill .in { margin-left: 96px; max-width: calc(100% - 104px); font-size: .82rem; } }
+
+/* ===================================================================================================
+   Round 3: a real place behind the pet, juicy feeding and petting, card-stack sheets, the opening
+   =================================================================================================== */
+/* ---------- the living scene ---------- */
+.ux-scene { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity 1.2s ease, transform .5s var(--spring), filter .5s, border-radius .5s;
+  --far: #d3e5ee; --mid: #bfe0b4; --near: #a6d695; --nearhi: #c9ecb6; --bam: #8fc97f; --bamnode: #6fae62; --leaf: #9fd88b; --sun: #fff6c8; --sunglow: rgba(255,236,160,.75);
+  --cloud: rgba(255,255,255,.92); --dx: 0; --dy: 0; }
+.stage.ux-sky .ux-scene { opacity: 1; }
+:root[data-phase="morning"] .ux-scene { --far: #f1dcd2; --mid: #cfe3bd; --near: #b8dca2; --nearhi: #d6efc2; --sun: #ffe9c4; --sunglow: rgba(255,200,150,.7); }
+:root[data-phase="evening"] .ux-scene { --far: #f0b9a4; --mid: #d7a690; --near: #c69a7d; --nearhi: #e2b799; --bam: #a98068; --bamnode: #8a6450; --leaf: #b98d72; --sun: #ffcf7a; --sunglow: rgba(255,150,80,.8); --cloud: rgba(255,226,210,.9); }
+.ux-l { position: absolute; inset: -4% -6%; width: 112%; height: 108%; will-change: transform; }
+svg.ux-l { display: block; }
+.ux-sunl { transform: translate(calc(var(--dx) * -6px), calc(var(--dy) * -4px)); }
+.ux-sun { position: absolute; right: 16%; top: 18%; width: 74px; height: 74px; border-radius: 50%; background: radial-gradient(circle, #fff 0%, var(--sun) 55%, var(--sun) 100%);
+  box-shadow: 0 0 60px 30px var(--sunglow), 0 0 140px 70px var(--sunglow); animation: ux-sunpulse 6s ease-in-out infinite; transition: top 2s, right 2s, background 2s; }
+:root[data-phase="morning"] .ux-sun { right: 70%; top: 30%; }
+:root[data-phase="evening"] .ux-sun { right: 12%; top: 38%; width: 96px; height: 96px; }
+@keyframes ux-sunpulse { 50% { transform: scale(1.06); } }
+.ux-cloudl { transform: translate(calc(var(--dx) * -10px), calc(var(--dy) * -6px)); }
+.ux-cloud { position: absolute; height: 26px; border-radius: 99px; background: var(--cloud); filter: blur(.4px); box-shadow: 0 6px 16px rgba(120,140,170,.12); animation: ux-cloud linear infinite; }
+.ux-cloud::before, .ux-cloud::after { content: ""; position: absolute; border-radius: 50%; background: inherit; }
+.ux-cloud::before { width: 46%; height: 190%; left: 16%; bottom: 20%; }
+.ux-cloud::after { width: 34%; height: 150%; right: 14%; bottom: 25%; }
+.ux-cloud.c1 { width: 120px; top: 22%; animation-duration: 70s; animation-delay: -20s; }
+.ux-cloud.c2 { width: 84px; top: 34%; animation-duration: 95s; animation-delay: -60s; opacity: .8; transform: scale(.8); }
+.ux-cloud.c3 { width: 150px; top: 12%; animation-duration: 120s; animation-delay: -5s; opacity: .9; }
+@keyframes ux-cloud { from { left: -30%; } to { left: 110%; } }
+.ux-far { transform: translate(calc(var(--dx) * -12px), calc(var(--dy) * -5px)); }
+.ux-far path { fill: var(--far); transition: fill 2s; }
+.ux-mid { transform: translate(calc(var(--dx) * -20px), calc(var(--dy) * -8px)); }
+.ux-mid > path { fill: var(--mid); transition: fill 2s; }
+.ux-mid .stalk { fill: var(--bam); animation: ux-sway 5s ease-in-out infinite alternate; }
+.ux-mid .node { fill: var(--bamnode); }
+.ux-mid .leaf { fill: var(--leaf); }
+@keyframes ux-sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+.ux-near { transform: translate(calc(var(--dx) * -32px), calc(var(--dy) * -12px)); }
+.ux-near > path:first-child { fill: var(--near); transition: fill 2s; }
+.ux-near .hi { stroke: var(--nearhi); stroke-width: 4; stroke-linecap: round; opacity: .9; }
+.ux-near .fl .p0 { fill: #fff; } .ux-near .fl .p1 { fill: #ffc2d6; } .ux-near .fl .p2 { fill: #ffe38a; } .ux-near .fl .c { fill: #ffb03a; }
+.ux-motes { transition: opacity 1.2s, transform .5s var(--spring); }
+/* (the pet's own soft shadow sits on the knoll) */
+
+/* ---------- card stack: the room sinks back when a sheet is up ---------- */
+.stage > canvas { transition: transform .5s var(--spring), filter .5s, border-radius .5s; }
+:root.ux-stacked .stage > canvas, :root.ux-stacked .ux-scene { transform: scale(.94) translateY(-1.5%); filter: brightness(.86) saturate(.9); border-radius: 28px; }
+@media (prefers-reduced-motion: reduce) { :root.ux-stacked .stage > canvas, :root.ux-stacked .ux-scene { transform: none; } }
+
+/* ---------- pages slide in ---------- */
+.pg-playpage:not([hidden]), .pg-storepage:not([hidden]):not(.staged), .pg-chatpage:not([hidden]), .pg-gamepage:not([hidden]) { animation: ux-pagein .45s var(--spring) both; }
+.pg-panel:not([hidden]) { animation: ux-panelin .5s var(--spring) both; }
+@keyframes ux-pagein { from { transform: translateX(8%) scale(.98); opacity: 0; } }
+@keyframes ux-panelin { from { transform: translateX(14%); opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .pg-playpage, .pg-storepage, .pg-chatpage, .pg-gamepage, .pg-panel { animation: none !important; } }
+
+/* ---------- hearts, flying food, flying XP ---------- */
+.ux-fx { position: fixed; inset: 0; z-index: 57; pointer-events: none; overflow: hidden; }
+.ux-float { position: absolute; font-style: normal; font-size: 1.5rem; transform: translate(-50%, -50%); animation: ux-floatup 1.1s cubic-bezier(.2,.7,.3,1) forwards; text-shadow: 0 4px 10px rgba(0,0,0,.15); }
+.ux-float.xp { font-family: var(--display); font-weight: 700; font-size: 1.5rem; color: #fff; padding: 4px 12px; border-radius: 99px; background: linear-gradient(180deg, #ffcf5a, #ff9a2e); box-shadow: 0 6px 16px rgba(255,140,40,.45), inset 0 1px 0 rgba(255,255,255,.6);
+  animation: ux-flyxp 1s cubic-bezier(.5,0,.6,1) forwards; text-shadow: 0 1px 2px rgba(150,70,0,.4); }
+@keyframes ux-floatup { 0% { transform: translate(-50%, -50%) scale(.3); opacity: 0; } 15% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.9) rotate(12deg); opacity: 0; } }
+@keyframes ux-flyxp { 0% { transform: translate(-50%, -50%) scale(.4); opacity: 0; } 20% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; } 45% { transform: translate(-50%, -60%) scale(1); }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.4); opacity: .2; } }
+.ux-food { position: absolute; left: 0; top: 0; font-style: normal; font-size: 2.6rem; line-height: 1; filter: drop-shadow(0 8px 10px rgba(0,0,0,.25)); }
+.ux-food img { width: 52px; height: 52px; object-fit: contain; display: block; }
+.pg-xp.ux-gulp { animation: ux-gulp .6s var(--spring); }
+@keyframes ux-gulp { 30% { transform: scaleY(1.9) scaleX(1.04); box-shadow: 0 0 16px rgba(255,170,60,.9); } }
+
+/* ---------- the opening splash ---------- */
+.ux-splash { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; color: #fff;
+  background: radial-gradient(70% 50% at 50% 40%, #ffb36b 0%, #e0663a 55%, #8a2f1a 100%); clip-path: circle(150% at 50% 45%); transition: clip-path .85s cubic-bezier(.7,0,.3,1), opacity .85s; }
+.ux-splash.out { clip-path: circle(0% at 50% 45%); }
+.ux-splash .logo { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.ux-splash .paw { font-size: 4.4rem; animation: ux-pop .8s var(--spring) both, ux-float 2.4s ease-in-out .8s infinite; filter: drop-shadow(0 10px 18px rgba(80,20,0,.35)); }
+.ux-splash b { display: flex; font-family: var(--display); font-weight: 700; font-size: 2.6rem; letter-spacing: -.02em; text-shadow: 0 6px 20px rgba(80,20,0,.3); }
+.ux-splash b i { font-style: normal; display: inline-block; animation: ux-letter .6s var(--spring) both; }
+.ux-splash small { font-weight: 800; letter-spacing: .06em; opacity: .9; animation: ux-up .6s var(--spring) .8s both; }
+@keyframes ux-letter { from { transform: translateY(40px) scale(.4) rotate(-12deg); opacity: 0; } }
+.pg-loading { background: rgba(255,241,226,.55) !important; color: var(--ink-2) !important; font-family: var(--display); }
+/* bamboo v2: leaning stalks, two leaf tones, a pale far grove */
+.ux-mid .stalk { animation: ux-sway2 6s ease-in-out infinite alternate; }
+@keyframes ux-sway2 { from { transform: rotate(calc(var(--lean, 0deg) - 1.4deg)); } to { transform: rotate(calc(var(--lean, 0deg) + 1.4deg)); } }
+.ux-mid .leaf.l2 { fill: var(--bamnode); opacity: .85; }
+.ux-far .grove rect { fill: var(--mid); opacity: .7; }
+:root[data-phase="evening"] .ux-far .grove rect { fill: #d9a38c; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <link rel="manifest" href="manifest.json">
@@ -10169,8 +10255,58 @@ input, select, textarea { border-radius: 14px; }
     window.addEventListener("resize", placeBlob);
     setTimeout(placeBlob, 300);
 
+    // ---------- the living scene behind the pet: sun, drifting clouds, hills, bamboo, a grassy knoll ----------
+    // An illustration in layers (only with the default backdrop, not at night). The layers shift a little with the
+    // phone's tilt (or the mouse on a computer), so the pet seems to stand in a real place.
+    var stageEl = document.querySelector(".stage"), scene = null;
+    // a clump of bamboo: stalks of different heights leaning a little, with sprays of leaves
+    function bamboo(x, y, hs, lean) {
+      var g = "";
+      hs.forEach(function (h, i) {
+        var bx = x + i * 15 + (i % 2) * 3, top = y - h, w = 7 - (i % 3);
+        g += '<g class="stalk" style="animation-delay:-' + (i * 1.3).toFixed(1) + 's;transform-origin:' + bx + "px " + y + "px;--lean:" + (lean * (0.6 + i * 0.25)).toFixed(2) + 'deg">' +
+          '<rect x="' + bx + '" y="' + top + '" width="' + w + '" height="' + h + '" rx="' + (w / 2) + '"/>';
+        for (var k = top + 28 + (i * 7) % 20; k < y - 10; k += 34) g += '<rect class="node" x="' + (bx - 1) + '" y="' + k + '" width="' + (w + 2) + '" height="2.4" rx="1.2"/>';
+        for (var L = 0; L < 3; L++) {
+          var ly = top + 10 + L * 26 + (i * 5) % 12, side = (L + i) % 2 ? 1 : -1, lx = side > 0 ? bx + w : bx;
+          g += '<path class="leaf" d="M' + lx + " " + ly + " q " + (side * 16) + " -10 " + (side * 30) + " -2 q " + (side * -14) + " 5 " + (side * -30) + ' 2z"/>' +
+               '<path class="leaf l2" d="M' + lx + " " + (ly + 4) + " q " + (side * 14) + " 2 " + (side * 24) + " 12 q " + (side * -13) + " -2 " + (side * -24) + ' -12z"/>';
+        }
+        g += "</g>";
+      });
+      return g;
+    }
+    function grove(x0, y, n) {   // the far-off grove: thin pale stalks
+      var g = "";
+      for (var i = 0; i < n; i++) { var bx = x0 + i * 11 + (i * 7) % 5, h = 90 + (i * 37) % 60; g += '<rect x="' + bx + '" y="' + (y - h) + '" width="3.5" height="' + h + '" rx="1.7"/>'; }
+      return g;
+    }
+    if (stageEl) {
+      scene = document.createElement("div"); scene.className = "ux-scene"; scene.setAttribute("aria-hidden", "true");
+      var flowers = "";
+      [[40, 640], [70, 652], [330, 636], [356, 650], [300, 664], [96, 672], [20, 668], [380, 676]].forEach(function (f, i) {
+        flowers += '<g class="fl" transform="translate(' + f[0] + " " + f[1] + ')"><circle r="3.4" class="p' + (i % 3) + '"/><circle r="1.4" class="c"/></g>';
+      });
+      scene.innerHTML =
+        '<div class="ux-l ux-sunl"><i class="ux-sun"></i></div>' +
+        '<div class="ux-l ux-cloudl"><i class="ux-cloud c1"></i><i class="ux-cloud c2"></i><i class="ux-cloud c3"></i></div>' +
+        '<svg class="ux-l ux-far" viewBox="0 0 400 860" preserveAspectRatio="xMidYMax slice"><g class="grove">' + grove(-6, 512, 7) + grove(300, 500, 9) + '</g><path d="M-20 520 C 60 470, 130 500, 200 468 S 330 452, 420 488 V860 H-20Z"/></svg>' +
+        '<svg class="ux-l ux-mid" viewBox="0 0 400 860" preserveAspectRatio="xMidYMax slice"><g class="bb">' + bamboo(-4, 596, [250, 200, 290, 170], 1) + bamboo(334, 588, [210, 300, 240, 180], -1) + '</g><path d="M-20 590 C 80 548, 170 578, 250 556 S 370 548, 420 570 V860 H-20Z"/></svg>' +
+        '<svg class="ux-l ux-near" viewBox="0 0 400 860" preserveAspectRatio="xMidYMax slice"><path d="M-30 650 C 60 606, 340 606, 430 650 V860 H-30Z"/><path class="hi" d="M40 628 C 130 606, 270 606, 360 628" fill="none"/>' + flowers + "</svg>";
+      stageEl.insertBefore(scene, stageEl.firstChild);
+      // depth: tilt (phones) or the pointer (computers) nudges the layers by different amounts
+      var tx = 0, ty = 0, cx = 0, cy = 0, depthOn = false;
+      function depth() {
+        cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+        scene.style.setProperty("--dx", cx.toFixed(3)); scene.style.setProperty("--dy", cy.toFixed(3));
+        if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.002) requestAnimationFrame(depth); else depthOn = false;
+      }
+      function aim(x, y) { tx = Math.max(-1, Math.min(1, x)); ty = Math.max(-1, Math.min(1, y)); if (!depthOn && !reduce) { depthOn = true; requestAnimationFrame(depth); } }
+      window.addEventListener("deviceorientation", function (e) { if (e.gamma == null) return; aim(e.gamma / 25, (e.beta - 45) / 30); });
+      window.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") aim(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); });
+    }
+
     // ---------- the sky's floating specks (behind the pet, only on the living sky) ----------
-    var stageEl = document.querySelector(".stage");
     if (stageEl && !reduce) {
       var motes = document.createElement("div"); motes.className = "ux-motes"; motes.setAttribute("aria-hidden", "true");
       for (var mi = 0; mi < 14; mi++) {
@@ -10179,7 +10315,69 @@ input, select, textarea { border-radius: 14px; }
           (14 + Math.random() * 16).toFixed(1) + "s," + (3 + Math.random() * 4).toFixed(1) + "s;animation-delay:-" + (Math.random() * 20).toFixed(1) + "s,-" + (Math.random() * 4).toFixed(1) + "s";
         motes.appendChild(m);
       }
-      stageEl.insertBefore(motes, stageEl.firstChild);
+      stageEl.insertBefore(motes, scene ? scene.nextSibling : stageEl.firstChild);
+    }
+
+    // ---------- little floating things: hearts when the pet is petted, the food flying in when it's fed ----------
+    var fxLayer = document.createElement("div"); fxLayer.className = "ux-fx"; fxLayer.setAttribute("aria-hidden", "true"); document.body.appendChild(fxLayer);
+    function floatAt(txt, x, y, cls, dx, dy, ms) {
+      var el = document.createElement("i"); el.className = "ux-float " + (cls || ""); el.textContent = txt;
+      el.style.left = x + "px"; el.style.top = y + "px"; el.style.setProperty("--dx", (dx || 0) + "px"); el.style.setProperty("--dy", (dy || -90) + "px");
+      el.style.animationDuration = (ms || 1100) + "ms";
+      fxLayer.appendChild(el); setTimeout(function () { el.remove(); }, (ms || 1100) + 50);
+    }
+    function petTap(x, y) {
+      if (reduce) return;
+      var hs = ["💗", "💕", "✨", "💖"];
+      for (var i = 0; i < 4; i++) floatAt(hs[i], x + (Math.random() - 0.5) * 30, y - 10, "heart", (Math.random() - 0.5) * 110, -70 - Math.random() * 70, 900 + Math.random() * 500);
+      buzz(8);
+    }
+    // a burst of sparkles and hearts at the pet's mouth, then the XP flies up into the bar
+    function feedFx(gain) {
+      if (reduce) return;
+      var st = document.querySelector(".stage canvas"); if (!st) return;
+      var r = st.getBoundingClientRect(), mx = r.left + r.width / 2, my = r.top + r.height * 0.42;
+      (function () {
+        {
+          api.sfx("pat"); buzz([10, 30, 20]);
+          confetti(30, { x: mx, y: my, cols: ["#ffd27a", "#ffffff", "#ff8a5b", "#ffe9a8"] });
+          ["😋", "💛", "✨"].forEach(function (h, i) { floatAt(h, mx + (i - 1) * 34, my - 20, "heart", (i - 1) * 40, -90, 1200); });
+          if (gain) {
+            var bar = document.querySelector(".pg-xp"), br = bar && bar.getBoundingClientRect();
+            setTimeout(function () {
+              floatAt("+" + gain + " XP", mx, my - 40, "xp", br ? br.left + br.width / 2 - mx : 0, br ? br.top - my + 30 : -200, 1000);
+              if (bar) setTimeout(function () { bar.classList.remove("ux-gulp"); void bar.offsetWidth; bar.classList.add("ux-gulp"); }, 900);
+            }, 350);
+          }
+        }
+      })();
+    }
+
+    // ---------- card stack: when a sheet slides up, the room behind it sinks back a little ----------
+    function stackCheck() {
+      var open = !!document.querySelector(".pg-sheet:not([hidden]), .pg-panel:not([hidden]), .pg-tray:not([hidden])");
+      document.documentElement.classList.toggle("ux-stacked", open);
+    }
+    new MutationObserver(stackCheck).observe(document.querySelector(".stage") || document.body, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
+
+    // ---------- the opening: the warm splash with the logo, then the room opens like a curtain ----------
+    var splash = null, loadEl = $("g-loading");
+    if (loadEl && !reduce) {
+      splash = document.createElement("div"); splash.className = "ux-splash"; splash.setAttribute("aria-hidden", "true");
+      splash.innerHTML = '<div class="logo"><span class="paw">🐾</span><b>' + "Pet Streak".split("").map(function (c, i) { return '<i style="animation-delay:' + (0.15 + i * 0.05).toFixed(2) + 's">' + (c === " " ? "&nbsp;" : c) + "</i>"; }).join("") + "</b><small>raise a red panda together</small></div>";
+      document.body.appendChild(splash);
+      var shownAt = Date.now();
+      var done = function () {
+        if (!splash) return;
+        var s2 = splash; splash = null;
+        setTimeout(function () { s2.classList.add("out"); setTimeout(function () { s2.remove(); }, 900); }, Math.max(0, 1300 - (Date.now() - shownAt)));
+      };
+      // it opens once the pet's room is ready, or the sign-in page shows, or after 8 seconds at most
+      var watch = setInterval(function () {
+        var signin = $("g-signin"), ready = loadEl.hidden && ((signin && !signin.hidden) || api.ready());
+        if (ready) { clearInterval(watch); done(); }
+      }, 150);
+      setTimeout(function () { clearInterval(watch); done(); }, 8000);
     }
 
     // ---------- confetti ----------
@@ -10492,7 +10690,7 @@ input, select, textarea { border-radius: 14px; }
       });
     }
 
-    return { gift: gift, pill: function () { pillTxt = ""; drawPill(api.pet()); }, onData: onData, onRender: onRender, story: function (h) { var p = api.pet(); if (p) openStory(p, (h || 6) * 3600000); }, streak: function (a, b) { var p = api.pet(); if (p) streakMoment(p, a, b); }, confetti: confetti };
+    return { petTap: petTap, feedFx: feedFx, gift: gift, pill: function () { pillTxt = ""; drawPill(api.pet()); }, onData: onData, onRender: onRender, story: function (h) { var p = api.pet(); if (p) openStory(p, (h || 6) * 3600000); }, streak: function (a, b) { var p = api.pet(); if (p) streakMoment(p, a, b); }, confetti: confetti };
   }
 
   // ---------- Pet Streak (real version) ----------
@@ -10509,7 +10707,7 @@ input, select, textarea { border-radius: 14px; }
     // The phone keeps a saved copy of the app (sw.js), so after an update the first open can still be the old
     // version. Each build stamps the page and writes version.json with the same stamp; when they differ, a banner
     // offers the new version, and Update fetches it fresh (sw.js saves it) before reloading.
-    var APP_BUILD = "20261217001706";   // replaced by build_real.ps1
+    var APP_BUILD = "20261217004811";   // replaced by build_real.ps1
     function checkForUpdate() {
       if (APP_BUILD === "dev" || !navigator.onLine) return;
       fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
@@ -11069,12 +11267,13 @@ input, select, textarea { border-radius: 14px; }
       if (r.already) { say("You already fed " + p.name + " today. Come back tomorrow!"); return; }
       await foodPackReady(2500);
       react(!!r.levelled);
+      if (ux) ux.feedFx(r.counted ? r.gain : 0);
       // no message box after feeding (it covered the screen): the pet's happy reaction, a little ⭐ or 🤔 for the
       // craving (just for fun, no reward), and the XP floating up say it. Only the rare moments get a message.
       if (craveOpen && dish === crave) { cravDone[p.id] = true; thinkPop("⭐"); }
       else if (craveOpen) thinkPop("🤔");
       if (r.counted) {
-        floatText("+" + r.gain + " XP" + (r.coins ? "  +" + r.coins + " 🐾" : ""));
+        if (!ux || r.coins) floatText(ux ? "+" + r.coins + " 🐾" : "+" + r.gain + " XP" + (r.coins ? "  +" + r.coins + " 🐾" : ""));
         var news = unlocksBetween(oldMax, r.level);
         if (news.length) say("Level " + r.level + "! Unlocked: " + news.join(", ") + " 🎀");
         else if (r.levelled) say("Level up! " + p.name + " is now level " + r.level + ".");
@@ -17473,6 +17672,7 @@ input, select, textarea { border-radius: 14px; }
       tapRay.setFromCamera(tapNdc, camera);
       var hit = tapRay.intersectObject(moodRig.body, false)[0];
       if (!hit) return;
+      if (ux) ux.petTap(e.clientX, e.clientY);
       if (wake()) return;
       var m = mood(p);
       if ((m === "fed" || m === "happy") && !busy() && playWith(hit.point)) countPlay(p);
