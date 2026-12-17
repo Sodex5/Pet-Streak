@@ -8953,6 +8953,10 @@ button.sent { animation: ux-sent .5s var(--snap); }
     function trip(p) { var e = E(p); return e && e.trip; }
     function away(p) { var t = trip(p); return !!(t && !t.back); }
     function postcard(p) { var t = trip(p); return !!(t && t.back && !t.opened); }
+    // (update_085) trips are short and planned together: the other co-parent's name, and a place's trip time
+    function mate(p) { var o = (p.members || []).filter(function (m) { return !m.me; }); return o.length ? o[0].name : "your co-parent"; }
+    function tripMins(e, k) { var x = ((e && e.places) || []).filter(function (y) { return y.place === k; })[0]; return x && x.mins ? x.mins : 30; }
+    function askFrom(p) { var e = E(p), a = e && e.ask; return a && !a.by_me && e.can_send ? a : null; }
     function timeText(iso) { return new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
     function whenBack(iso) {
       var d = new Date(iso), now = new Date(), tom = new Date(now); tom.setDate(now.getDate() + 1);
@@ -8980,6 +8984,11 @@ button.sent { animation: ux-sent .5s var(--snap); }
           if (e.grow_days && e.grow_days.length === 4) e.grow_days.forEach(function (d, i) { STAGES[i + 1].days = d; });
           seenStage(p, e);
           if (was && was.trip && !was.trip.back && e.trip && e.trip.back) arriveFor = e.trip.id;   // it came home while we watched
+          if (was && was.souvenirs && e.souvenirs && e.souvenirs.length > was.souvenirs.length && !openedSouv) {
+            var nw = e.souvenirs[e.souvenirs.length - 1], sv = SOUV[nw.k];
+            if (sv) api.say("🎁 The souvenir unwrapped: " + sv[0] + " " + sv[1] + " is on " + p.name + "'s shelf!");
+          }
+          openedSouv = false;
           scheduleBack(p, e);
           api.render();
           if (!$("g-world").hidden && api.pet() === p) drawWorld();
@@ -8988,7 +8997,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
       })();
       return loading[p.id];
     }
-    var backT = null;
+    var backT = null, openedSouv = false;
     function scheduleBack(p, e) {
       clearTimeout(backT);
       if (!e.trip || e.trip.back) return;
@@ -9039,12 +9048,16 @@ button.sent { animation: ux-sent .5s var(--snap); }
       var e = E(p); if (!e || !p || p.status !== "home") return null;
       var t = e.trip;
       if (t && t.back && !t.opened) return ["📮", p.name + " is home with a postcard!", "From the " + PLACES[t.place].name + ". Open it for paws", "Open", openPostcard];
-      if (t && !t.back) return ["🎒", p.name + " is at the " + PLACES[t.place].name, (t.can_call ? "It's a new day: call " + p.name + " home" : "Back " + whenBack(t.back_at)), t.can_call ? "Call home" : "See", t.can_call ? callHome : function () { openWorld("trip"); }];
-      if (e.can_send) return ["🗺️", "Send " + p.name + " on an adventure", "Back tomorrow with a postcard and a souvenir", "Plan", function () { openWorld("trip"); }];
+      if (t && !t.back) return ["🎒", p.name + " is at the " + PLACES[t.place].name, "Back in " + leftText(new Date(t.back_at) - Date.now()), "See", function () { openWorld("trip"); }];
+      var a = e.can_send && e.ask;
+      if (a && !a.by_me) return ["🗺️", a.by + " wants to send " + p.name + " to the " + PLACES[a.place].name, "A " + tripMins(e, a.place) + "-minute adventure. Say yes and off " + p.name + " goes", "Let's go!", function () { agree(p); }];
+      if (a && a.by_me) return ["💌", "Waiting for " + mate(p) + " to say yes", p.name + " leaves for the " + PLACES[a.place].name + " when they do", "Change", function () { openWorld("trip"); }];
+      if (e.can_send) return ["🗺️", "Send " + p.name + " on an adventure", e.pair ? "Pick a place together. Back in under an hour with a postcard" : "Back in under an hour with a postcard and a souvenir", "Plan", function () { openWorld("trip"); }];
       return null;
     }
     // high priority (shown before feeding): a postcard waiting, or away (feeding waits until it's home)
-    function urgentCard(p) { var c = nextCard(p); return c && (c[0] === "📮" || c[0] === "🎒") ? c : null; }
+    // (update_085) the other co-parent asking for a trip waits on you, so it comes first too
+    function urgentCard(p) { var c = nextCard(p); return c && (c[0] === "📮" || c[0] === "🎒" || (c[0] === "🗺️" && askFrom(p))) ? c : null; }
 
     // ---------- the shelf on the home screen: the stage and the newest souvenirs ----------
     function drawShelf(p) {
@@ -9067,15 +9080,37 @@ button.sent { animation: ux-sent .5s var(--snap); }
       $("g-tripring").style.setProperty("--p", (done * 100).toFixed(1) + "%");
       $("g-tripic").textContent = pl.ic;
       $("g-triptitle").textContent = p.name + " is exploring the " + pl.name;
-      $("g-tripsub").textContent = (t.by_me ? "You sent " + p.name : t.by + " sent " + p.name) + " · back " + whenBack(t.back_at);
-      $("g-tripleft").textContent = t.can_call ? "It's a new day" : leftText(new Date(t.back_at) - Date.now()) + " to go";
+      $("g-tripsub").textContent = sentText(p, t) + " · back at " + timeText(t.back_at);
+      $("g-tripleft").textContent = leftText(new Date(t.back_at) - Date.now()) + " to go";
       $("g-tripcall").hidden = !t.can_call;
-      $("g-tripcall").textContent = "🏡 Call " + p.name + " home";
+      $("g-tripcall").textContent = callArmed ? "🏡 Tap again: home now, no souvenir" : "🏡 Call " + p.name + " home early";
     }
+    function sentText(p, t) {
+      if (t.with) return "You and " + t.with + " sent " + p.name;
+      return t.by_me ? "You sent " + p.name : t.by + " sent " + p.name;
+    }
+    // calling home early costs the souvenir, so the first tap explains and the second one calls
+    var callArmed = false, callT = null;
     async function callHome() {
       var p = api.pet(); if (!p) return;
+      if (!callArmed) {
+        callArmed = true; clearTimeout(callT); callT = setTimeout(function () { callArmed = false; drawAway(api.pet()); }, 8000);
+        drawAway(p); api.say("🏡 " + p.name + " comes home with the postcard, but no time to find a souvenir. Tap again to call them home.");
+        return;
+      }
+      callArmed = false; clearTimeout(callT);
       try { await api.rpc("trip_home", { p_pet: p.id }); arriveFor = trip(p) && trip(p).id; await refresh(p); }
       catch (e) { api.say(api.friendly(e.message)); }
+    }
+    // saying yes to the other co-parent's plan (or taking it back)
+    async function agree(p) {
+      var a = askFrom(p); if (!a) return;
+      await sendOff(p, a.place, { disabled: false });
+    }
+    async function unask(p) {
+      try { await api.rpc("trip_unask", { p_pet: p.id }); api.say("Okay, not today. You can plan another one any time."); }
+      catch (e) { api.say(api.friendly(e.message)); }
+      refresh(p);
     }
 
     // ---------- the envelope: it pops up once the pet is home with a postcard ----------
@@ -9173,9 +9208,19 @@ button.sent { animation: ux-sent .5s var(--snap); }
       $("g-postplace").textContent = "Greetings from the " + pl.name;
       $("g-postto").textContent = "To: " + (p.members || []).map(function (m) { return m.me ? "you" : m.name; }).join(" & ");
       $("g-postflip").classList.remove("over"); lastPost = { pic: pic, place: pl.name, name: p.name };
-      $("g-souvic").textContent = sv[0];
-      $("g-souvname").innerHTML = esc(sv[1]) + (r.rare ? ' <span class="pw-rare">Rare</span>' : "") + (r.new ? ' <span class="pw-new">New</span>' : "");
-      $("g-souvsub").textContent = (r.set_done ? "🏆 Set complete! " : r.have + "/4 of the " + pl.name + " set · ") + "+" + r.paws + " 🐾";
+      if (r.early) {
+        $("g-souvic").textContent = "🏡"; $("g-souvname").textContent = "Home early";
+        $("g-souvsub").textContent = "No time to find a souvenir this time · +" + r.paws + " 🐾";
+      } else if (r.sealed) {
+        var wl = (r.waiting || []).join(" & ") || mate(p);
+        $("g-souvic").textContent = "🎁"; $("g-souvname").innerHTML = "Still wrapped <span class=\"pw-new\">Together</span>";
+        $("g-souvsub").textContent = "It unwraps when " + wl + " opens the postcard too · +" + r.paws + " 🐾";
+      } else {
+        $("g-souvic").textContent = sv[0];
+        $("g-souvname").innerHTML = esc(sv[1]) + (r.rare ? ' <span class="pw-rare">Rare</span>' : "") + (r.new ? ' <span class="pw-new">New</span>' : "");
+        $("g-souvsub").textContent = (r.set_done ? "🏆 Set complete! " : r.have + "/4 of the " + pl.name + " set · ") + "+" + r.paws + " 🐾";
+        openedSouv = true;
+      }
       box.className = "pg pw-post env open"; api.sfx("sparkle"); buzz(30);
       setTimeout(function () {
         box.className = "pg pw-post card";
@@ -9244,12 +9289,31 @@ button.sent { animation: ux-sent .5s var(--snap); }
       }
       if (t && !t.back) {
         box.innerHTML = '<div class="pw-tripstate"><span class="ic">' + PLACES[t.place].ic + "</span><b>" + esc(p.name) + " is at the " + PLACES[t.place].name + "</b><small>" +
-          esc(t.by_me ? "You sent " + p.name : t.by + " sent " + p.name) + ". Back " + esc(whenBack(t.back_at)) + " with a postcard.</small></div>";
-        if (t.can_call) { var cb = document.createElement("button"); cb.type = "button"; cb.className = "pg-btn pg-primary pw-wide"; cb.textContent = "🏡 Call " + p.name + " home"; cb.onclick = function () { $("g-world").hidden = true; callHome(); }; box.appendChild(cb); }
+          esc(sentText(p, t)) + ". Back in " + esc(leftText(new Date(t.back_at) - Date.now())) + " with a postcard.</small></div>";
+        if (t.can_call) { var cb = document.createElement("button"); cb.type = "button"; cb.className = "pg-btn pw-wide"; cb.textContent = "🏡 Call " + p.name + " home early"; cb.onclick = function () { $("g-world").hidden = true; callArmed = true; callHome(); }; box.appendChild(cb);
+          var nt = document.createElement("p"); nt.className = "pw-intro"; nt.textContent = "Coming home early means no souvenir this time."; box.appendChild(nt); }
         return;
       }
       var intro = document.createElement("p"); intro.className = "pw-intro";
-      intro.textContent = e.can_send ? "Where should " + p.name + " explore? Back tomorrow morning with a postcard and a souvenir."
+      var ask = e.can_send && e.ask;
+      if (ask && !ask.by_me) {
+        var st2 = document.createElement("div"); st2.className = "pw-tripstate";
+        st2.innerHTML = '<span class="ic">' + PLACES[ask.place].ic + "</span><b>" + esc(ask.by) + " wants to send " + esc(p.name) + " to the " + PLACES[ask.place].name + "</b><small>A " + tripMins(e, ask.place) + "-minute adventure. You both get the postcard.</small>";
+        box.appendChild(st2);
+        var yes = document.createElement("button"); yes.type = "button"; yes.className = "pg-btn pg-primary pw-wide"; yes.textContent = "🎒 Let's go!";
+        yes.onclick = function () { sendOff(p, ask.place, yes); }; box.appendChild(yes);
+        var no = document.createElement("button"); no.type = "button"; no.className = "pg-btn pw-wide"; no.textContent = "Not today";
+        no.onclick = function () { unask(p); }; box.appendChild(no);
+        return;
+      }
+      if (ask && ask.by_me) {
+        var st3 = document.createElement("div"); st3.className = "pw-tripstate";
+        st3.innerHTML = '<span class="ic">💌</span><b>Waiting for ' + esc(mate(p)) + "</b><small>You asked for the " + PLACES[ask.place].name + ". " + esc(p.name) + " sets off when they say yes.</small>";
+        box.appendChild(st3);
+        var back = document.createElement("button"); back.type = "button"; back.className = "pg-btn pw-wide"; back.textContent = "Take it back";
+        back.onclick = function () { unask(p); }; box.appendChild(back);
+      }
+      intro.textContent = e.can_send ? (ask ? "Or pick somewhere else:" : e.pair ? "Pick a place and ask " + mate(p) + ". " + p.name + " sets off when you both say yes." : "Where should " + p.name + " explore? Back in under an hour with a postcard and a souvenir.")
         : { feed_first: "Feed " + p.name + " first: once you've fed them today, they can go exploring.",
             went_today: p.name + " has had today's adventure. Plan the next one tomorrow!",
             away: p.name + " is on the way home.", travelling: p.name + " is travelling." }[e.why] || "";
@@ -9263,7 +9327,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
         var b = document.createElement("button"); b.type = "button";
         b.className = "pw-place" + (info.open ? "" : " locked") + (k === picked && info.open ? " on" : "");
         b.style.background = pl.grad; b.style.color = pl.ink;
-        b.innerHTML = "<b>" + pl.name + "</b><small>" + (info.open ? (have === 4 ? "Set complete ✨" : have + "/4 souvenirs") : "🔒 " + STAGES[info.stage].name + " · " + STAGES[info.stage].days + " days") + '</small><i aria-hidden="true">' + pl.ic + "</i>";
+        b.innerHTML = "<b>" + pl.name + "</b><small>" + (info.open ? tripMins(e, k) + " min · " + (have === 4 ? "Set complete ✨" : have + "/4 souvenirs") : "🔒 " + STAGES[info.stage].name + " · " + STAGES[info.stage].days + " days") + '</small><i aria-hidden="true">' + pl.ic + "</i>";
         b.setAttribute("aria-pressed", k === picked ? "true" : "false");
         b.onclick = function () {
           if (!info.open) { api.say("🔒 " + pl.name + " opens when " + p.name + " is " + STAGES[info.stage].name + " (" + STAGES[info.stage].days + " days fed)"); return; }
@@ -9273,7 +9337,9 @@ button.sent { animation: ux-sent .5s var(--snap); }
       });
       box.appendChild(grid);
       var go = document.createElement("button"); go.type = "button"; go.className = "pg-btn pg-primary pw-wide pw-go";
-      go.textContent = "🎒 Send " + p.name + " to the " + PLACES[picked].name;
+      go.textContent = e.pair ? (ask && ask.by_me && ask.place === picked ? "💌 Asked for the " + PLACES[picked].name : "💌 Ask " + mate(p) + ": the " + PLACES[picked].name)
+        : "🎒 Send " + p.name + " to the " + PLACES[picked].name;
+      if (ask && ask.by_me && ask.place === picked) go.disabled = true;
       go.disabled = !e.can_send;
       go.onclick = function () { sendOff(p, picked, go); };
       box.appendChild(go);
@@ -9281,14 +9347,19 @@ button.sent { animation: ux-sent .5s var(--snap); }
     async function sendOff(p, place, btn) {
       if (btn.disabled) return; btn.disabled = true;
       try {
-        await api.rpc("trip_send", { p_pet: p.id, p_place: place });
+        var res = await api.rpc("trip_send", { p_pet: p.id, p_place: place });
         $("g-world").hidden = true;
+        if (res && res.asked) {
+          api.sfx("sparkle"); buzz(20);
+          api.say("💌 Asked " + mate(p) + " about the " + PLACES[place].name + ". " + p.name + " sets off when they say yes.");
+          refresh(p); return;
+        }
         api.sfx("happy"); api.playOnce("Happy"); buzz([20, 40, 20]);
         setTimeout(function () {
           walk = { kind: "off", t0: performance.now(), x: 0, s: 1 };
           var r = api.stageRect(); puffs(r.left + r.width * 0.5, r.top + r.height * 0.7);
         }, 900);
-        setTimeout(function () { refresh(p); api.say("🎒 " + p.name + " set off for the " + PLACES[place].name + "! Back tomorrow morning."); }, 2700);
+        setTimeout(function () { refresh(p); api.say("🎒 " + p.name + " set off for the " + PLACES[place].name + "! Back in " + leftText(new Date(res.back_at) - Date.now()) + "."); }, 2700);
       } catch (e) { btn.disabled = false; api.say(api.friendly(e.message)); refresh(p); }
     }
     function drawSouv(p, e) {
@@ -10106,7 +10177,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
     // The phone keeps a saved copy of the app (sw.js), so after an update the first open can still be the old
     // version. Each build stamps the page and writes version.json with the same stamp; when they differ, a banner
     // offers the new version, and Update fetches it fresh (sw.js saves it) before reloading.
-    var APP_BUILD = "20261217145146";   // replaced by build_real.ps1
+    var APP_BUILD = "20261217150850";   // replaced by build_real.ps1
     function checkForUpdate() {
       if (APP_BUILD === "dev" || !navigator.onLine) return;
       fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
