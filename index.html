@@ -4411,6 +4411,27 @@ svg.ux-l { display: block; }
 .tg-sheet.drawing .tg-thread, .tg-sheet.drawing .tg-compose, .tg-sheet.drawing .tg-q { display: none; }
 .tg-sheet.drawing .tg-pad canvas { width: min(100%, 280px, 42vh); }
 .tg-invpic { width: 110px; height: 110px; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(120,50,20,.25)); }
+/* ---------- Phase 3: lighter app (one ladder, three tabs, partner games only) ---------- */
+#g-togetherbtn, #g-socialdot, .pg-tabbar #g-socialon { display: none !important; }
+/* the growth stage in the header (instead of the rank badge and level) */
+.pg-id.grow-stage .pg-bigbadge { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #ffe9d6 70%); box-shadow: 0 4px 12px rgba(160,80,30,.18), inset 0 0 0 2px rgba(255,255,255,.8); }
+.pg-id.grow-stage .pg-stageic { font-size: 30px; line-height: 1; }
+.pg-id.grow-stage .pg-lv { white-space: nowrap; }
+/* the Playground: just the three partner games */
+#g-quickplay, #g-roomcard, #g-feedcard, .pg-playtabs, #g-playnews, #g-rankcard, .pg-playboard, .pg-pstats, #g-playset, #g-playsetpanel,
+.pg-gamecard.beat, .pg-gamecard.ball, .pg-gamecard.penalty, #g-gamedots, .pg-newtag { display: none !important; }
+#g-mode .pg-gpboard, #g-modechal { display: none !important; }
+/* the Together sheet: games, and the invite for solo pets */
+.tg-games { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tg-games button { border: 0; border-radius: 16px; padding: 9px 4px 8px; background: #fff; box-shadow: var(--e1); display: flex; flex-direction: column; align-items: center; gap: 2px; font: 700 .8rem var(--display); color: #3b2a20; cursor: pointer; }
+.tg-games i { font-style: normal; font-size: 1.4rem; }
+.tg-solo { background: linear-gradient(135deg, #ffe3d3 0%, #ffd0e0 100%); border-radius: 20px; padding: 14px; display: grid; gap: 6px; box-shadow: var(--e1); }
+.tg-solo b { font: 600 1.15rem/1.3 var(--display); color: #3b2a20; }
+.tg-solo small { color: #5a4336; }
+.tg-solo .tg-send { justify-self: start; margin-top: 4px; }
+.tg-sheet.solo .tg-q, .tg-sheet.solo .tg-notes, .tg-sheet.solo .tg-compose, .tg-sheet.solo .tg-pad { display: none !important; }
+#g-playbtn { display: none !important; }
+.tg-solo[hidden] { display: none !important; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <link rel="manifest" href="manifest.json">
@@ -4439,14 +4460,14 @@ svg.ux-l { display: block; }
     <div class="toast" id="toast" role="status" aria-live="polite"></div>    <div class="pg pg-top" id="g-top" hidden>
       <div class="pg-card pg-id" id="g-idcard">
         <div class="pg-idmain">
-          <div class="pg-name"><button type="button" class="pg-tagbtn" id="g-name" aria-label="Ranks">Mochi</button></div>
+          <div class="pg-name"><button type="button" class="pg-tagbtn" id="g-name" aria-label="Growing up">Mochi</button></div>
           <button type="button" class="pg-xpbtn" id="g-xpbtn" aria-label="How to earn XP">
             <div class="pg-xp" aria-hidden="true"><i id="g-xpbar"></i></div>
             <div class="pg-xptext" id="g-xptext">0 / 50 XP</div>
           </button>
         </div>
         <div class="pg-badgewrap">
-          <button type="button" class="pg-bigbadge" id="g-bigbadge" aria-label="Ranks"></button>
+          <button type="button" class="pg-bigbadge" id="g-bigbadge" aria-label="Growing up"></button>
           <span class="pg-lv" id="g-lv">Lv 1</span>
         </div>
       </div>
@@ -4465,9 +4486,9 @@ svg.ux-l { display: block; }
     </div>
     <nav class="pg pg-tabbar" id="g-tabs" hidden aria-label="Main">
       <button type="button" class="pg-tab on" id="g-tabhome" aria-label="Home" aria-current="page"><i aria-hidden="true">🏠</i><small>Home</small></button>
-      <button type="button" class="pg-tab" id="g-socialbtn" aria-label="Friends and chats"><i aria-hidden="true">💬</i><small>Friends</small><span class="pg-dotcount" id="g-socialdot" hidden></span><span class="pg-ondot" id="g-socialon" hidden></span></button>
-      <button type="button" class="pg-tab" id="g-playbtn" aria-label="Playground: mini-games"><i aria-hidden="true">🎮</i><small>Play</small></button>
-      <button type="button" class="pg-tab" id="g-storebtn" aria-label="Store"><i aria-hidden="true">🛍️</i><small>Store</small></button>
+      <button type="button" class="pg-tab" id="g-socialbtn" aria-label="Together: notes, today's question and games"><i aria-hidden="true">💞</i><small>Together</small><span class="pg-dotcount" id="g-tabtgdot" hidden></span><span class="pg-dotcount" id="g-socialdot" hidden></span><span class="pg-ondot" id="g-socialon" hidden></span></button>
+      <button type="button" class="pg-tab" id="g-playbtn" aria-label="Playground: mini-games" hidden><i aria-hidden="true">🎮</i><small>Play</small></button>
+      <button type="button" class="pg-tab" id="g-storebtn" aria-label="Shop"><i aria-hidden="true">🛍️</i><small>Shop</small></button>
     </nav>
     <div class="pg pg-dock" id="g-dock">
       <div class="pg-card pg-next" id="g-next" hidden><span class="ic" aria-hidden="true" id="g-nextic"></span><span class="pg-grow"><b id="g-nexttitle"></b><small id="g-nextsub"></small></span><span class="pg-nextcrew" id="g-nextcrew"></span><button type="button" class="pg-btn pg-primary" id="g-nextbtn"></button></div>
@@ -4599,7 +4620,7 @@ svg.ux-l { display: block; }
     <div class="pg pg-playpage" id="g-play" hidden>
       <header class="pg-playhead">
         <button type="button" class="pg-playback" id="g-playclose" aria-label="Back to your pet">←</button>
-        <h2><span class="pg-playicon" aria-hidden="true">🎮 </span>Playground</h2>
+        <h2><span class="pg-playicon" aria-hidden="true">🎮 </span>Games for two</h2>
         <span class="pg-playpaws" id="g-playpaws">🐾 0</span>
         <button type="button" class="pg-headicon pg-setbtn" id="g-playset" aria-label="Playground settings" aria-expanded="false">⚙️</button>
         <button type="button" class="pg-headicon" id="g-playsocial" aria-label="Friends and chats">💬<span class="pg-dotcount" id="g-playsocialdot" hidden></span></button>
@@ -4985,7 +5006,17 @@ svg.ux-l { display: block; }
     <!-- Daily: the gift box and today's quests -->
     <!-- (update_083) Together: the question of the day and the notes the pet carries between co-parents -->
     <div class="pg pg-card pg-sheet tg-sheet" id="g-together" hidden role="dialog" aria-label="Together">
-      <h2><span>💌 Together</span> <button type="button" class="pg-x" id="g-togetherclose" aria-label="Close">✕</button></h2>
+      <h2><span>💞 Together</span> <button type="button" class="pg-x" id="g-togetherclose" aria-label="Close">✕</button></h2>
+      <div class="tg-solo" id="g-tgsolo" hidden>
+        <b id="g-tgsolotitle">Raise your pet with someone 💞</b>
+        <small>Invite someone you love. You'll leave each other notes, answer a question a day, and get a together bonus on days you both feed.</small>
+        <button type="button" class="tg-send" id="g-tginvite">💞 Invite someone</button>
+      </div>
+      <div class="tg-games" role="group" aria-label="Play together">
+        <button type="button" data-tggame="memory"><i aria-hidden="true">🃏</i><span>Memory</span></button>
+        <button type="button" data-tggame="bamboo"><i aria-hidden="true">🎋</i><span>Bamboo</span></button>
+        <button type="button" data-tggame="race"><i aria-hidden="true">🏁</i><span>Treat race</span></button>
+      </div>
       <section class="tg-q" id="g-tgq">
         <small class="tg-qlabel">Today's question</small>
         <p class="tg-qtext" id="g-tgqtext">…</p>
@@ -5246,7 +5277,7 @@ svg.ux-l { display: block; }
           <section><div class="pg-howicon">🥺</div><h2>Don't miss a day</h2>
             <p>A missed day doesn't hurt your pet: it just misses you, and the streak starts again. Your pet never loses levels and never leaves. A ❄️ <b>freeze</b> saves your streak for one missed day.</p></section>
           <section><div class="pg-howicon">✨</div><h2>Have fun with it</h2>
-            <p>Find the food it craves 💭 just for fun, play with it, bathe it when it's muddy 🛁 and dress it up 🎀. Bonus XP helps it rank up for big paw rewards.</p></section>
+            <p>Find the food it craves 💭 just for fun, play with it, bathe it when it's muddy 🛁 and dress it up 🎀. Every feed helps it grow up, from Baby to Legend.</p></section>
         </div>
         <div class="pg-howdots" id="g-howdots" aria-hidden="true"></div>
         <div class="pg-row">
@@ -5342,7 +5373,7 @@ svg.ux-l { display: block; }
     <div class="pg pg-storepage" id="g-store" hidden>
       <div class="pg-sthead" id="g-sthead">
         <button type="button" class="pg-stback" id="g-storeclose" aria-label="Close store">←</button>
-        <h2>Store</h2>
+        <h2>Shop</h2>
         <button type="button" class="pg-stpaws" id="g-stpaws" aria-label="Your paws: see how to earn more">🐾 <span id="g-storecoins">0</span><i aria-hidden="true">+</i></button>
       </div>
       <div class="pg-ststage" id="g-ststage" hidden><span id="g-ststagelabel"></span></div>
@@ -5538,6 +5569,7 @@ svg.ux-l { display: block; }
           <button type="button" class="pg-btn pg-primary" id="g-savename">Save</button>
         </div>
         <div class="pg-list">
+          <button type="button" class="pg-li" id="g-friendsmenu"><span class="ic" aria-hidden="true">💬</span><span class="lbl">Friends and chats<small>Friends you've added by code</small></span><span class="val"><span class="pg-dotcount" id="g-friendsmenudot" hidden></span></span><span class="chev" aria-hidden="true">›</span></button>
           <button type="button" class="pg-li" id="g-achbtn"><span class="ic" aria-hidden="true">🏆</span><span class="lbl">Achievements<small>Badges you've earned</small></span><span class="val" id="g-achmenu"></span><span class="chev" aria-hidden="true">›</span></button>
         </div>
 
@@ -5551,7 +5583,7 @@ svg.ux-l { display: block; }
               <button type="button" class="pg-btn pg-small" id="g-rename">Rename</button>
             </div>
             <div class="pg-coparents" id="g-coparents"></div>
-            <button type="button" class="pg-li pg-liaccent" id="g-invite2"><span class="ic" aria-hidden="true">➕</span><span class="lbl">Invite or find a co-parent</span><span class="chev" aria-hidden="true">›</span></button>
+            <button type="button" class="pg-li pg-liaccent" id="g-invite2"><span class="ic" aria-hidden="true">➕</span><span class="lbl">Invite a co-parent</span><span class="chev" aria-hidden="true">›</span></button>
           </div>
           <p class="pg-groupnote" id="g-rolenote"></p>
         </section>
@@ -7748,7 +7780,7 @@ svg.ux-l { display: block; }
   // The name tag: a pill in the rank's colours with its badge and the pet's name
   // (noBadge: just the coloured tag, for the top card where the big badge sits beside it)
   function tagHTML(level, name, big, noBadge) {
-    var i = rankIndex(level);
+    var i = 0; noBadge = true;   // (Phase 3) no rank ladder: everyone gets the same plain name tag
     return '<span class="pg-tag rk' + i + (big ? " big" : "") + (noBadge ? " plain" : "") + '" title="' + RANKS[i].name + '">' + (noBadge ? "" : badgeSVG(i, big ? 34 : 26)) +
       '<b>' + String(name).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }) + "</b></span>";
   }
@@ -10014,7 +10046,7 @@ svg.ux-l { display: block; }
       }
       var intro = document.createElement("p"); intro.className = "pw-intro";
       intro.textContent = e.can_send ? "Where should " + p.name + " explore? Back tomorrow morning with a postcard and a souvenir."
-        : { feed_first: "Finish today's feeding first: once every co-parent has fed " + p.name + ", it can go exploring.",
+        : { feed_first: "Feed " + p.name + " first: once you've fed them today, they can go exploring.",
             went_today: p.name + " has had today's adventure. Plan the next one tomorrow!",
             away: p.name + " is on the way home.", travelling: p.name + " is travelling." }[e.why] || "";
       box.appendChild(intro);
@@ -10836,7 +10868,7 @@ svg.ux-l { display: block; }
     // The phone keeps a saved copy of the app (sw.js), so after an update the first open can still be the old
     // version. Each build stamps the page and writes version.json with the same stamp; when they differ, a banner
     // offers the new version, and Update fetches it fresh (sw.js saves it) before reloading.
-    var APP_BUILD = "20261217022403";   // replaced by build_real.ps1
+    var APP_BUILD = "20261217025926";   // replaced by build_real.ps1
     function checkForUpdate() {
       if (APP_BUILD === "dev" || !navigator.onLine) return;
       fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
@@ -11138,6 +11170,7 @@ svg.ux-l { display: block; }
 
     // a new rank: the big badge pops up over the pet
     function rankUp(p) {
+      return;   // (Phase 3) no ranks: growing up (stages) is celebrated by the world instead
       var i = rankIndex(p.level), el = $("g-rankup");
       $("g-rankupinner").innerHTML = badgeSVG(i, 140) + "<p>" + esc(p.name) + " is now " + RANKS[i].name + "!</p>";
       rankFanfareUntil = performance.now() + 3000; sfx("rankUp");
@@ -11168,8 +11201,27 @@ svg.ux-l { display: block; }
         box.appendChild(row);
       });
     }
-    $("g-name").addEventListener("click", function () { renderRanks(); $("g-ranks").hidden = false; });
-    $("g-bigbadge").addEventListener("click", function () { renderRanks(); $("g-ranks").hidden = false; });
+    // (Phase 3) one ladder: the growth stage. The header shows it; tapping opens the pet's world (growing up)
+    function drawStage(p) {
+      p = p || pet(); if (!p) return;
+      var st = world && world.stageOf(p), e = world && world.extras(p), all = world ? world.stages : [];
+      $("g-idcard").className = "pg-card pg-id rk0 grow-stage";
+      if (!st || !e) {
+        $("g-bigbadge").innerHTML = '<span class="pg-stageic">🐾</span>'; $("g-lv").textContent = "Growing";
+        $("g-xpbar").style.width = "0%"; $("g-xptext").textContent = "Growing up…"; return;
+      }
+      var i = all.indexOf(st), nx = all[i + 1];
+      $("g-bigbadge").innerHTML = '<span class="pg-stageic">' + st.ic + "</span>";
+      $("g-bigbadge").setAttribute("aria-label", p.name + " is " + st.name + ". See growing up");
+      $("g-lv").textContent = st.name;
+      $("g-xpbar").style.width = (nx ? Math.min(100, Math.max(0, (e.days - st.days) / (nx.days - st.days) * 100)) : 100) + "%";
+      $("g-xptext").textContent = nx ? e.days + "/" + nx.days + " days to " + nx.name : e.days + " days fed · " + st.name + " 👑";
+    }
+    setInterval(function () { if (me && pet() && !document.hidden) drawStage(); }, 1500);
+    function openGrowing() { if (world) world.open(); }
+    $("g-name").addEventListener("click", openGrowing);
+    $("g-bigbadge").addEventListener("click", openGrowing);
+    $("g-xpbtn").addEventListener("click", function (e) { e.stopImmediatePropagation(); openGrowing(); }, true);
     $("g-ranksclose").addEventListener("click", function () { $("g-ranks").hidden = true; });
     // tapping the XP bar opens the ranks sheet at the bonus XP list
     $("g-xpbtn").addEventListener("click", function () {
@@ -11408,8 +11460,7 @@ svg.ux-l { display: block; }
       if (r.counted) {
         if (!ux || r.coins) floatText(ux ? "+" + r.coins + " 🐾" : "+" + r.gain + " XP" + (r.coins ? "  +" + r.coins + " 🐾" : ""));
         var news = unlocksBetween(oldMax, r.level);
-        if (news.length) say("Level " + r.level + "! Unlocked: " + news.join(", ") + " 🎀");
-        else if (r.levelled) say("Level up! " + p.name + " is now level " + r.level + ".");
+        if (news.length) say("✨ " + p.name + " is growing! Unlocked: " + news.join(", ") + " 🎀");
         else if (r.together) say("💞 Fed together! +" + r.together_xp + " bonus XP · together streak " + r.streak + (r.streak % 7 === 0 ? ". You earned a freeze ❄️" : ""));
         else if ([7, 30, 100, 365].indexOf(r.my_streak) >= 0) say("🔥 " + r.my_streak + " days in a row for you! Bonus paws 🐾");
         if (r.ranked_up) { var lv = r.level; setTimeout(function () { rankUp({ name: p.name, level: lv }); }, 2600); }
@@ -11661,7 +11712,9 @@ svg.ux-l { display: block; }
         var rows = sbd.rows || [], mine = sbd.me, paid = Math.max(0, GAME_PAID - plays);
         stats.innerHTML = (game === "beat" ? modeTile(beatBest() ? beatBest().toLocaleString() : "–", "best ever") : endless ? modeTile(endlessBest() ? endlessBest().toLocaleString() : "–", "best ever")
                            : modeTile(mine ? mine.best : "–", "best today")) +
-          modeTile(mine ? "#" + mine.place : "–", "rank today") + modeTile(paid, paid === 1 ? "paw game left" : "paw games left");
+          // (Phase 3) no ranking: your partner's best today, the score to beat
+          (function () { var mt = pet() && others(pet())[0], mr = mt && rows.filter(function (r) { return !r.me && r.name === mt.name; })[0];
+            return mt ? modeTile(mr ? Number(mr.best).toLocaleString() : "–", mt.name + "'s best") : modeTile(plays, plays === 1 ? "game today" : "games today"); })() + modeTile(paid, paid === 1 ? "paw game left" : "paw games left");
         // the top 3, and you (wherever you are)
         rows.slice(0, 3).forEach(function (r) { board.appendChild(lbRow(r)); });
         if (mine && mine.place > 3) { var meRow = rows.filter(function (r) { return r.me; })[0] || { place: mine.place, best: mine.best, me: true, variant: pet() && pet().variant }; board.appendChild(lbRow(meRow)); }
@@ -11674,7 +11727,8 @@ svg.ux-l { display: block; }
         var me = b.me, ball = game === "ball" ? bestBall("solo", -1).best : null, played = 0;
         try { played = ((await rpc("my_game_history")) || []).filter(function (h) { return h.game === game; }).length; } catch (e) {}
         if (modeGame !== game) return;
-        stats.innerHTML = modeTile(me ? me.wins : 0, "wins this week") + modeTile(me ? "#" + me.place : "–", "rank this week") +
+        stats.innerHTML = modeTile(me ? me.wins : 0, "wins this week") + (function () { var mt = pet() && others(pet())[0], mr = mt && (b.rows || []).filter(function (r) { return !r.me && r.name === mt.name; })[0];
+            return mt ? modeTile(mr ? mr.wins : 0, mt.name + "'s wins") : ""; })() +
           (ball !== null ? modeTile(ball, "best passes") : modeTile(played, "played this week"));
         (b.rows || []).slice(0, 5).forEach(function (row, i) {
           var li = document.createElement("li"); if (row.me) li.className = "me";
@@ -11716,11 +11770,8 @@ svg.ux-l { display: block; }
       // against the bot: for the games where solo means on your own
       $("g-modebot").hidden = !BOT_TEXT[game];
       $("g-modebot").innerHTML = "<b>🤖 Vs the bot</b><small>" + esc(game === "bamboo" ? "Last panda standing" : BOT_TEXT[game] || "") + "</small>";
-      $("g-modebot").onclick = function () {
-        choose("🤖 " + g.name + " · vs the bot",
-          ["🤖 Bamboo the bot", BOT_TEXT[game], function () { $("g-mode").hidden = true; playBot(game, false); }],
-          ["🔥 Challenge", "Bamboo the champion: much tougher.", function () { $("g-mode").hidden = true; playBot(game, true); }, "chal"]);
-      };
+      $("g-modebot").innerHTML = "<b>🐾 Practice pet</b><small>" + esc(game === "bamboo" ? "Last panda standing" : BOT_TEXT[game] || "") + "</small>";
+      $("g-modebot").onclick = function () { $("g-mode").hidden = true; playBot(game, false); };
       $("g-modeothers").innerHTML = "<b>🌐 Play online</b><small>" + (showOnline() ? (n ? "🟢 " + n + " online now" : "Find a game or invite a friend") : "🙈 You're hidden") + "</small>";
       $("g-modeothers").classList.toggle("live", !!n && showOnline());
       $("g-modeinvite").hidden = true;
@@ -11729,7 +11780,7 @@ svg.ux-l { display: block; }
       var chal = { race: "A lightning-fast racer. You'll need two thumbs!", bamboo: "A bot that hardly ever misses a catch.",
                    memory: "A bot with a near-perfect memory.", ball: "Power shots and almost no misses.",
                    penalty: "A quick, sharp keeper and a striker that rarely misses.", beat: "A bot that hardly ever misses a beat." }[game];
-      $("g-modechal").hidden = !!BOT_TEXT[game] || (game === "ball" && !vs);   // (with a bot button, Challenge is inside it)
+      $("g-modechal").hidden = true;   // (Phase 3) no challenges   // (with a bot button, Challenge is inside it)
       $("g-modechal").innerHTML = "<b>🔥 Challenge</b><small>" + esc(chal) + "</small>";
       $("g-modechal").onclick = function () { $("g-mode").hidden = true; playBot(game, true); };
       // inviting someone from their card: this button sends the invite once the mode is picked above
@@ -11739,6 +11790,11 @@ svg.ux-l { display: block; }
         $("g-modeothers").innerHTML = "<b>🎮 Play with " + esc(invName) + "</b><small>Pick the mode above, then start</small>";
         $("g-modeothers").classList.add("live");
         $("g-modeothers").onclick = function () { modeInvite = null; $("g-mode").hidden = true; hostGame(game, [invU], { vs: game === "ball" && ballVs }); };
+      } else if (true) {   // (Phase 3) no rooms or strangers: play with your co-parent or a friend
+        var pp = pet(), mate = pp ? others(pp)[0] : null;
+        $("g-modeothers").innerHTML = "<b>💞 Play with " + esc(mate ? mate.name : "a friend") + "</b><small>" + esc(game === "race" ? "Race each other live" : "Invite them to a game") + "</small>";
+        $("g-modeothers").classList.toggle("live", !!(mate && online[mate.id]));
+        $("g-modeothers").onclick = function () { $("g-mode").hidden = true; openPick(game, mate && online[mate.id] ? mate.id : null); };
       } else $("g-modeothers").onclick = function () {
         choose("🌐 " + g.name + " · online",
           ["🌐 Find a game", n && showOnline() ? "🟢 " + n + " online now. Join a room or start one." : "Join a room or start one.", function () { roomsOpen(game); }],
@@ -11846,11 +11902,11 @@ svg.ux-l { display: block; }
       if (!pick) return;
       if (!pick.game) {   // just looking: everyone online, a tap opens their card
         var lb = $("g-picklist"); lb.innerHTML = "";
-        var all = Object.keys(online).map(function (k) { return online[k]; });
+        var all = Object.keys(online).map(function (k) { return online[k]; }).filter(function (e) { return friendOf(e.uid); });
         all.sort(function (a, b) { return (friendOf(b.uid) ? 1 : 0) - (friendOf(a.uid) ? 1 : 0); });
         all.forEach(function (e) {
           lb.appendChild(pickRow(e.uid, petPic(e.variant), petTagHTML(e),
-            (e.busy ? "🎮 Playing right now" : (friendOf(e.uid) ? "👫 Friend · " : "") + "Lv " + e.level + " · 🏁 " + (e.wins || 0) + (e.wins === 1 ? " win" : " wins")), false, function () { openPetOpts(e); }));
+            (e.busy ? "🎮 Playing right now" : (friendOf(e.uid) ? "👫 Friend · " : "") + "🏁 " + (e.wins || 0) + (e.wins === 1 ? " win" : " wins")), false, function () { openPetOpts(e); }));
         });
         // and when my friends who aren't here were last around
         var gone = friends.filter(function (f) { return f.kind === "friend" && !online[f.id]; })
@@ -11863,12 +11919,12 @@ svg.ux-l { display: block; }
         return;
       }
       var box = $("g-picklist"); box.innerHTML = "";
-      var on = Object.keys(online).map(function (k) { return online[k]; });
+      var on = Object.keys(online).map(function (k) { return online[k]; }).filter(function (e) { return friendOf(e.uid); });
       on.sort(function (a, b) { return (friendOf(b.uid) ? 1 : 0) - (friendOf(a.uid) ? 1 : 0); });
       if (on.length) box.appendChild(pickHead("🟢 Online now"));
       on.forEach(function (e) {
         box.appendChild(pickRow(e.uid, petPic(e.variant), petTagHTML(e),
-          e.busy ? "Playing right now…" : "Lv " + e.level + " · 🏁 " + (e.wins || 0) + (e.wins === 1 ? " win" : " wins"), e.busy, function () { openPetOpts(e); }));
+          e.busy ? "Playing right now…" : "🏁 " + (e.wins || 0) + (e.wins === 1 ? " win" : " wins"), e.busy, function () { openPetOpts(e); }));
       });
       var away = friends.filter(function (f) { return f.kind === "friend" && !online[f.id]; });
       if (away.length) box.appendChild(pickHead("👫 Friends who are away · they'll get a notification"));
@@ -14754,7 +14810,7 @@ svg.ux-l { display: block; }
       acts.push(sent ? { text: "Friend request sent ✓", disabled: true, go: function () {} } : { text: "➕ Add friend", go: function () { addFriendPet(e); } });
       acts.push({ text: "🚩 Report name", go: function () { reportPetName(e); } });
       acts.push({ text: "🚫 Block", danger: true, go: function () { blockPet(e); } });
-      petOpts(petPic(e.variant), petTagHTML(e), "Lv " + e.level + " · 🏁 " + (e.wins || 0) + (e.wins === 1 ? " win" : " wins") + " · 🏆 " + (e.ach || 0) + (e.ach === 1 ? " badge" : " badges"), acts);
+      petOpts(petPic(e.variant), petTagHTML(e), "🏁 " + (e.wins || 0) + (e.wins === 1 ? " win" : " wins") + " · 🏆 " + (e.ach || 0) + (e.ach === 1 ? " badge" : " badges"), acts);
     }
     function isCoParent(uid) { return pets.some(function (q) { return (q.members || []).some(function (m) { return m.id === uid; }); }); }
     function openFriendOpts(f) {
@@ -14776,7 +14832,7 @@ svg.ux-l { display: block; }
         } });
       }
       petOpts(petPic(f.pet && f.pet.variant), friendTagHTML(f),
-        (on ? "🟢 Online · " : "") + (co ? "Co-parent · " : "Friend · ") + (f.pet ? "Lv " + f.pet.level + " · 🏁 " + (f.pet.wins || 0) : "No pet yet") + (on ? " · 🏆 " + (on.ach || 0) : ""), acts);
+        (on ? "🟢 Online · " : "") + (co ? "Co-parent · " : "Friend · ") + (f.pet ? "🏁 " + (f.pet.wins || 0) : "No pet yet") + (on ? " · 🏆 " + (on.ach || 0) : ""), acts);
     }
     $("g-poclose").addEventListener("click", function () { $("g-petopts").hidden = true; });
     // asks first: a friend request shares your name with them once they accept
@@ -15157,25 +15213,18 @@ svg.ux-l { display: block; }
       [null, "Welcome to your pet! 🐾", "Here's a quick look around. Tap your pet any time to play with it."],
       ["#g-feed", "Feed your pet", "Tap here once a day. Your feed always counts: your pet gains XP and your streak grows. Feed on the same day as your co-parent for a together bonus 💞"],
       ["#g-stats", "Your streak", "🔥 is how many days in a row you've fed. 💞 counts the days you and your co-parent both fed."],
-      ["#g-bigbadge", "Level and rank", "Your pet levels up and earns ranks. Tap the badge to see them all."],
+      ["#g-bigbadge", "Growing up", "Your pet grows up as you feed it: Baby, Cub, Young, Grown and Legend. Tap to see how far it's come."],
       ["#g-next", "What to do now", "This card tells you what's next and shows your co-parents: tap a picture to chat. After a few seconds it folds into a small round icon: tap it to open it again."],
       ["#g-dailybtn", "Daily", "A free gift every day, and three quests that give your pet XP."],
       ["#g-wardrobe", "Dress up", "Try hats, glasses and rooms on your pet."],
-      ["#g-playbtn", "Playground", "Mini-games to play alone or with others."],
-      ["#g-coins", "Paws", "This is your money. Earn it by feeding, levelling up and playing."],
-      ["#g-storebtn", "Store", "Spend paws on new pets, outfits and gifts."],
-      ["#g-socialbtn", "Friends and chat", "Add friends, chat with them and invite them to play."],
-      ["#g-menubtn", "Menu", "Settings, your badges and how the app works. Parents: Safe mode is in here too. That's it, enjoy! 🎉"]
+      ["#g-coins", "Paws", "This is your money. Earn it by feeding and playing."],
+      ["#g-socialbtn", "Together", "Notes and doodles for your co-parent, a question a day, and three games for two."],
+      ["#g-storebtn", "Shop", "Spend paws on new pets, outfits and gifts."],
+      ["#g-menubtn", "Menu", "Friends, settings, your badges and how the app works. Parents: Safe mode is in here too. That's it, enjoy! 🎉"]
     ];
     var TOUR_PLAY = [
-      [null, "Welcome to the Playground! 🎮", "A quick look at what's here."],
-      [".pg-pstats", "Your numbers", "Your wins, your rank this week and how many games you've played today."],
-      ["#g-onlinecount", "Quick play", "See who's online and find a game. Nobody around? Play the bot."],
-      ["#g-challenge", "Today's challenge", "A new goal every day. Finish it and claim 15 paws."],
-      [".pg-playtabs", "Ranking, rooms and history", "The weekly ranking (top 3 win paws), rooms to play with others, and your last 7 days of games."],
-      [".pg-gamestrip", "The games", "Swipe for more games. Tap one to play solo, with others, or against the bot."],
-      [".pg-board", "The best", "The top players for the game in front of you. Beat them!"],
-      ["#g-playsocial", "Friends", "Your friends and chats are here too. Have fun! 🎉"]
+      [null, "Games for two 🎮", "Three games to play with your co-parent, or with a practice pet when they're away."],
+      [".pg-gamestrip", "The games", "Tap one to play: beat your co-parent's best, or race them live. Have fun! 🎉"]
     ];
     var tourSteps = [], tourAt = 0, tourKey = "";
     function tourSeen(k) { try { return !!localStorage.getItem(k); } catch (e) { return true; } }
@@ -15218,7 +15267,7 @@ svg.ux-l { display: block; }
     // ---------- Pip, the helper bot: a welcome the first time a player opens Chats or the Playground ----------
     var WELCOME = {
       soc: ["Hi, welcome to Pet Streak! I'm Pip, the helper bot 🐼",
-            "Here you raise a red panda and keep its streak going 🔥 by feeding it every day. Feeding, levelling up and new ranks earn paws 🐾 for pets and outfits.",
+            "Here you raise a red panda and keep its streak going 🔥 by feeding it every day. Every feed counts, earns paws 🐾 and helps them grow up: Baby, Cub, Young, Grown and Legend.",
             "Raise your pet with someone you love: invite a partner, friend or family member. Every feed counts, and on days you both feed, your pet gets a together bonus 💞",
             "This is where you chat with friends. Tap ➕ Add to share your friend code. Be kind, and never share your address or phone number 💛",
             "Parents: turn on 🛡️ Safe mode in the menu (☰), and only friends' messages will show in rooms and games."],
@@ -15350,7 +15399,7 @@ svg.ux-l { display: block; }
         .forEach(function (f) {
           var on = online[f.id];
           box.appendChild(personRow(petPic(f.pet && f.pet.variant), friendTagHTML(f),
-            (on ? (on.busy ? "🎮 Playing" : "🟢 Online") : seenText(f.last_seen)) + (f.pet ? " · Lv " + f.pet.level + " · 🏁 " + (f.pet.wins || 0) : ""),
+            (on ? (on.busy ? "🎮 Playing" : "🟢 Online") : seenText(f.last_seen)) + (f.pet ? " · 🏁 " + (f.pet.wins || 0) : ""),
             [{ text: "💬", label: "Chat with " + f.name, go: function () { openChat(f); } },
              { text: "🎮", label: "Play with " + f.name, primary: !!on, disabled: (on && on.busy) || !!raceNow, go: function () { inviteToGame(f.id); } }],
             function () { openFriendOpts(f); }));
@@ -15368,16 +15417,17 @@ svg.ux-l { display: block; }
       pets.forEach(function (p) { others(p).forEach(function (m) { mine[m.id] = m.name; }); });
       var on = Object.keys(mine).filter(function (id) { return online[id]; });
       el.hidden = !on.length;
-      $("g-socialbtn").setAttribute("aria-label", "Friends and chats" + (on.length ? " · " + on.length + (on.length === 1 ? " friend" : " friends") + " online" : ""));
+      $("g-socialbtn").setAttribute("aria-label", "Together" + (on.length ? " · " + on.length + (on.length === 1 ? " friend" : " friends") + " online" : ""));
     }
     function updateSocialBadge() {
       var n = Object.keys(unread).reduce(function (a, k) { return a + unread[k]; }, 0) + friends.filter(function (f) { return f.kind === "request"; }).length;
-      ["g-socialdot", "g-playsocialdot"].forEach(function (id) { $(id).hidden = !n; $(id).textContent = n > 9 ? "9+" : n; });
+      ["g-socialdot", "g-playsocialdot", "g-friendsmenudot"].forEach(function (id) { $(id).hidden = !n; $(id).textContent = n > 9 ? "9+" : n; });
     }
     Array.prototype.forEach.call(document.querySelectorAll("#g-soctabs [data-tab]"), function (b) {
       b.addEventListener("click", function () { socialTab = b.dataset.tab; renderSocial(); });
     });
-    $("g-socialbtn").addEventListener("click", function () { openSocial(); });
+    $("g-socialbtn").addEventListener("click", function () { openTogether(); });
+    $("g-friendsmenu").addEventListener("click", function () { openSocial(); });
     $("g-socialclose").addEventListener("click", function () { $("g-social").hidden = true; if (!$("g-play").hidden) renderPlay(); });
     $("g-copycode").addEventListener("click", async function () {
       if (!myCode) return;
@@ -16180,7 +16230,7 @@ svg.ux-l { display: block; }
           body.appendChild(head("Pets"));
           (u.petinfo || []).forEach(function (pt) {
             var row = adminRow("pg-adpet");
-            row.innerHTML = '<span class="pg-grow"><b>' + esc(pt.name) + "</b><small>" + (pt.level ? "Level " + pt.level + " · " : "") + "🔥 " + pt.streak + " · best " + pt.best + (pt.owner ? " · owner" : " · co-parent") + "</small></span>";
+            row.innerHTML = '<span class="pg-grow"><b>' + esc(pt.name) + "</b><small>" + "🔥 " + pt.streak + " · best " + pt.best + (pt.owner ? " · owner" : " · co-parent") + "</small></span>";
             var xb = document.createElement("button"); xb.type = "button"; xb.className = "pg-adsmall"; xb.textContent = "⭐ XP";
             xb.addEventListener("click", async function () {
               var n = parseInt(prompt("How much XP for " + pt.name + "? Use a minus to take, like -50. Taking can bring the level down.") || "", 10); if (!n) return;
@@ -16500,11 +16550,20 @@ svg.ux-l { display: block; }
     // ---------- (update_083) Together: the question of the day and notes the pet carries ----------
     var tgCol = "#e0663a", tgStrokes = [], tgDrawing = null;
     function openTogether() {
-      var p = pet(); if (!p) return;
+      var p = pet();
+      if (!p) { openStore("pets"); return; }
+      var pair = isPair(p);
       $("g-together").hidden = false; $("g-tgpad").hidden = true; $("g-together").classList.remove("drawing");
+      $("g-together").classList.toggle("solo", !pair);
+      $("g-tgsolo").hidden = pair;
+      $("g-tgsolotitle").textContent = "Raise " + p.name + " with someone 💞";
       $("g-tgnoteshead").textContent = "Notes · " + p.name + " carries them";
-      drawTogether();
+      if (pair) drawTogether();
     }
+    $("g-tginvite").addEventListener("click", function () { invite(); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-tggame]"), function (b) {
+      b.addEventListener("click", function () { $("g-together").hidden = true; openMode(b.dataset.tggame); });
+    });
     async function drawTogether() {
       var p = pet(); if (!p) return;
       var q, list;
@@ -16808,14 +16867,14 @@ svg.ux-l { display: block; }
       } else if (isPair(p) && p.question_done === false) set("❓", "Today's question", "Answer it, then see what " + (others(p)[0] || { name: "they" }).name + " said", "Answer", openTogether);
       else if (daily && daily.advent && daily.advent.open_today) set("🎄", "Today's advent door is ready", "Door " + daily.advent.door + " of 24" + (daily.advent.door === 24 ? ": a special gift!" : ""), "Open", openDaily);
       else if (daily && !daily.gift) set("🎁", "Your daily gift is ready", "Paws, or a streak freeze if you're lucky", "Open", openDaily);
-      else if (seekAsks.length && isOwner(p)) set("🐾", seekAsks.length === 1 ? "Someone wants to co-parent" : seekAsks.length + " want to co-parent", "See who's asking to help with " + p.name, "See", openSeek);
+      else if (false && seekAsks.length && isOwner(p)) set("🐾", seekAsks.length === 1 ? "Someone wants to co-parent" : seekAsks.length + " want to co-parent", "See who's asking to help with " + p.name, "See", openSeek);
       else if (claimable) {
         // say which quest is done, so it's clear what earned it
         var dq = (daily.quests || []).filter(function (q) { return q.done >= q.target && !q.claimed; })[0], qt = dq && QUEST_TEXT[dq.key];
         set(qt ? qt[0] : "⭐", claimable === 1 ? "Quest done: " + (qt ? qt[1](p) : "a daily quest") : claimable + " quests are done!", "Claim " + RULES.quest_xp + " XP for " + p.name, "Claim", openDaily);
       }
-      else if (!who.length && isOwner(p)) set("💞", "Raise " + p.name + " with someone", "Leave each other notes and earn a together bonus", "Invite", safeOn() ? invite : coparentChoice);
-      else if (notYet && !fullToday(p)) set("⏳", "Waiting for " + notYet.name, "The day counts once you've both fed. " + leftTxt, notYet.nudged ? "" : "Remind", function () { nudge(p, notYet, $("g-nextbtn")); });
+      else if (!who.length && isOwner(p)) set("💞", "Raise " + p.name + " with someone", "Leave each other notes and earn a together bonus", "Invite", invite);
+      else if (notYet && !fullToday(p)) set("⏳", "Waiting for " + notYet.name, "Your feed counted. Together bonus when they feed too 💞", notYet.nudged ? "" : "Remind", function () { nudge(p, notYet, $("g-nextbtn")); });
       else if (wn) set.apply(null, wn);
       else if (questsLeft) set("🎯", questsLeft === 1 ? "1 quest left today" : questsLeft + " quests left today", "Each one gives " + p.name + " " + RULES.quest_xp + " XP", "See", openDaily);
       else if (!daily) set("🎯", "Today's quests", "Feed, play and say hello for XP", "See", openDaily);
@@ -17148,8 +17207,13 @@ svg.ux-l { display: block; }
     // ---------- Store ----------
     var storeTab = "pets";
     // the pets for sale, cheapest first
+    var STORE_KEEP = { panda_classic: 1, panda_snowy: 1, panda_sakura: 1, panda_golden: 1, panda_midnight: 1, panda_royal: 1,
+      bg_bamboo: 1, bg_bedroom: 1, bg_treehouse: 1, bg_stars: 1, bg_christmas: 1,
+      RoundGold: 1, Aviator: 1, RedCatEye: 1, Butterfly: 1, Heart: 1, Sunglasses: 1, CandyGlasses: 1,
+      Beanie: 1, Frog: 1, Fox: 1, CatBeanie: 1, Cowboy: 1, TopHat: 1, Beret: 1, SunHat: 1, Santa: 1, Elf: 1, Antlers: 1, SnowBeanie: 1 };
+    function onSale(s) { return !!STORE_KEEP[baseId(s.id)] || s.type === "roomdecor" || s.type === "roomtheme" || s.season === "advent"; }
     function petsForSale() {
-      return store.filter(function (s) { return s.kind === "pet"; }).sort(function (a, b) { return a.price - b.price || a.sort - b.sort; });
+      return store.filter(function (s) { return s.kind === "pet" && onSale(s); }).sort(function (a, b) { return a.price - b.price || a.sort - b.sort; });
     }
     async function buyPet(s) {
       var name = await askName("Name your " + s.name.toLowerCase(), "It costs " + s.price + " paws.", "Mochi", "Buy for 🐾 " + s.price);
@@ -17372,7 +17436,7 @@ svg.ux-l { display: block; }
         var order = { hat: 0, glasses: 1, backdrop: 2 };
         var xchip = document.querySelector('#g-stchips [data-kind="xmas"]'); xchip.hidden = !xmasOn();
         if (stItemsKind === "xmas" && !xmasOn()) stItemsKind = "all";
-        var list = store.filter(function (s) { return s.kind === "wardrobe" && s.price > 0 && !colourOf(s.id) && s.season !== "advent" && (s.season !== "xmas" || xmasOn()) && (stItemsKind === "xmas" ? s.season === "xmas" : true) && (stItemsKind === "xmas" || stItemsKind === "all" || s.type === stItemsKind); })
+        var list = store.filter(function (s) { return s.kind === "wardrobe" && s.price > 0 && !colourOf(s.id) && onSale(s) && s.season !== "advent" && (s.season !== "xmas" || xmasOn()) && (stItemsKind === "xmas" ? s.season === "xmas" : true) && (stItemsKind === "xmas" || stItemsKind === "all" || s.type === stItemsKind); })
           .sort(function (x, y) { return (stItemsKind === "all" ? order[x.type] - order[y.type] : 0) || x.level_req - y.level_req || x.price - y.price; });
         if (!list.length) box.innerHTML = '<div class="pg-empty-note">Nothing here yet.</div>';
         list.forEach(function (u0) {
@@ -17384,7 +17448,7 @@ svg.ux-l { display: block; }
           b.innerHTML = '<span class="dpic">' + (pic(shown) || (shown.color ? '<i class="swbig" style="background:' + shown.color + '"></i>' : "")) +
               (have ? '<em class="dtick" aria-label="Owned">✓</em>' : !lvOk ? '<em class="dlock" aria-hidden="true">🔒</em>' : "") +
               (cols.length > 1 ? '<em class="dcols">🎨 ' + cols.length + "</em>" : "") + (!have && saleOn(u0) ? '<em class="dsale">−' + storeSale.percent + "%</em>" : "") + "</span>" +
-            "<b>" + esc(u0.name) + "</b><small>" + esc(sel ? "Trying on" : have ? "Owned" : !lvOk ? "Level " + u0.level_req : "🐾 " + cost(u0)) + "</small>";
+            "<b>" + esc(u0.name) + "</b><small>" + esc(sel ? "Trying on" : have ? "Owned" : !lvOk ? "🔒 As " + (p ? p.name : "your pet") + " grows" : "🐾 " + cost(u0)) + "</small>";
           b.addEventListener("click", function () { storeSelect(shown); });
           box.appendChild(b);
         });
@@ -17501,7 +17565,7 @@ svg.ux-l { display: block; }
         var on = cols.some(function (c) { return (p[c.type] || null) === c.id; }) || (!u0.id && !p[u0.type]);
         var trying = !!tryOn && cols.some(function (c) { return tryOn.slot === c.type && tryOn.id === c.id; }) && !on;
         var levelOk = p.max_level >= u.level_req, have = cols.some(function (c) { return !c.price || owned[c.id]; });
-        var sub = on ? "Wearing" : trying ? "Trying on" : !levelOk ? "Level " + u.level_req : !have ? "🐾 " + cost(u) : "Yours";
+        var sub = on ? "Wearing" : trying ? "Trying on" : !levelOk ? "🔒 As your pet grows" : !have ? "🐾 " + cost(u) : "Yours";
         if (u.type === "backdrop" && u.id && !SCENE_DRAW[u.id] && !on && !trying && levelOk && have) sub = "Plain colour";
         if (!u0.id && !on) sub = "Tap to remove";
         var b = document.createElement("button");
@@ -17748,11 +17812,7 @@ svg.ux-l { display: block; }
       var m = mood(p);
       // the name on its rank tag (tap it to see the ranks)
       $("g-name").innerHTML = tagHTML(p.level, p.name, false, true);
-      $("g-lv").textContent = "Lv " + p.level;
-      showBigBadge(rankIndex(p.level));
-      var need = xpNeed(p.level);
-      $("g-xpbar").style.width = Math.min(100, p.xp / need * 100) + "%";
-      $("g-xptext").textContent = rankOf(p.level).name + " · " + p.xp + "/" + need + " XP";
+      drawStage(p);
       $("g-streak").textContent = myStreak(p);
       if (isPair(p)) { $("g-s2ic").textContent = "💞"; $("g-freezes").textContent = p.streak; $("g-frzlbl").textContent = "together"; }
       else { $("g-s2ic").textContent = "🏆"; $("g-freezes").textContent = p.my_best != null ? p.my_best : p.best; $("g-frzlbl").textContent = "best"; }
@@ -17760,6 +17820,7 @@ svg.ux-l { display: block; }
       $("g-togetherbtn").hidden = !isPair(p);
       var tgN = (p.notes_unread || 0) + (p.question_done === false ? 1 : 0);
       $("g-togetherdot").hidden = !tgN; $("g-togetherdot").textContent = tgN;
+      $("g-tabtgdot").hidden = !tgN || !isPair(p); $("g-tabtgdot").textContent = tgN;
       // fed (1 feed) keeps it healthy; the 2nd co-parent's feed earns XP and grows the streak
       // on their own, XP can never count: say what to do about it instead of "1/2"
       var alone = (p.members || []).length < FEEDS_PER_DAY;
@@ -17851,7 +17912,7 @@ svg.ux-l { display: block; }
         var face = { fed: "😊", happy: "😊", missing: "💛", sleepy: "💤", away: "🏡" }[m];
         var today = m === "away" ? "On the way home" : iFed(q) ? (fullToday(q) ? "Fed today · XP earned" : "You fed today") : "Not fed by you yet";
         b.innerHTML = '<img alt="" src="icons/' + esc(q.variant) + '.png">' +
-          "<span>" + tagHTML(q.level, q.name) + "<small>Lv " + q.level + " · " + face + " " + esc(today) + " · 🔥 " + q.streak + (dirtOf(q) ? " · 🟤 Needs a bath" : "") + "</small></span>" +
+          "<span>" + tagHTML(q.level, q.name) + "<small>" + face + " " + esc(today) + " · 🔥 " + q.streak + (dirtOf(q) ? " · 🟤 Needs a bath" : "") + "</small></span>" +
           '<span class="tag' + (q.my_role === "owner" ? "" : " co") + '">' + (q.my_role === "owner" ? "Owner" : "Co-parent") + "</span>";
         b.addEventListener("click", function () {
           cur = i; localStorage.setItem(PET_KEY, q.id); $("g-tray").hidden = true; $("g-petsheet").hidden = true; render();
@@ -18849,7 +18910,7 @@ svg.ux-l { display: block; }
         });
         $("g-invite2").hidden = !own || (p.members || []).length >= 4;
         $("g-rolenote").textContent = own
-          ? "XP and the streak count on days when " + FEEDS_PER_DAY + " of you feed. Up to 4 co-parents."
+          ? "Every feed counts. Days you both feed add a together bonus 💞 Up to 4 co-parents."
           : "Only " + ownerName(p) + " can rename " + p.name + " or choose co-parents.";
         $("g-leave").textContent = own ? "Give up " + p.name + "…" : "Leave " + p.name + "…";
       }
@@ -19033,7 +19094,7 @@ svg.ux-l { display: block; }
       try { await rpc("rename_pet", { p_id: p.id, p_name: $("g-petname").value }); } catch (e) { say(e.message); return; }
       $("g-petname").blur(); await loadAll(); renderMenu(); say("Renamed to " + pet().name + ".");
     });
-    $("g-invite2").addEventListener("click", function () { if (safeOn()) invite(); else coparentChoice(); });
+    $("g-invite2").addEventListener("click", function () { invite(); });
     $("g-leave").addEventListener("click", async function () {
       var p = pet(); if (!p) return;
       var own = isOwner(p), alone = (p.members || []).length <= 1;
