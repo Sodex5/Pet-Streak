@@ -4356,6 +4356,19 @@ svg.ux-l { display: block; }
 .ux-mid .leaf.l2 { fill: var(--bamnode); opacity: .85; }
 .ux-far .grove rect { fill: var(--mid); opacity: .7; }
 :root[data-phase="evening"] .ux-far .grove rect { fill: #d9a38c; }
+/* ---------- update_082: the one-question survey ---------- */
+.ux-ask { position: fixed; left: 12px; right: 12px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 70; max-width: 440px; margin: 0 auto;
+  background: #fffaf5; border-radius: 22px; padding: 16px 16px 14px; box-shadow: var(--e3); font-family: var(--body); color: var(--ink-1, #2b1a12);
+  transform: translateY(24px) scale(.97); opacity: 0; transition: transform .45s var(--spring), opacity .3s; }
+.ux-ask.in { transform: none; opacity: 1; }
+.ux-ask b { font-family: var(--display); font-size: 1.05rem; }
+.ux-ask p { margin: 4px 0 10px; color: var(--ink-2, #6b5446); font-size: .95rem; }
+.ux-ask textarea { width: 100%; box-sizing: border-box; border: 1.5px solid #ecdccd; border-radius: 14px; padding: 10px 12px; font: inherit; resize: none; background: #fff; }
+.ux-ask textarea:focus { outline: none; border-color: var(--brand); }
+.ux-ask .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
+.ux-ask button { border: 0; border-radius: 999px; padding: 9px 18px; font: 700 .95rem var(--display); cursor: pointer; }
+.ux-ask .later { background: #f3e7dc; color: var(--ink-2, #6b5446); }
+.ux-ask .send { background: var(--brand); color: #fff; box-shadow: 0 3px 0 var(--brand-dark); }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <link rel="manifest" href="manifest.json">
@@ -4424,8 +4437,8 @@ svg.ux-l { display: block; }
     <div class="pg pg-think" id="g-think" hidden role="img"><i class="d1"></i><i class="d2"></i><span class="cloud"><b id="g-thinkfood">🍓</b><em id="g-thinkmark"></em></span></div>
     <div class="pg pg-card pg-away" id="g-away" hidden>
       <div style="font-size:2.4rem">🏡</div>
-      <h2 id="g-awaytitle">Mochi ran away</h2>
-      <p id="g-awaytext">They're at the sanctuary.</p>
+      <h2 id="g-awaytitle">Mochi is on the way home</h2>
+      <p id="g-awaytext">They'll be here in a moment.</p>
       <button type="button" class="pg-feed pg-rescue" id="g-rescuebtn">🐾 Rescue for 100 paws</button>
     </div>
     <!-- the pet's world (world.js): the shelf with its stage and souvenirs, away on a trip, the envelope, finds -->
@@ -5168,7 +5181,7 @@ svg.ux-l { display: block; }
           <section><div class="pg-howicon">🤝</div><h2>Raise it together</h2>
             <p>XP only counts when 2 people feed, so <b>invite a friend</b> as a co-parent straight away. Up to 4 of you can share a pet.</p></section>
           <section><div class="pg-howicon">🥺</div><h2>Don't miss a day</h2>
-            <p>A missed day makes your pet hungry. More missed days make it sick and it loses levels. After a week it runs away to the sanctuary. A ❄️ <b>freeze</b> saves your streak for one missed day.</p></section>
+            <p>A missed day doesn't hurt your pet: it just misses you, and the streak starts again. Your pet never loses levels and never leaves. A ❄️ <b>freeze</b> saves your streak for one missed day.</p></section>
           <section><div class="pg-howicon">✨</div><h2>Have fun with it</h2>
             <p>Find the food it craves 💭 just for fun, play with it, bathe it when it's muddy 🛁 and dress it up 🎀. Bonus XP helps it rank up for big paw rewards.</p></section>
         </div>
@@ -5343,6 +5356,10 @@ svg.ux-l { display: block; }
           <div class="pg-adcard" id="g-adpawscard" hidden><h3>🐾 Paws this week <small id="g-adpawsheld"></small></h3><div class="pg-adchart" id="g-adpaws"></div>
             <p class="pg-adlegend"><i class="l3" aria-hidden="true"></i>Given out <i class="l4" aria-hidden="true"></i>Spent</p>
             <div class="pg-adflow"><div><h4>Came from</h4><ol id="g-adpawsfrom"></ol></div><div><h4>Went on</h4><ol id="g-adpawsto"></ol></div></div></div>
+          <div class="pg-adcard pw-adworld ux-adhealth" id="g-adhealthcard" hidden><h3>❤️ Health <small>is the daily loop working?</small></h3>
+            <div class="pg-adkpis" id="g-adhealthkpis"></div>
+            <h4>Players each week</h4><div class="pg-adchart" id="g-adhealthweeks"></div>
+            <p class="pg-note" id="g-adhealthnote"></p></div>
           <div class="pg-adcard pw-adworld" id="g-adworldcard" hidden><h3>🗺️ Pet's world <small id="g-adworldsub"></small></h3>
             <div class="pg-adkpis" id="g-adworldkpis"></div>
             <h4>Trips and finds this week</h4><div class="pg-adchart" id="g-adworlddays"></div>
@@ -9936,7 +9953,7 @@ svg.ux-l { display: block; }
       intro.textContent = e.can_send ? "Where should " + p.name + " explore? Back tomorrow morning with a postcard and a souvenir."
         : { feed_first: "Finish today's feeding first: once every co-parent has fed " + p.name + ", it can go exploring.",
             went_today: p.name + " has had today's adventure. Plan the next one tomorrow!",
-            away: p.name + " is at the sanctuary.", travelling: p.name + " is travelling." }[e.why] || "";
+            away: p.name + " is on the way home.", travelling: p.name + " is travelling." }[e.why] || "";
       box.appendChild(intro);
       var grid = document.createElement("div"); grid.className = "pw-places";
       var open = (e.places || []).filter(function (x) { return x.open; }).map(function (x) { return x.place; });
@@ -10470,7 +10487,10 @@ svg.ux-l { display: block; }
     async function buildStory(p, awayMs) {
       var out = [], e = api.world.extras(p), myName = api.myName(), who = api.others(p);
       var pic = true;   // (the photo is taken when the slide shows, once the 3D pet has loaded)
-      out.push({ bg: BG.hello, pet: pic, h: greet() + (myName ? ", " + myName : "") + "!", p: p.name + " missed you. You were gone " + ago(awayMs) + ". Here's what happened 👀" });
+      // (update_082) no punishment: a long time away is a happy reunion, and a pet that was away is home again
+      if (cameHome(p)) out.push({ bg: BG.hello, pet: pic, h: p.name + " found their way home! 🏡", p: "They kept every level and they're so happy you're here. Nothing was lost 💛" });
+      else if (awayMs > 2 * 86400000) out.push({ bg: BG.hello, pet: pic, h: p.name + " missed you! 💛", p: "You were gone " + ago(awayMs) + ". No harm done: they're just happy you're back." });
+      else out.push({ bg: BG.hello, pet: pic, h: greet() + (myName ? ", " + myName : "") + "!", p: p.name + " missed you. You were gone " + ago(awayMs) + ". Here's what happened 👀" });
       // the diary: what others did since you left
       var news = [];
       try {
@@ -10488,7 +10508,8 @@ svg.ux-l { display: block; }
       if (news.length) out.push({ bg: BG.away, big: "📬", h: "While you were away", chips: news });
       // the streak
       var both = who.filter(function (m) { return m.fed_today; }).map(function (m) { return m.name; });
-      out.push({ bg: BG.streak, num: p.streak, h: p.streak === 1 ? "day streak" : "day streak 🔥",
+      if (!p.streak) out.push({ bg: BG.streak, big: "🌱", h: "A fresh start", p: api.iFed(p) ? "You fed " + p.name + " today. A new streak starts when you both feed." : "Feed " + p.name + " today and start a new streak together." });
+      else out.push({ bg: BG.streak, num: p.streak, h: p.streak === 1 ? "day streak" : "day streak 🔥",
         p: api.fullToday(p) ? "Today's done! Everyone fed " + p.name + "." :
            both.length ? both.join(" and ") + " already fed " + p.name + " today. Your turn keeps it going!" :
            api.iFed(p) ? "You fed " + p.name + " today. Waiting on " + who.map(function (m) { return m.name; }).join(" and ") + "." :
@@ -10574,6 +10595,8 @@ svg.ux-l { display: block; }
       ensureBox();
       slides = await buildStory(p, awayMs);
       if (!slides.length) { storyOn = false; return; }
+      if (cameHome(p)) store(homeKey(p), "1");
+      if (awayMs > 2 * 86400000 && api.playOnce) setTimeout(function () { try { api.playOnce("Happy"); } catch (e) {} }, 400);
       box.querySelector(".ux-head img").removeAttribute("src");
       box.querySelector(".ux-head b").textContent = p.name;
       box.hidden = false; show(0);
@@ -10589,6 +10612,9 @@ svg.ux-l { display: block; }
       markSeen();
     });
     var pendingAway = 0, firstData = true;
+    // a pet that came home (update_082): shown once per player per homecoming
+    function homeKey(p) { return "petstreak.home." + (api.me() ? api.me().id : "") + "." + p.id + "." + p.came_home; }
+    function cameHome(p) { return !!(p && p.came_home && !store(homeKey(p))); }
     function onData() {
       var p = api.pet(); if (!p || !api.me()) return;
       if (firstData) {
@@ -10597,7 +10623,9 @@ svg.ux-l { display: block; }
         if (last && Date.now() - last > AWAY_MS) pendingAway = Date.now() - last;
         markSeen();
         lastStreak[p.id] = p.streak;
+        if (cameHome(p) && !pendingAway) pendingAway = Math.max(4 * 86400000, last ? Date.now() - last : 0);
       }
+      maybeAsk();
       if (pendingAway && p.status === "home") {
         var aw = pendingAway; pendingAway = 0;
         $("g-petbtn").classList.add("ux-hasstory");
@@ -10608,6 +10636,39 @@ svg.ux-l { display: block; }
           else if (++tries < 40) setTimeout(go, 1500);
         })();
       }
+    }
+    // ---------- one question, once (update_082): after 3 days in the app, what would bring you back tomorrow? ----------
+    var askChecked = false;
+    function maybeAsk() {
+      if (askChecked || !api.me()) return; askChecked = true;
+      var key = "petstreak.ask." + api.me().id, later = +(store(key) || 0);
+      if (later && Date.now() < later) return;
+      setTimeout(async function () {
+        var due = false; try { due = await api.rpc("feedback_ask_due"); } catch (e) { return; }
+        if (!due) return;
+        var tries = 0;
+        (function go() {
+          if (!storyOn && api.homeClear() && api.ready() && !document.querySelector(".ux-story:not([hidden]), #g-grow:not([hidden]), #g-post:not([hidden]), #g-howto:not([hidden]), #g-tour:not([hidden])")) showAsk(key);
+          else if (++tries < 30) setTimeout(go, 4000);
+        })();
+      }, 25000);
+    }
+    function showAsk(key) {
+      var d = document.createElement("div"); d.className = "ux-ask"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "A quick question");
+      d.innerHTML = '<b>💬 Quick question</b><p>What would make you open Pet Streak tomorrow?</p>' +
+        '<textarea maxlength="500" rows="3" placeholder="Anything at all: an idea, a gripe, a wish…"></textarea>' +
+        '<div class="row"><button type="button" class="later">Not now</button><button type="button" class="send">Send</button></div>';
+      document.body.appendChild(d);
+      requestAnimationFrame(function () { d.classList.add("in"); });
+      function close() { d.classList.remove("in"); setTimeout(function () { d.remove(); }, 350); }
+      d.querySelector(".later").onclick = function () { store(key, String(Date.now() + 7 * 86400000)); close(); };
+      d.querySelector(".send").onclick = async function () {
+        var t = d.querySelector("textarea").value.trim(); if (!t) { d.querySelector("textarea").focus(); return; }
+        this.disabled = true;
+        try { await api.rpc("send_feedback", { p_message: t, p_context: "ask:tomorrow" }); } catch (e) { this.disabled = false; return; }
+        d.innerHTML = "<b>Thank you! 💛</b><p>That really helps make Pet Streak better.</p>";
+        setTimeout(close, 2200);
+      };
     }
     // ---------- the status pill under the header: one line on how today is going; it morphs as things change ----------
     var pill = document.createElement("div"); pill.className = "ux-pill"; pill.setAttribute("role", "status"); pill.setAttribute("aria-live", "polite");
@@ -10707,7 +10768,7 @@ svg.ux-l { display: block; }
     // The phone keeps a saved copy of the app (sw.js), so after an update the first open can still be the old
     // version. Each build stamps the page and writes version.json with the same stamp; when they differ, a banner
     // offers the new version, and Update fetches it fresh (sw.js saves it) before reloading.
-    var APP_BUILD = "20261217004811";   // replaced by build_real.ps1
+    var APP_BUILD = "20261217014725";   // replaced by build_real.ps1
     function checkForUpdate() {
       if (APP_BUILD === "dev" || !navigator.onLine) return;
       fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
@@ -10878,7 +10939,7 @@ svg.ux-l { display: block; }
     function mood(p) {
       if (!p || p.status !== "home") return "away";
       if (p.last_fed === p.today) return "fed";
-      return p.unfrozen === 0 ? "happy" : p.unfrozen === 1 ? "hungry" : "sick";
+      return p.unfrozen === 0 ? "happy" : p.unfrozen <= 2 ? "missing" : "sleepy";   // (update_082: no more sick or running away)
     }
 
     // a dropped connection shows as a plain message, not a technical one
@@ -15660,7 +15721,7 @@ svg.ux-l { display: block; }
         });
         var rb = $("g-adrepcount"); rb.hidden = !st.reports; rb.textContent = st.reports || "";
       } catch (e) {}
-      adminDaily(); adminRooms(); adminLog(); adminPrizes(); adminPaws(); adminWorld(); adminDrift(); adminSaleDraw(); adminGames(); adminErrors();
+      adminDaily(); adminRooms(); adminLog(); adminPrizes(); adminPaws(); adminHealth(); adminWorld(); adminDrift(); adminSaleDraw(); adminGames(); adminErrors();
     }
     // ---------- update_060: paws flow, drifting players, store sale, spreadsheet ----------
     async function adminPaws() {
@@ -15676,6 +15737,26 @@ svg.ux-l { display: block; }
         $(id).innerHTML = rows.length ? rows.slice(0, 5).map(function (r) { return "<li><span>" + esc(r.what) + "</span><b>" + sign + r.paws.toLocaleString() + "</b></li>"; }).join("") : '<li class="pg-note">Nothing yet</li>';
       }
       list("g-adpawsfrom", d.from || [], "+"); list("g-adpawsto", d.to || [], "−");
+    }
+    // ---------- update_082: the health card (the fix plan's three numbers) ----------
+    async function adminHealth() {
+      var d; try { d = await rpc("admin_health"); } catch (e) { $("g-adhealthcard").hidden = true; return; }
+      $("g-adhealthcard").hidden = false;
+      function pc(x) { return x && x.n ? Math.round(x.yes / x.n * 100) + "%" : "–"; }
+      function of(x) { return x && x.n ? x.yes + " of " + x.n : "not enough data yet"; }
+      var w = d.week || {};
+      $("g-adhealthkpis").innerHTML = [
+        [pc(d.pairs_formed), "Pairs formed", "Partner joined within 48 h · " + of(d.pairs_formed) + " · goal 50%"],
+        [pc(d.pairs_going), "Pairs still going", "Both fed in week 2 · " + of(d.pairs_going) + " · goal 40%"],
+        [pc(d.day7), "Day-7 return", "Back a week after joining · " + of(d.day7) + " · goal 35%"],
+        [w.players || 0, "Players this week", (w.together || 0) + " days fed together · " + (w.alone || 0) + " alone"]
+      ].map(function (x) { return '<div class="pg-adkpi" title="' + esc(x[2]) + '"><b>' + esc(String(x[0])) + "</b><small>" + esc(x[1]) + '</small><i class="pw-adsub">' + esc(x[2]) + "</i></div>"; }).join("");
+      var weeks = d.weeks || [], top = Math.max(1, Math.max.apply(null, weeks.map(function (x) { return x.players; })));
+      $("g-adhealthweeks").innerHTML = weeks.map(function (x) {
+        var lb = new Date(x.week + "T12:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short" });
+        return '<div class="col" title="' + esc("Week of " + lb + ": " + x.players + " players") + '"><div class="bars"><i class="w1" style="height:' + Math.round(x.players / top * 100) + '%"></i></div><small>' + esc(lb) + "</small></div>";
+      }).join("");
+      $("g-adhealthnote").textContent = "Check these every Monday. They show whether pairs form, stay together and come back.";
     }
     // ---------- update_081: the pet's world (trips, postcards, souvenirs, finds, stages) ----------
     async function adminWorld() {
@@ -16538,10 +16619,10 @@ svg.ux-l { display: block; }
       }
       var leftTxt = left !== null && !fullToday(p) ? "⏰ " + leftText(left) + " left today" : "";
       var wu = world ? world.urgentCard(p) : null, wn = world ? world.nextCard(p) : null;
-      if (wu && m !== "sick") set.apply(null, wu);
+      if (wu) set.apply(null, wu);
       else if (!iFed(p)) {
-        if (m === "sick") set("🤒", p.name + " is sick", "Feed them to start getting better. " + leftTxt, "", null);
-        else if (m === "hungry") set("🥺", p.name + " is hungry", "They missed a day. " + leftTxt, "", null);
+        if (m === "sleepy") set("💤", p.name + " is sleepy and missed you", "A snack will perk them right up. " + leftTxt, "", null);
+        else if (m === "missing") set("💛", p.name + " missed you", "Say hi with a snack. " + leftTxt, "", null);
         else if (fedBy) set("👋", fedBy.name + " fed " + p.name, "Your turn! " + leftTxt, "", null);
         else if (missesYou(p)) set("🥺", p.name + " misses you", leftTxt, "", null);
         else set("🍎", "Time to feed " + p.name, leftTxt, "", null);
@@ -17057,7 +17138,7 @@ svg.ux-l { display: block; }
           box.appendChild(c);
         });
       } else if (storeTab === "coins") {
-        $("g-storehint").textContent = "Paws buy pets, gifts, rescues and items. Here's where they come from:";
+        $("g-storehint").textContent = "Paws buy pets, gifts and items. Here's where they come from:";
         var rows = [];
         if (p) {
           var full = fullToday(p), fedMe = !!myMember(p).fed_today;
@@ -17082,7 +17163,7 @@ svg.ux-l { display: block; }
         note.textContent = profile && profile.is_admin ? "Buying paws isn't available yet. As the admin you can give paws to anyone from the menu (☰)." : "Buying paws is coming later.";
         box.appendChild(note);
       } else if (storeTab === "sanctuary") {
-        $("g-storehint").textContent = "Pets whose owners left them, or that waited too long at the sanctuary. They come home at half their old level.";
+        $("g-storehint").textContent = "Pets whose owners couldn't look after them any more. Give one a home 💛";
         for (var k = 0; k < 4; k++) { var sk = document.createElement("div"); sk.className = "pg-skel"; box.appendChild(sk); }
         var list;
         try { list = await rpc("adoptable_pets"); } catch (e) { say(e.message); list = []; }
@@ -17496,7 +17577,7 @@ svg.ux-l { display: block; }
       var alone = (p.members || []).length < FEEDS_PER_DAY;
       $("g-mood").textContent = m === "fed"
         ? (fullToday(p) ? "😊 Fed today · XP earned ✓" : alone ? "😊 Fed · invite a co-parent to earn XP" : "😊 Fed · 1/" + FEEDS_PER_DAY + " for XP & streak")
-        : { happy: "😊 Happy — waiting for food", hungry: "🥺 Hungry", sick: "🤒 Sick — losing levels", away: "🏡 At the sanctuary" }[m];
+        : { happy: "😊 Happy — waiting for food", missing: "💛 Missed you", sleepy: "💤 Sleepy, missed you", away: "🏡 On the way home" }[m];
       if (missesYou(p)) $("g-mood").textContent = m === "fed" ? "🥺 Fed by your co-parent · waiting for you" : "🥺 " + p.name + " misses you";
       var dirt = dirtOf(p);
       // until the day counts, how long is left to feed (the pet's day ends at midnight in its time zone)
@@ -17555,20 +17636,14 @@ svg.ux-l { display: block; }
       var away = m === "away";
       $("g-away").hidden = !away;
       if (away) {
-        $("g-awaytitle").textContent = p.name + " ran away";
-        if (p.status === "adoptable") {
-          $("g-awaytext").textContent = p.name + " waited at the sanctuary too long and is up for adoption. You can adopt them back in the store.";
-          $("g-rescuebtn").hidden = true;
-        } else {
-          var lv = Math.max(1, Math.floor((p.level_before_sick || p.level_left) / 2));
-          $("g-awaytext").textContent = "They're at the sanctuary. Any co-parent can pay the rescue fee and they come home at level " + lv + ".";
-          $("g-rescuebtn").hidden = false;
-          $("g-rescuebtn").textContent = "🐾 Rescue for " + RESCUE_FEE + " paws";
-        }
+        // (update_082: pets don't run away any more; one that was away comes home the next time the app loads)
+        $("g-awaytitle").textContent = p.name + " is on the way home";
+        $("g-awaytext").textContent = "They'll be here in a moment 💛";
+        $("g-rescuebtn").hidden = true;
       }
       var fb = $("g-feed"), youFed = iFed(p);
       fb.disabled = away || youFed;
-      fb.textContent = away ? "🏡 At the sanctuary"
+      fb.textContent = away ? "🏡 On the way home"
         : youFed ? (fullToday(p) ? "✓ Fed today" : "✓ You fed today")
         : dirtOf(p) ? "🍎 Feed" : "🍎 Feed " + p.name;   // shorter while the Bath button needs the room
       if (world && world.away(p)) { fb.disabled = true; fb.textContent = "🎒 Exploring"; $("g-bathbtn").hidden = true; }
@@ -17585,8 +17660,8 @@ svg.ux-l { display: block; }
       pets.forEach(function (q, i) {
         var m = mood(q), b = document.createElement("button");
         b.type = "button"; b.className = "pg-petrow"; b.setAttribute("aria-pressed", i === cur ? "true" : "false");
-        var face = { fed: "😊", happy: "😊", hungry: "🥺", sick: "🤒", away: "🏡" }[m];
-        var today = m === "away" ? "At the sanctuary" : iFed(q) ? (fullToday(q) ? "Fed today · XP earned" : "You fed today") : "Not fed by you yet";
+        var face = { fed: "😊", happy: "😊", missing: "💛", sleepy: "💤", away: "🏡" }[m];
+        var today = m === "away" ? "On the way home" : iFed(q) ? (fullToday(q) ? "Fed today · XP earned" : "You fed today") : "Not fed by you yet";
         b.innerHTML = '<img alt="" src="icons/' + esc(q.variant) + '.png">' +
           "<span>" + tagHTML(q.level, q.name) + "<small>Lv " + q.level + " · " + face + " " + esc(today) + " · 🔥 " + q.streak + (dirtOf(q) ? " · 🟤 Needs a bath" : "") + "</small></span>" +
           '<span class="tag' + (q.my_role === "owner" ? "" : " co") + '">' + (q.my_role === "owner" ? "Owner" : "Co-parent") + "</span>";
@@ -17747,7 +17822,7 @@ svg.ux-l { display: block; }
       setTimeout(function () {
         if (!$("g-howto").hidden || bathing) return;
         wake(); hopStart = performance.now(); happyPulse(); sfx("happy"); sayNext = Date.now() + 30000;
-        petSay(m === "hungry" || m === "sick" ? "You're back! I'm so hungry… 🥺" : "You're back! I missed you 💛", 5000);
+        petSay("You're back! I missed you 💛", 5000);
       }, 1200);
     }
     document.addEventListener("visibilitychange", function () {
@@ -17941,8 +18016,8 @@ svg.ux-l { display: block; }
       // its own shadow on its floor, so the 3D one steps aside then
       scene.children.forEach(function (o) { if (o.isMesh && o.geometry.type === "PlaneGeometry") o.visible = home && !sceneId; });
       // the upper lids rest a touch lower even when content, so the pet looks at you rather than just above you
-      moodDroop = m === "hungry" ? 0.28 : m === "sick" ? 0.45 : 0.15;
-      sadTarget = m === "hungry" ? 0.55 : m === "sick" ? 1 : 0;
+      moodDroop = m === "missing" ? 0.22 : m === "sleepy" ? 0.34 : 0.15;
+      sadTarget = m === "missing" ? 0.3 : m === "sleepy" ? 0.4 : 0;
       var longing = home && !pvItem && missesYou(p);
       if (longing) { moodDroop = Math.max(moodDroop, 0.24); sadTarget = Math.max(sadTarget, 0.35); }
       // muddy: a little droopy; mud left from an earlier day: grubby and a bit sad
@@ -17955,7 +18030,7 @@ svg.ux-l { display: block; }
       if (!calm || bathing) lastPoke = now;
       if (!busy()) asleep = calm && now - lastPoke > (isNight() ? 15000 : SLEEP_AFTER);
       // hungry is a softer sad: the Sad loop at 60%, blended with the rest pose
-      setBaseMood(asleep ? { Sleep: 1 } : m === "hungry" ? { Sad: 0.6 } : m === "sick" ? { Sick: 1 } : longing ? { Sad: 0.35 } : {});
+      setBaseMood(asleep ? { Sleep: 1 } : m === "missing" ? { Sad: 0.35 } : m === "sleepy" ? { Sad: 0.45 } : longing ? { Sad: 0.35 } : {});
       sleepLids += ((asleep ? 1 : 0) - sleepLids) * Math.min(1, dt * 1.5);
       setSnore(asleep && home);
       hushMusic(busy());   // the music steps out while the pet does something (not for the small idle moves)
@@ -18775,7 +18850,7 @@ svg.ux-l { display: block; }
       var p = pet(); if (!p) return;
       var own = isOwner(p), alone = (p.members || []).length <= 1;
       var msg = own && !alone ? "Give up " + p.name + "? " + others(p)[0].name + " becomes the owner."
-              : alone ? "Give up " + p.name + "? Nobody else looks after them, so they'll go to the sanctuary for someone else to adopt."
+              : alone ? "Give up " + p.name + "? Nobody else looks after them, so they'll go up for adoption and someone else can give them a home."
               : "Leave " + p.name + "? You won't be a co-parent any more.";
       if (!confirm(msg)) return;
       try { await rpc("leave_pet", { p_id: p.id }); } catch (e) { say(e.message); return; }
