@@ -2853,7 +2853,7 @@ body:has(.pg-storepage:not([hidden])) .pg-snow, body:has(.pg-playpage:not([hidde
 .pg-rankline.down { background: #fcebeb; color: #791f1f; }
 .pg-rankline[hidden] { display: none; }
 .pg-botnote { margin: 6px 0 0; color: #8a9aa1; font-size: 0.76rem; }
-#g-find, #g-chal { z-index: 34; }
+#g-matchfind, #g-chal { z-index: 34; }
 .pg-rankrules span .cap { margin: 0 0 0 auto; padding-right: 4px; font-size: 0.7rem; color: #8a9aa1; }
 
 /* ===== Room themes and decorations ===== */
@@ -5154,7 +5154,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
       </div>
     </div>
     <!-- Find a game: looking for a player for up to 60 seconds, then a challenge bot -->
-    <div class="pg pg-adopt pg-findwrap" id="g-find" hidden>
+    <div class="pg pg-adopt pg-findwrap" id="g-matchfind" hidden>
       <div class="pg-card pg-findcard">
         <div class="pg-findring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="g-findarc" cx="60" cy="60" r="52"/></svg><img id="g-findpet" alt=""></div>
         <b class="pg-findsecs" id="g-findsecs">60</b>
@@ -6236,10 +6236,11 @@ button.sent { animation: ux-sent .5s var(--snap); }
   window.addEventListener("resize", resize);
   resize();
 
-  var statsDone = false;
+  var statsDone = false, lastDraw = 0;
   function frame() {
     requestAnimationFrame(frame);
     if (window.__petHidden) return;
+    var tNow = performance.now(); if (tNow - lastDraw < 14) return; lastDraw = tNow;
     controls.update();
     updateEyes();
     updateHead(performance.now());
@@ -10177,9 +10178,9 @@ button.sent { animation: ux-sent .5s var(--snap); }
     // The phone keeps a saved copy of the app (sw.js), so after an update the first open can still be the old
     // version. Each build stamps the page and writes version.json with the same stamp; when they differ, a banner
     // offers the new version, and Update fetches it fresh (sw.js saves it) before reloading.
-    var APP_BUILD = "20261217232937";   // replaced by build_real.ps1
+    var APP_BUILD = "20261217234310";   // replaced by build_real.ps1
     function checkForUpdate() {
-      if (APP_BUILD === "dev" || !navigator.onLine) return;
+      if (APP_BUILD === "dev" || !navigator.onLine || document.hidden) return;   // (in the background: checked on return)
       fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
         .then(function (v) { if (v && v.build && v.build > APP_BUILD) document.getElementById("g-update").hidden = false; })
         .catch(function () {});
@@ -10647,7 +10648,15 @@ button.sent { animation: ux-sent .5s var(--snap); }
       try { dismissed = +localStorage.getItem(APPBAR_KEY) || 0; } catch (e) {}
       // the little banner on the home screen: phones only, and it stays away a week after "✕"
       var k = phoneKind();
-      $("g-appbar").hidden = hide || !me || !pet() || !(k.ios || k.android) || Date.now() - dismissed < 7 * 864e5 || !!bathing;
+      // (Dec 2026) the floating banner covered the status row and the pet's face: the suggestion is a home card now
+      // (appCardDue), shown when nothing more important is waiting. The banner stays hidden.
+      appCardWanted = !hide && !!me && !!pet() && !!(k.ios || k.android) && Date.now() - dismissed >= 7 * 864e5;
+      $("g-appbar").hidden = true;
+    }
+    var appCardWanted = false;
+    function appCardOpen() {
+      try { localStorage.setItem(APPBAR_KEY, String(Date.now())); } catch (e) {}   // seen: it stays away a week
+      appCardWanted = false; openGetApp(); render();
     }
     function step(html) { var li = document.createElement("li"); li.innerHTML = html; $("g-gasteps").appendChild(li); }
     function openGetApp() {
@@ -11706,7 +11715,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
       var F = findNow = { t0: Date.now(), timer: null, busy: false, last: 0 };
       $("g-findpet").src = gamePic(pet()); $("g-findtitle").textContent = "Finding a player…";
       $("g-findsub").textContent = "If nobody's free in " + FIND_SECS + " seconds, you'll play a challenge bot.";
-      $("g-find").hidden = false;
+      $("g-matchfind").hidden = false;
       var arc = $("g-findarc"), len = 2 * Math.PI * 52; arc.style.strokeDasharray = len.toFixed(1);
       function tick() {
         if (findNow !== F) return;
@@ -11739,7 +11748,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
     }
     function findStop() {
       if (!findNow) return;
-      clearInterval(findNow.timer); findNow = null; $("g-find").hidden = true;
+      clearInterval(findNow.timer); findNow = null; $("g-matchfind").hidden = true;
       rpc("match_leave").catch(function () {});
     }
     $("g-findcancel").addEventListener("click", findStop);
@@ -15980,7 +15989,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
         tgStrokes.forEach(function (s) { cx.strokeStyle = s[0]; cx.beginPath(); s.slice(1).forEach(function (p, i) { cx[i ? "lineTo" : "moveTo"](p[0] * 2, p[1] * 2); }); if (s.length === 2) cx.lineTo(s[1][0] * 2 + 0.1, s[1][1] * 2); cx.stroke(); });
       }
       function at(e) { var r = cv.getBoundingClientRect(); return [Math.max(0, Math.min(255, Math.round((e.clientX - r.left) / r.width * 256))), Math.max(0, Math.min(255, Math.round((e.clientY - r.top) / r.height * 256)))]; }
-      cv.addEventListener("pointerdown", function (e) { e.preventDefault(); cv.setPointerCapture(e.pointerId); if (tgStrokes.length >= 60) return; tgDrawing = [tgCol, at(e)]; tgStrokes.push(tgDrawing); redraw(); });
+      cv.addEventListener("pointerdown", function (e) { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (er) {} if (tgStrokes.length >= 60) return; tgDrawing = [tgCol, at(e)]; tgStrokes.push(tgDrawing); redraw(); });
       cv.addEventListener("pointermove", function (e) {
         if (!tgDrawing) return; var p = at(e), last = tgDrawing[tgDrawing.length - 1];
         if (Math.abs(p[0] - last[0]) + Math.abs(p[1] - last[1]) < 3 || tgDrawing.length > 300) return;
@@ -16324,12 +16333,14 @@ button.sent { animation: ux-sent .5s var(--snap); }
     // The card shows what's next, then after a few seconds folds into a small round icon at the side, so it
     // doesn't get in the way. It opens again when what it says changes, or when the icon is tapped.
     var nextKey = "", nextMiniTimer = null;
+    var nextKeepOpen = false;   // (Dec 2026) an urgent card (little time left, someone waiting on you) stays open
     function nextMini(mini) {
       var card = $("g-next");
+      if (mini && nextKeepOpen) mini = false;
       if (nextMiniTimer) { clearTimeout(nextMiniTimer); nextMiniTimer = null; }
       card.classList.toggle("mini", mini);
       card.setAttribute("aria-label", mini ? $("g-nexttitle").textContent + ". Tap to see more" : "");
-      if (!mini) nextMiniTimer = setTimeout(function () { nextMini(true); }, 8000);
+      if (!mini && !nextKeepOpen) nextMiniTimer = setTimeout(function () { nextMini(true); }, 8000);
     }
     function drawNextBody(p, m, left, who, fedBy, notYet) {
       var claimable = daily && (daily.quests || []).filter(function (q) { return q.done >= q.target && !q.claimed; }).length;
@@ -16340,6 +16351,8 @@ button.sent { animation: ux-sent .5s var(--snap); }
       }
       var leftTxt = left !== null && !fullToday(p) ? "⏰ " + leftText(left) + " left today" : "";
       var wu = world ? world.urgentCard(p) : null, wn = world ? world.nextCard(p) : null;
+      var keep = !!wu || (!iFed(p) && left !== null && left < 3 * 3600000 && !fullToday(p));
+      if (keep !== nextKeepOpen) { nextKeepOpen = keep; nextKey = null; }   // re-open (or let it tuck away) on the change
       if (wu) set.apply(null, wu);
       else if (!iFed(p)) {
         if (m === "sleepy") set("💤", p.name + " is sleepy and missed you", "A snack will perk them right up. " + leftTxt, "", null);
@@ -16362,6 +16375,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
       else if (!who.length && isOwner(p)) set("💞", "Raise " + p.name + " with someone", "Leave each other notes and earn a together bonus", "Invite", invite);
       else if (notYet && !fullToday(p)) set("⏳", "Waiting for " + notYet.name, "Your feed counted. Together bonus when they feed too 💞", notYet.nudged ? "" : "Remind", function () { nudge(p, notYet, $("g-nextbtn")); });
       else if (wn) set.apply(null, wn);
+      else if (appCardWanted) set("📲", "Put Pet Streak on your phone", "It opens like an app and can remind you to feed " + p.name, "Get app", appCardOpen);
       else if (questsLeft) set("🎯", questsLeft === 1 ? "1 quest left today" : questsLeft + " quests left today", "Each one gives " + p.name + " " + RULES.quest_xp + " XP", "See", openDaily);
       else if (!daily) set("🎯", "Today's quests", "Feed, play and say hello for XP", "See", openDaily);
       else if (pairShareDue(p)) set("💌", "Know another pair who'd love this?", "You two have " + memo[p.id].together_days + " days together. Share Pet Streak with a couple or best friends", "Share", sharePairs);
@@ -17745,6 +17759,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
     var lastT = performance.now();
     function frame() {
       requestAnimationFrame(frame);
+      if (performance.now() - lastT < 14) return;   // (Dec 2026) ~60 a second at most, like the drawing
       var now = performance.now(), dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
       if (!modelRoot || window.__petHidden) return;
       // the model has just arrived: put on the pet's look now (fur, eyes, lids), not at the next refresh
@@ -18544,7 +18559,8 @@ button.sent { animation: ux-sent .5s var(--snap); }
     }, true);
     // The phone's back button (Android's back swipe): close whatever is on top instead of leaving the app. A game
     // asks first. On the main screen, a second back within 2 seconds closes the app.
-    var BACK = [["g-find", "g-findcancel"], ["g-chal", "g-chalno"], ["g-roomsheet", "g-roomsheetx"], ["g-tour", "g-tourskip"], ["g-choose", "g-chooseno"], ["g-lboard", "g-lbclose"], ["g-apd", "g-apdclose"], ["g-admin", "g-adminclose"], ["g-celebrate", "g-cbok"], ["g-stconfirm", "g-sccancel"], ["g-achpop", "g-achok"], ["g-invite", "g-inviteno"], ["g-ask", "g-askcancel"], ["g-join", "g-joincancel"],
+    var BACK = [["g-matchfind", "g-findcancel"], ["g-tgpad", "g-tgpadclose"], ["g-book", "g-bookclose"], ["g-post", "g-postok"], ["g-grow", "g-growok"], ["g-tricks", "g-tricksclose"], ["g-world", "g-worldclose"], ["g-together", "g-togetherclose"], ["g-h2h", "g-h2hclose"],   // (Dec 2026) these were missing: Back left the app
+                ["g-chal", "g-chalno"], ["g-roomsheet", "g-roomsheetx"], ["g-tour", "g-tourskip"], ["g-choose", "g-chooseno"], ["g-lboard", "g-lbclose"], ["g-apd", "g-apdclose"], ["g-admin", "g-adminclose"], ["g-celebrate", "g-cbok"], ["g-stconfirm", "g-sccancel"], ["g-achpop", "g-achok"], ["g-invite", "g-inviteno"], ["g-ask", "g-askcancel"], ["g-join", "g-joincancel"],
                 ["g-giftsend", "g-gsdone"], ["g-petopts", "g-poclose"], ["g-gamepick", "g-pickno"], ["g-gamehelp", "g-ghclose"], ["g-mode", "g-modeclose"],
                 ["g-pick", "g-pickclose"], ["g-history", "g-historyclose"], ".pg-game", ["g-msgsheet", "g-msgclose"], ["g-chatbar", "g-chatbarx"], ["g-chat", "g-chatback"], ["g-watch", "g-watchclose"], ["g-roomreply", "g-roomreplyx"], ["g-roomnew", "g-roomnewcancel"], ["g-rooms", "g-roomsclose"], ["g-seek", "g-seekclose"], ["g-daily", "g-dailyclose"], ["g-nudge", "g-nudgeno"], ["g-news", "g-newsok"], ["g-delcard", "g-delcancel"], ["g-safecard", "g-safecancel"], ["g-roomnew", "g-roomnewcancel"], ["g-roompage", "g-roomback"], ["g-rooms", "g-roomsclose"],
                 ["g-social", "g-socialclose"], ["g-play", "g-playclose"], ["g-bath", "g-bathcancel"], ["g-howto", "g-howskip"],
