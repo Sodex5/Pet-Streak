@@ -4369,6 +4369,48 @@ svg.ux-l { display: block; }
 .ux-ask button { border: 0; border-radius: 999px; padding: 9px 18px; font: 700 .95rem var(--display); cursor: pointer; }
 .ux-ask .later { background: #f3e7dc; color: var(--ink-2, #6b5446); }
 .ux-ask .send { background: var(--brand); color: #fff; box-shadow: 0 3px 0 var(--brand-dark); }
+/* (update_083) the together streak in the header card */
+.pg-stats > div#g-stat2.together #g-freezes { color: #e0457b; }
+.pg-top .pg-stats > div#g-stat2 { white-space: nowrap; }
+/* ---------- (update_083) Together: question of the day, notes, doodles ---------- */
+.tg-sheet { display: flex; flex-direction: column; gap: 12px; max-height: min(86vh, 760px); overflow: hidden; }
+.tg-sheet h2 { margin: 0; }
+.tg-qlabel { display: block; font: 800 .72rem var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2, #6b5446); margin-bottom: 4px; }
+.tg-q { background: linear-gradient(135deg, #ffe3d3 0%, #ffd0e0 100%); border-radius: 20px; padding: 14px; box-shadow: var(--e1); }
+.tg-qtext { margin: 0 0 8px; font: 600 1.15rem/1.3 var(--display); color: #3b2a20; }
+.tg-answers { display: grid; gap: 6px; }
+.tg-a { background: rgba(255,255,255,.75); border-radius: 14px; padding: 7px 11px; font-size: .92rem; }
+.tg-a b { font-family: var(--display); margin-right: 6px; }
+.tg-a.me { background: #fff; }
+.tg-a.locked span, .tg-a.wait span { color: var(--ink-2, #6b5446); font-style: italic; }
+.tg-qform, .tg-compose { display: flex; gap: 8px; margin-top: 8px; }
+.tg-qform[hidden] { display: none; }
+.tg-qform input, .tg-compose input { flex: 1; min-width: 0; border: 1.5px solid #ecdccd; border-radius: 999px; padding: 10px 14px; font: inherit; background: #fff; }
+.tg-qform input:focus, .tg-compose input:focus { outline: none; border-color: var(--brand); }
+.tg-send { border: 0; border-radius: 999px; padding: 9px 16px; background: var(--brand); color: #fff; font: 700 .95rem var(--display); box-shadow: 0 3px 0 var(--brand-dark); cursor: pointer; }
+.tg-yest { margin: 8px 0 0; font-size: .82rem; color: #5a4336; }
+.tg-yest i { font-style: normal; font-weight: 800; }
+.tg-notes { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.tg-thread { flex: 1; min-height: 120px; max-height: 38vh; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 4px 2px; }
+.tg-empty { color: var(--ink-2, #6b5446); text-align: center; margin: 18px 8px; }
+.tg-n { position: relative; align-self: flex-start; max-width: 78%; background: #fff; border-radius: 18px 18px 18px 6px; padding: 8px 30px 9px 12px; box-shadow: var(--e1); }
+.tg-n.me { align-self: flex-end; background: #ffe7d8; border-radius: 18px 18px 6px 18px; }
+.tg-n.new { box-shadow: 0 0 0 2px #e0457b, var(--e1); }
+.tg-n small { display: block; font-size: .7rem; color: var(--ink-2, #6b5446); font-weight: 700; }
+.tg-n p { margin: 2px 0 0; overflow-wrap: anywhere; }
+.tg-doodle { display: block; width: 150px; height: 150px; margin-top: 4px; background: #fffaf5; border-radius: 12px; }
+.tg-more { position: absolute; right: 6px; top: 6px; border: 0; background: none; font-size: .8rem; opacity: .45; cursor: pointer; padding: 2px; }
+.tg-draw { border: 0; width: 42px; border-radius: 50%; background: #f3e7dc; font-size: 1.1rem; cursor: pointer; flex: none; }
+.tg-pad { background: #fffaf5; border-radius: 18px; padding: 10px; box-shadow: var(--e1); }
+.tg-pad canvas { display: block; width: min(100%, 300px); aspect-ratio: 1; margin: 0 auto; background: #fff; border-radius: 14px; touch-action: none; box-shadow: inset 0 0 0 1.5px #ecdccd; }
+.tg-padrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; margin-top: 8px; }
+.tg-padrow > button:not(.tg-send) { border: 0; border-radius: 999px; padding: 8px 12px; background: #f3e7dc; font: 700 .85rem var(--display); cursor: pointer; }
+.tg-cols { display: flex; gap: 5px; margin-right: auto; }
+.tg-cols button { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #ddd; cursor: pointer; padding: 0; }
+.tg-cols button.on { box-shadow: 0 0 0 2.5px #3b2a20; }
+.tg-sheet.drawing .tg-thread, .tg-sheet.drawing .tg-compose, .tg-sheet.drawing .tg-q { display: none; }
+.tg-sheet.drawing .tg-pad canvas { width: min(100%, 280px, 42vh); }
+.tg-invpic { width: 110px; height: 110px; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(120,50,20,.25)); }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <link rel="manifest" href="manifest.json">
@@ -4410,12 +4452,13 @@ svg.ux-l { display: block; }
       </div>
       <div class="pg-card pg-stats" id="g-stats" role="button" tabindex="0" aria-label="What the streak and freezes mean">
         <div>🔥 <span id="g-streak">0</span> <small>day streak</small></div>
-        <div>❄️ <span id="g-freezes">0</span> <small id="g-frzlbl">freezes</small></div>
+        <div id="g-stat2"><span id="g-s2ic">❄️</span> <span id="g-freezes">0</span> <small id="g-frzlbl">freezes</small></div>
       </div>
     </div>
     <div class="pg pg-bar" id="g-bar" hidden>
       <button type="button" class="pg-chip pg-petbtn" id="g-petbtn" aria-label="Switch pet"><span id="g-petbtnname">My pets</span> <small id="g-petcount"></small> ▾</button>
       <span class="pg-grow2"></span>
+      <button type="button" class="pg-chip pg-dailychip" id="g-togetherbtn" aria-label="Notes and today's question" hidden>💌<span class="pg-dotcount" id="g-togetherdot" hidden></span></button>
       <button type="button" class="pg-chip pg-dailychip" id="g-dailybtn" aria-label="Daily gift and quests">🎁<span class="pg-dotcount" id="g-dailydot" hidden></span></button>
       <button type="button" class="pg-chip" id="g-coins" aria-label="Paws">🐾 <span id="g-coinnum">0</span></button>
       <button type="button" class="pg-chip" id="g-menubtn" aria-label="Menu">☰<span class="pg-dotcount" id="g-menudot" hidden></span></button>
@@ -4940,6 +4983,26 @@ svg.ux-l { display: block; }
       <div id="g-wt-diary" class="pw-diary" hidden></div>
     </div>
     <!-- Daily: the gift box and today's quests -->
+    <!-- (update_083) Together: the question of the day and the notes the pet carries between co-parents -->
+    <div class="pg pg-card pg-sheet tg-sheet" id="g-together" hidden role="dialog" aria-label="Together">
+      <h2><span>💌 Together</span> <button type="button" class="pg-x" id="g-togetherclose" aria-label="Close">✕</button></h2>
+      <section class="tg-q" id="g-tgq">
+        <small class="tg-qlabel">Today's question</small>
+        <p class="tg-qtext" id="g-tgqtext">…</p>
+        <div class="tg-answers" id="g-tganswers"></div>
+        <form class="tg-qform" id="g-tgqform"><input id="g-tgqinput" maxlength="200" placeholder="Your answer…" aria-label="Your answer" autocomplete="off"><button type="submit" class="tg-send">Answer</button></form>
+        <p class="tg-yest" id="g-tgyest" hidden></p>
+      </section>
+      <section class="tg-notes">
+        <small class="tg-qlabel" id="g-tgnoteshead">Notes</small>
+        <div class="tg-thread" id="g-tgthread"></div>
+        <div class="tg-pad" id="g-tgpad" hidden>
+          <canvas id="g-tgcanvas" width="512" height="512" aria-label="Draw here"></canvas>
+          <div class="tg-padrow"><span class="tg-cols" id="g-tgcols"></span><button type="button" id="g-tgundo">↶ Undo</button><button type="button" id="g-tgpadclose">Cancel</button><button type="button" class="tg-send" id="g-tgpadsend">Send doodle</button></div>
+        </div>
+        <form class="tg-compose" id="g-tgcompose"><button type="button" class="tg-draw" id="g-tgdraw" aria-label="Draw a doodle">✏️</button><input id="g-tginput" maxlength="200" placeholder="Leave a note…" aria-label="Leave a note" autocomplete="off"><button type="submit" class="tg-send">Send</button></form>
+      </section>
+    </div>
     <div class="pg pg-card pg-sheet pg-dailysheet" id="g-daily" hidden>
       <h2><span>🎁 Daily</span> <button type="button" class="pg-x" id="g-dailyclose" aria-label="Close Daily">✕</button></h2>
       <section class="pg-advent" id="g-advent" hidden>
@@ -10445,9 +10508,9 @@ svg.ux-l { display: block; }
         for (var d = a; ; d = (d + 1) % 10) { seq.push(d); if (d === b || seq.length > 10) break; }
         html += '<span data-n="' + (seq.length - 1) + '">' + seq.map(function (d) { return "<i>" + d + "</i>"; }).join("") + "</span>";
       }
-      var ms = MILESTONES[to], who = api.others(p).map(function (m) { return m.name; });
+      var ms = MILESTONES[to], who = api.others(p).filter(function (m) { return m.fed_today; }).map(function (m) { return m.name; });   // (only those who fed today)
       streakBox.innerHTML = '<div class="flame" aria-hidden="true">🔥</div><div class="digits" aria-label="' + to + '">' + html + "</div>" +
-        "<b>day streak!</b><small>" + esc(who.length ? "You and " + who.join(" and ") + " fed " + p.name + " today. Same time tomorrow? 🧡" : "You fed " + p.name + " today. See you tomorrow! 🧡") + "</small>" +
+        "<b>day streak!</b><small>" + esc(who.length ? "You and " + who.join(" and ") + " both fed " + p.name + " today 💞 Same time tomorrow? 🧡" : "You fed " + p.name + " today. See you tomorrow! 🧡") + "</small>" +
         (ms ? '<div class="ux-ms">' + esc(ms) + "</div>" : "") + '<button type="button">Yay! 🎉</button>';
       streakBox.hidden = false; api.sfx("levelUp"); buzz([30, 40, 60]);
       requestAnimationFrame(function () { requestAnimationFrame(function () {
@@ -10463,8 +10526,9 @@ svg.ux-l { display: block; }
     function checkStreak(p) {
       if (!p) return;
       var was = lastStreak[p.id];
-      lastStreak[p.id] = p.streak;
-      if (was != null && p.streak > was && p.streak > 1 && !document.hidden && !storyOn) setTimeout(function () { streakMoment(p, was, p.streak); }, 900);
+      var cur = api.myStreak(p);   // (update_083) your own streak
+      lastStreak[p.id] = cur;
+      if (was != null && cur > was && cur > 1 && !document.hidden && !storyOn) setTimeout(function () { streakMoment(p, was, cur); }, 900);
     }
 
     // ---------- 1. "while you were away" ----------
@@ -10508,12 +10572,15 @@ svg.ux-l { display: block; }
       if (news.length) out.push({ bg: BG.away, big: "📬", h: "While you were away", chips: news });
       // the streak
       var both = who.filter(function (m) { return m.fed_today; }).map(function (m) { return m.name; });
-      if (!p.streak) out.push({ bg: BG.streak, big: "🌱", h: "A fresh start", p: api.iFed(p) ? "You fed " + p.name + " today. A new streak starts when you both feed." : "Feed " + p.name + " today and start a new streak together." });
-      else out.push({ bg: BG.streak, num: p.streak, h: p.streak === 1 ? "day streak" : "day streak 🔥",
-        p: api.fullToday(p) ? "Today's done! Everyone fed " + p.name + "." :
-           both.length ? both.join(" and ") + " already fed " + p.name + " today. Your turn keeps it going!" :
-           api.iFed(p) ? "You fed " + p.name + " today. Waiting on " + who.map(function (m) { return m.name; }).join(" and ") + "." :
+      var ms = api.myStreak(p);
+      if (!ms) out.push({ bg: BG.streak, big: "🌱", h: "A fresh start", p: "Feed " + p.name + " today to start your streak 🔥" });
+      else out.push({ bg: BG.streak, num: ms, h: ms === 1 ? "day streak" : "day streak 🔥",
+        p: api.fullToday(p) ? "You both fed " + p.name + " today 💞 Together streak: " + p.streak + "." :
+           api.iFed(p) ? "You fed " + p.name + " today ✓" + (who.length ? " A together bonus when " + who.map(function (m) { return m.name; }).join(" or ") + " feeds too 💞" : "") :
+           both.length ? both.join(" and ") + " already fed " + p.name + ". Feed them too for your streak and a together bonus 💞" :
            "Feed " + p.name + " today to keep it going." });
+      // (update_083) notes waiting
+      if (p.notes_unread > 0) out.push({ bg: BG.post, big: "💌", h: p.name + " brought you " + (p.notes_unread === 1 ? "a note" : p.notes_unread + " notes"), p: "From " + (who.map(function (m) { return m.name; })[0] || "your co-parent") + " 💞", cta: ["💌 Read it", function () { api.openTogether(); }] });
       // a postcard waiting
       if (e && e.trip && e.trip.back && !e.trip.opened) {
         var pl = api.world.places[e.trip.place] || { name: "an adventure", ic: "🗺️" };
@@ -10532,7 +10599,7 @@ svg.ux-l { display: block; }
       // the last one: the next thing to do
       var last = out[out.length - 1];
       if (!last.cta) {
-        if (!api.iFed(p) && p.status === "home" && !(e && e.trip && !e.trip.back)) out.push({ bg: BG.feed, pet: pic, h: "Snack time with " + p.name + "? 🍎", p: p.streak > 1 ? "One feed today keeps your " + p.streak + "-day streak going 🔥" : "A little snack and a cuddle 🧡", cta: ["🍎 Feed " + p.name, function () { api.openFeed(); }] });
+        if (!api.iFed(p) && p.status === "home" && !(e && e.trip && !e.trip.back)) out.push({ bg: BG.feed, pet: pic, h: "Snack time with " + p.name + "? 🍎", p: api.myStreak(p) > 1 ? "One feed today keeps your " + api.myStreak(p) + "-day streak going 🔥" : "A little snack and a cuddle 🧡", cta: ["🍎 Feed " + p.name, function () { api.openFeed(); }] });
         else last.cta = ["Let's go! 🐾", null];
       }
       return out;
@@ -10586,7 +10653,7 @@ svg.ux-l { display: block; }
     function closeStory() {
       clearTimeout(timer); if (box) box.hidden = true; storyOn = false;
       document.documentElement.style.overflow = "";
-      var p = api.pet(); if (p) lastStreak[p.id] = p.streak;
+      var p = api.pet(); if (p) lastStreak[p.id] = api.myStreak(p);
       $("g-petbtn").classList.remove("ux-hasstory");
       api.render();
     }
@@ -10622,7 +10689,7 @@ svg.ux-l { display: block; }
         var last = +(store(seenKey()) || 0);
         if (last && Date.now() - last > AWAY_MS) pendingAway = Date.now() - last;
         markSeen();
-        lastStreak[p.id] = p.streak;
+        lastStreak[p.id] = api.myStreak(p);
         if (cameHome(p) && !pendingAway) pendingAway = Math.max(4 * 86400000, last ? Date.now() - last : 0);
       }
       maybeAsk();
@@ -10681,7 +10748,8 @@ svg.ux-l { display: block; }
       var e = api.world && api.world.extras(p);
       if (api.world && api.world.away(p)) return ["trip", "🎒 " + p.name + " is exploring" + (e && e.trip && e.trip.place && api.world.places[e.trip.place] ? " the " + api.world.places[e.trip.place].name : "")];
       if (e && e.trip && e.trip.back && !e.trip.opened) return ["post", "📮 Postcard waiting!"];
-      if (api.fullToday(p)) return ["done", "✨ All fed · 🔥 " + p.streak];
+      if (api.fullToday(p)) return ["done", "💞 Fed together · " + p.streak];
+      if (api.iFed(p) && !who.length) return ["done", "✨ Fed · 🔥 " + api.myStreak(p)];
       if (api.iFed(p)) return ["wait", "✓ Waiting on " + names(wait)];
       if (fed.length) return ["turn", "👋 " + names(fed) + " fed · you next!"];
       return ["start", "🍎 First feed is yours"];
@@ -10768,7 +10836,7 @@ svg.ux-l { display: block; }
     // The phone keeps a saved copy of the app (sw.js), so after an update the first open can still be the old
     // version. Each build stamps the page and writes version.json with the same stamp; when they differ, a banner
     // offers the new version, and Update fetches it fresh (sw.js saves it) before reloading.
-    var APP_BUILD = "20261217014725";   // replaced by build_real.ps1
+    var APP_BUILD = "20261217022403";   // replaced by build_real.ps1
     function checkForUpdate() {
       if (APP_BUILD === "dev" || !navigator.onLine) return;
       fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
@@ -10916,6 +10984,9 @@ svg.ux-l { display: block; }
     function ownerName(p) { var o = (p.members || []).filter(function (m) { return m.role === "owner"; })[0]; return o ? (o.me ? "you" : o.name) : "the owner"; }
     // XP and the streak only count on days when 2 co-parents fed
     function fullToday(p) { return !!p && p.last_full === p.today; }
+    // (update_083) your own streak: the days in a row *you* fed. The together streak (p.streak) is a bonus for pairs.
+    function myStreak(p) { return !p ? 0 : p.my_streak != null ? p.my_streak : p.streak; }
+    function isPair(p) { return !!p && (p.members || []).length >= 2; }
 
     // minutes until the pet's day ends (midnight in the pet's time zone)
     function minutesLeftToday(p) {
@@ -11057,11 +11128,11 @@ svg.ux-l { display: block; }
       if (fullToday(p) && s.last_full !== p.today) {
         floatText("Day complete!");
         playOnce(p.level > s.level ? "LevelUp" : "Happy");
-        say(newly[0].name + " fed " + p.name + " too, so the day counts! " + (gained ? "+" + gained + " 🐾 for you, " : "") + "XP earned and the streak grows 🔥 " + p.streak);
+        say("💞 " + newly[0].name + " fed " + p.name + " too! Together bonus XP, and the together streak is " + p.streak);
         if (rankIndex(p.level) > rankIndex(s.level)) setTimeout(function () { rankUp(p); }, 1200);
       } else {
         playOnce("Happy");
-        say(newly[0].name + " fed " + p.name + " 🐾" + (iFed(p) ? "" : " Feed them too to earn XP and grow the streak."));
+        say(newly[0].name + " fed " + p.name + " 🐾" + (iFed(p) ? "" : " Feed them too for your streak and the together bonus 💞"));
       }
     }
 
@@ -11263,13 +11334,14 @@ svg.ux-l { display: block; }
     var calMonth = null;
     function openStreakInfo() {
       var p = pet(); if (!p) return;
-      $("g-sistreak").textContent = p.streak;
-      $("g-sititle").textContent = "day streak";
-      $("g-calstats").innerHTML = "🏆 Best <b>" + (p.best || 0) + "</b><br>❄️ <b>" + p.freezes + "</b> " + (p.freezes === 1 ? "freeze" : "freezes");
-      $("g-calhow").textContent = "The streak counts the days in a row that " + FEEDS_PER_DAY + " of you fed " + p.name +
-        ". Reach 7, 30, 100, 365 and 730 days for bonus paws (from 50 up to 2,000).";
-      $("g-sifreeze").textContent = "❄️ You have " + p.freezes + (p.freezes === 1 ? " freeze" : " freezes") + " (up to 2). " +
-        "A freeze saves the streak if a day is missed. You earn one for every 7 days of streak.";
+      $("g-sistreak").textContent = myStreak(p);
+      $("g-sititle").textContent = "day streak · yours";
+      $("g-calstats").innerHTML = "🏆 Best <b>" + (p.my_best != null ? p.my_best : p.best || 0) + "</b>" +
+        (isPair(p) ? "<br>💞 <b>" + p.streak + "</b> together · best " + (p.best || 0) + "<br>❄️ <b>" + p.freezes + "</b> " + (p.freezes === 1 ? "freeze" : "freezes") : "");
+      $("g-calhow").textContent = "Your streak counts the days in a row you fed " + p.name + ". Your feed always counts, whatever anyone else does. " +
+        "Hit 7, 30, 100 and 365 days for bonus paws." + (isPair(p) ? " 💞 Together: on days you both feed, " + p.name + " gets extra XP, and the together streak earns paws at 7, 30, 100, 365 and 730 days." : "");
+      $("g-sifreeze").textContent = isPair(p) ? "❄️ You have " + p.freezes + (p.freezes === 1 ? " freeze" : " freezes") + " (up to 2). " +
+        "A freeze saves the together streak if a day is missed. You earn one for every 7 days of it." : "💞 Invite someone to raise " + p.name + " with you for the together streak and bonus XP.";
       calMonth = null;
       $("g-streakinfo").hidden = false;
       drawCal();
@@ -11328,7 +11400,7 @@ svg.ux-l { display: block; }
       if (r.already) { say("You already fed " + p.name + " today. Come back tomorrow!"); return; }
       await foodPackReady(2500);
       react(!!r.levelled);
-      if (ux) ux.feedFx(r.counted ? r.gain : 0);
+      if (ux) ux.feedFx(r.gain || 0);
       // no message box after feeding (it covered the screen): the pet's happy reaction, a little ⭐ or 🤔 for the
       // craving (just for fun, no reward), and the XP floating up say it. Only the rare moments get a message.
       if (craveOpen && dish === crave) { cravDone[p.id] = true; thinkPop("⭐"); }
@@ -11338,7 +11410,8 @@ svg.ux-l { display: block; }
         var news = unlocksBetween(oldMax, r.level);
         if (news.length) say("Level " + r.level + "! Unlocked: " + news.join(", ") + " 🎀");
         else if (r.levelled) say("Level up! " + p.name + " is now level " + r.level + ".");
-        else if (r.streak % 7 === 0) say(r.streak + " days in a row! You earned a freeze ❄️");
+        else if (r.together) say("💞 Fed together! +" + r.together_xp + " bonus XP · together streak " + r.streak + (r.streak % 7 === 0 ? ". You earned a freeze ❄️" : ""));
+        else if ([7, 30, 100, 365].indexOf(r.my_streak) >= 0) say("🔥 " + r.my_streak + " days in a row for you! Bonus paws 🐾");
         if (r.ranked_up) { var lv = r.level; setTimeout(function () { rankUp({ name: p.name, level: lv }); }, 2600); }
       } else floatText("😋 Fed!");
       await loadAll();
@@ -11367,7 +11440,7 @@ svg.ux-l { display: block; }
       rpc("record_play", { p_id: p.id }).then(function (r) {
         if (!r || !r.ok || r.already) return;
         if (r.paid) { floatText("+3 XP 🎾"); say("🎾 Playtime bonus! +3 XP for playing with " + p.name + "."); loadAll(); if (r.ranked_up) rankUp({ name: p.name, level: r.level }); }
-        else say("🎾 Playtime bonus saved! +3 XP once " + FEEDS_PER_DAY + " of you have fed " + p.name + " today.");
+        else say("🎾 Playtime bonus saved! +3 XP when " + p.name + " is fed today.");
       }).catch(function () {});
     }
     function unlocksBetween(oldMax, level) {
@@ -15082,8 +15155,8 @@ svg.ux-l { display: block; }
     // ---------- The first-time tour: a spotlight moves over the screen, one thing at a time ----------
     var TOUR_HOME = [
       [null, "Welcome to your pet! 🐾", "Here's a quick look around. Tap your pet any time to play with it."],
-      ["#g-feed", "Feed your pet", "Tap here once a day. When " + FEEDS_PER_DAY + " of you feed it, it gains XP and your streak grows."],
-      ["#g-stats", "Your streak", "🔥 is how many days in a row you've kept going. ❄️ freezes protect your streak if you miss a day."],
+      ["#g-feed", "Feed your pet", "Tap here once a day. Your feed always counts: your pet gains XP and your streak grows. Feed on the same day as your co-parent for a together bonus 💞"],
+      ["#g-stats", "Your streak", "🔥 is how many days in a row you've fed. 💞 counts the days you and your co-parent both fed."],
       ["#g-bigbadge", "Level and rank", "Your pet levels up and earns ranks. Tap the badge to see them all."],
       ["#g-next", "What to do now", "This card tells you what's next and shows your co-parents: tap a picture to chat. After a few seconds it folds into a small round icon: tap it to open it again."],
       ["#g-dailybtn", "Daily", "A free gift every day, and three quests that give your pet XP."],
@@ -15146,12 +15219,12 @@ svg.ux-l { display: block; }
     var WELCOME = {
       soc: ["Hi, welcome to Pet Streak! I'm Pip, the helper bot 🐼",
             "Here you raise a red panda and keep its streak going 🔥 by feeding it every day. Feeding, levelling up and new ranks earn paws 🐾 for pets and outfits.",
-            "The heart of it is co-parenting: invite a friend or family member to share your pet. When " + FEEDS_PER_DAY + " of you feed it in a day, it gains XP and grows, and you both earn more paws.",
+            "Raise your pet with someone you love: invite a partner, friend or family member. Every feed counts, and on days you both feed, your pet gets a together bonus 💞",
             "This is where you chat with friends. Tap ➕ Add to share your friend code. Be kind, and never share your address or phone number 💛",
             "Parents: turn on 🛡️ Safe mode in the menu (☰), and only friends' messages will show in rooms and games."],
       play: ["Welcome to the Playground! I'm Pip, the helper bot 🐼",
              "Play solo against a bot, or tap the green players-online button to play with others. Your first 3 solo games of Bamboo catch and Memory match each day earn paws.",
-             "Don't forget the main game: feed your pet every day with your co-parent. When " + FEEDS_PER_DAY + " of you feed it, it grows and you both earn more paws to spend.",
+             "Don't forget the main game: feed your pet every day. On days you and your co-parent both feed, it gets a together bonus 💞",
              "Other players only see your pet, never your name. Have fun! 🎮"]
     };
     function botWelcome(where, el) {
@@ -15220,7 +15293,7 @@ svg.ux-l { display: block; }
       var p = pet();
       if (p) {
         var crew = (p.members || []), fedN = crew.filter(function (m) { return m.fed_today; }).length;
-        html += '<div class="ux-crew"><div class="hd"><b>' + esc(p.name) + "'s crew</b><small>" + fedN + "/" + crew.length + " fed today · 🔥 " + p.streak + "</small></div><div class=\"row\">" +
+        html += '<div class="ux-crew"><div class="hd"><b>' + esc(p.name) + "'s crew</b><small>" + fedN + "/" + crew.length + " fed today · 💞 " + p.streak + "</small></div><div class=\"row\">" +
           crew.map(function (m) {
             return '<span class="m' + (m.fed_today ? " fed" : "") + '"><span class="av">' + esc((m.me ? "You" : m.name || "?").slice(0, 1).toUpperCase()) + "</span><small>" + esc(m.me ? "You" : m.name) + "</small><em>" + (m.fed_today ? "✓ fed" : "not yet") + "</em></span>";
           }).join("") + "</div></div>";
@@ -16424,6 +16497,109 @@ svg.ux-l { display: block; }
       });
       $("g-questnote").textContent = daily && daily.bonus ? "🎉 All done today! New quests tomorrow." : questNote(p);
     }
+    // ---------- (update_083) Together: the question of the day and notes the pet carries ----------
+    var tgCol = "#e0663a", tgStrokes = [], tgDrawing = null;
+    function openTogether() {
+      var p = pet(); if (!p) return;
+      $("g-together").hidden = false; $("g-tgpad").hidden = true; $("g-together").classList.remove("drawing");
+      $("g-tgnoteshead").textContent = "Notes · " + p.name + " carries them";
+      drawTogether();
+    }
+    async function drawTogether() {
+      var p = pet(); if (!p) return;
+      var q, list;
+      try { var both = await Promise.all([rpc("question_today", { p_id: p.id }), rpc("note_list", { p_id: p.id })]); q = both[0]; list = both[1]; }
+      catch (e) { say(e.message); return; }
+      drawQuestion(q); drawNotes(list || []);
+    }
+    function drawQuestion(q) {
+      $("g-tgqtext").textContent = q.q || "";
+      var box = $("g-tganswers"), html = "";
+      if (q.mine) {
+        html += '<div class="tg-a me"><b>You</b><span>' + esc(q.mine) + "</span></div>";
+        (q.others || []).forEach(function (o) { html += o.answered ? '<div class="tg-a"><b>' + esc(o.name) + "</b><span>" + esc(o.answer) + "</span></div>" : '<div class="tg-a wait"><b>' + esc(o.name) + "</b><span>hasn't answered yet</span></div>"; });
+      } else {
+        (q.others || []).forEach(function (o) { html += '<div class="tg-a ' + (o.answered ? "locked" : "wait") + '"><b>' + esc(o.name) + "</b><span>" + (o.answered ? "🔒 answered · answer to see it" : "hasn't answered yet") + "</span></div>"; });
+      }
+      box.innerHTML = html;
+      $("g-tgqform").hidden = !!q.mine;
+      var y = q.yesterday, yl = $("g-tgyest");
+      yl.hidden = !(y && y.answers && y.answers.length > 1);
+      if (!yl.hidden) yl.innerHTML = "<b>Yesterday:</b> " + esc(y.q) + "<br>" + y.answers.map(function (a) { return "<i>" + esc(a.mine ? "You" : a.name) + ":</i> " + esc(a.answer); }).join(" · ");
+    }
+    function doodleSVG(d) {
+      var paths = (d || []).map(function (s) {
+        if (!Array.isArray(s)) return "";
+        var col = typeof s[0] === "string" ? s[0] : "#3b2a20", pts = s.filter(function (x) { return Array.isArray(x); });
+        if (!pts.length) return "";
+        return '<path d="M' + pts.map(function (x) { return (+x[0] || 0) + " " + (+x[1] || 0); }).join(" L") + '" stroke="' + (/^#[0-9a-f]{6}$/i.test(col) ? col : "#3b2a20") + '"/>';
+      }).join("");
+      return '<svg viewBox="0 0 256 256" class="tg-doodle" aria-label="A doodle"><g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' + paths + "</g></svg>";
+    }
+    function drawNotes(list) {
+      var box = $("g-tgthread");
+      if (!list.length) { box.innerHTML = '<p class="tg-empty">No notes yet. Leave the first one: ' + esc(pet().name) + " will carry it 💌</p>"; return; }
+      box.innerHTML = list.map(function (n) {
+        var when = new Date(n.at), t = when.toLocaleDateString([], { weekday: "short" }) + " " + when.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+        return '<div class="tg-n' + (n.mine ? " me" : "") + (n.new ? " new" : "") + '" data-id="' + n.id + '"><small>' + esc(n.mine ? "You" : n.from) + " · " + esc(t) + "</small>" +
+          (n.body ? "<p>" + esc(n.body) + "</p>" : "") + (n.doodle ? doodleSVG(n.doodle) : "") +
+          '<button type="button" class="tg-more" aria-label="' + (n.mine ? "Delete" : "Report") + '">' + (n.mine ? "🗑" : "⚑") + "</button></div>";
+      }).join("");
+      box.querySelectorAll(".tg-more").forEach(function (b) {
+        b.onclick = async function () {
+          var el = b.closest(".tg-n"), id = +el.dataset.id, mine = el.classList.contains("me");
+          if (!confirm(mine ? "Delete this note?" : "Report this note to the Pet Streak team?")) return;
+          try { await rpc(mine ? "note_delete" : "note_report", { p_note: id }); } catch (e) { say(e.message); return; }
+          if (mine) el.remove(); else say("Thanks. We'll take a look 💛");
+        };
+      });
+      box.scrollTop = box.scrollHeight;
+    }
+    async function sendNote(body, doodle) {
+      var p = pet(); if (!p) return false;
+      try { await rpc("note_send", { p_id: p.id, p_body: body || null, p_doodle: doodle || null }); } catch (e) { say(e.message); return false; }
+      sfx("happy"); if (ux) ux.petTap(innerWidth / 2, innerHeight * 0.4);
+      try { drawNotes(await rpc("note_list", { p_id: p.id })); } catch (e) {}
+      return true;
+    }
+    $("g-togetherbtn").addEventListener("click", openTogether);
+    $("g-togetherclose").addEventListener("click", function () { $("g-together").hidden = true; loadAll(); });
+    $("g-tgcompose").addEventListener("submit", async function (e) {
+      e.preventDefault(); var i = $("g-tginput"), t = i.value.trim(); if (!t) return;
+      if (await sendNote(t)) i.value = "";
+    });
+    $("g-tgqform").addEventListener("submit", async function (e) {
+      e.preventDefault(); var p = pet(), i = $("g-tgqinput"), t = i.value.trim(); if (!p || !t) return;
+      var q; try { q = await rpc("question_answer", { p_id: p.id, p_answer: t }); } catch (er) { say(er.message); return; }
+      i.value = ""; drawQuestion(q); sfx("happy");
+    });
+    // the doodle pad: strokes in a 256 x 256 grid, sent as [[colour, [x, y], ...], ...]
+    (function () {
+      var cv = $("g-tgcanvas"), cx = cv.getContext("2d"), COLS = ["#3b2a20", "#e0663a", "#e0457b", "#3a8fd8", "#3f9d5a"];
+      $("g-tgcols").innerHTML = COLS.map(function (c) { return '<button type="button" style="background:' + c + '" data-c="' + c + '" aria-label="Colour"></button>'; }).join("");
+      $("g-tgcols").querySelectorAll("button").forEach(function (b) { b.onclick = function () { tgCol = b.dataset.c; $("g-tgcols").querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); }); }; });
+      $("g-tgcols").firstChild.classList.add("on"); tgCol = COLS[0];
+      function redraw() {
+        cx.clearRect(0, 0, 512, 512); cx.lineWidth = 10; cx.lineCap = cx.lineJoin = "round";
+        tgStrokes.forEach(function (s) { cx.strokeStyle = s[0]; cx.beginPath(); s.slice(1).forEach(function (p, i) { cx[i ? "lineTo" : "moveTo"](p[0] * 2, p[1] * 2); }); if (s.length === 2) cx.lineTo(s[1][0] * 2 + 0.1, s[1][1] * 2); cx.stroke(); });
+      }
+      function at(e) { var r = cv.getBoundingClientRect(); return [Math.max(0, Math.min(255, Math.round((e.clientX - r.left) / r.width * 256))), Math.max(0, Math.min(255, Math.round((e.clientY - r.top) / r.height * 256)))]; }
+      cv.addEventListener("pointerdown", function (e) { e.preventDefault(); cv.setPointerCapture(e.pointerId); if (tgStrokes.length >= 60) return; tgDrawing = [tgCol, at(e)]; tgStrokes.push(tgDrawing); redraw(); });
+      cv.addEventListener("pointermove", function (e) {
+        if (!tgDrawing) return; var p = at(e), last = tgDrawing[tgDrawing.length - 1];
+        if (Math.abs(p[0] - last[0]) + Math.abs(p[1] - last[1]) < 3 || tgDrawing.length > 300) return;
+        tgDrawing.push(p); redraw();
+      });
+      ["pointerup", "pointercancel"].forEach(function (k) { cv.addEventListener(k, function () { tgDrawing = null; }); });
+      function pad(on) { $("g-tgpad").hidden = !on; $("g-together").classList.toggle("drawing", on); }
+      $("g-tgdraw").onclick = function () { tgStrokes = []; redraw(); pad(true); };
+      $("g-tgundo").onclick = function () { tgStrokes.pop(); redraw(); };
+      $("g-tgpadclose").onclick = function () { pad(false); };
+      $("g-tgpadsend").onclick = async function () {
+        if (!tgStrokes.length) { say("Draw something first ✏️"); return; }
+        if (await sendNote(null, tgStrokes)) { tgStrokes = []; pad(false); }
+      };
+    })();
     function openDaily() { $("g-daily").hidden = false; drawDaily(); dailyCheck(); }
     // a quest's "Go" button: straight to where it's done
     function questGo(key) {
@@ -16626,7 +16802,11 @@ svg.ux-l { display: block; }
         else if (fedBy) set("👋", fedBy.name + " fed " + p.name, "Your turn! " + leftTxt, "", null);
         else if (missesYou(p)) set("🥺", p.name + " misses you", leftTxt, "", null);
         else set("🍎", "Time to feed " + p.name, leftTxt, "", null);
-      } else if (daily && daily.advent && daily.advent.open_today) set("🎄", "Today's advent door is ready", "Door " + daily.advent.door + " of 24" + (daily.advent.door === 24 ? ": a special gift!" : ""), "Open", openDaily);
+      } else if (p.notes_unread > 0) {
+        var nf = others(p).map(function (o) { return o.name; })[0] || "your co-parent";
+        set("💌", p.name + " has " + (p.notes_unread === 1 ? "a note" : p.notes_unread + " notes") + " for you", "From " + nf, "Read", openTogether);
+      } else if (isPair(p) && p.question_done === false) set("❓", "Today's question", "Answer it, then see what " + (others(p)[0] || { name: "they" }).name + " said", "Answer", openTogether);
+      else if (daily && daily.advent && daily.advent.open_today) set("🎄", "Today's advent door is ready", "Door " + daily.advent.door + " of 24" + (daily.advent.door === 24 ? ": a special gift!" : ""), "Open", openDaily);
       else if (daily && !daily.gift) set("🎁", "Your daily gift is ready", "Paws, or a streak freeze if you're lucky", "Open", openDaily);
       else if (seekAsks.length && isOwner(p)) set("🐾", seekAsks.length === 1 ? "Someone wants to co-parent" : seekAsks.length + " want to co-parent", "See who's asking to help with " + p.name, "See", openSeek);
       else if (claimable) {
@@ -16634,7 +16814,7 @@ svg.ux-l { display: block; }
         var dq = (daily.quests || []).filter(function (q) { return q.done >= q.target && !q.claimed; })[0], qt = dq && QUEST_TEXT[dq.key];
         set(qt ? qt[0] : "⭐", claimable === 1 ? "Quest done: " + (qt ? qt[1](p) : "a daily quest") : claimable + " quests are done!", "Claim " + RULES.quest_xp + " XP for " + p.name, "Claim", openDaily);
       }
-      else if (!who.length && isOwner(p)) set("👥", "Get a co-parent", "XP and the streak count when " + FEEDS_PER_DAY + " of you feed", "Get one", safeOn() ? invite : coparentChoice);
+      else if (!who.length && isOwner(p)) set("💞", "Raise " + p.name + " with someone", "Leave each other notes and earn a together bonus", "Invite", safeOn() ? invite : coparentChoice);
       else if (notYet && !fullToday(p)) set("⏳", "Waiting for " + notYet.name, "The day counts once you've both fed. " + leftTxt, notYet.nudged ? "" : "Remind", function () { nudge(p, notYet, $("g-nextbtn")); });
       else if (wn) set.apply(null, wn);
       else if (questsLeft) set("🎯", questsLeft === 1 ? "1 quest left today" : questsLeft + " quests left today", "Each one gives " + p.name + " " + RULES.quest_xp + " XP", "See", openDaily);
@@ -16821,7 +17001,7 @@ svg.ux-l { display: block; }
       var code;
       try { code = await rpc("create_invite", { p_id: p.id }); } catch (e) { say(e.message); return; }
       var url = location.origin + location.pathname + "?join=" + code;
-      var text = "Help me raise " + p.name + " on Pet Streak! We both feed them every day to keep the streak.";
+      var text = "Raise " + p.name + " with me on Pet Streak 💞 We each feed them, leave each other notes, and get a together bonus on days we both show up.";
       if (navigator.share) {
         try { await navigator.share({ title: "Co-parent " + p.name, text: text, url: url }); return; } catch (e) { if (e && e.name === "AbortError") return; }
       }
@@ -16974,12 +17154,16 @@ svg.ux-l { display: block; }
     async function buyPet(s) {
       var name = await askName("Name your " + s.name.toLowerCase(), "It costs " + s.price + " paws.", "Mochi", "Buy for 🐾 " + s.price);
       if (!name) return;
+      var firstPet = !pets.length;
       try { var id = await rpc("buy_pet", { p_variant: s.id, p_name: name, p_tz: tz() }); } catch (e) { say(e.message); return; }
       sfx("buy");
       localStorage.setItem(PET_KEY, id); cur = -1;
       pvItem = null; $("g-petprev").hidden = true;
       $("g-store").hidden = true; await loadAll();
-      celebrate({ pic: pic(s), title: "Meet " + name + "! 🎉", text: "Your new " + s.name.toLowerCase() + " is home. Invite a co-parent: XP and the streak count when " + FEEDS_PER_DAY + " of you feed.",
+      // (update_083) invite first: the first pet asks who you're raising it with
+      if (firstPet && !safeOn()) celebrate({ pic: pic(s), title: "Meet " + name + "! 🎉", text: "Who are you raising " + name + " with? 💞 Invite someone you love: you'll leave each other notes, and " + name + " gets a together bonus on days you both feed.",
+        ok: "💞 Invite someone", go: function () { invite(); }, alt: "Start on my own for now", altGo: function () { wake(); try { playOnce("Happy"); } catch (e) {} } });
+      else celebrate({ pic: pic(s), title: "Meet " + name + "! 🎉", text: "Your new " + s.name.toLowerCase() + " is home. Every feed counts, and you can invite someone to raise them with you 💞",
         ok: "Say hi 👋", go: function () { wake(); try { playOnce("Happy"); } catch (e) {} } });
     }
     // A closer look before buying: the store steps aside and the pet on screen turns that colour. ‹ › flip
@@ -17569,14 +17753,18 @@ svg.ux-l { display: block; }
       var need = xpNeed(p.level);
       $("g-xpbar").style.width = Math.min(100, p.xp / need * 100) + "%";
       $("g-xptext").textContent = rankOf(p.level).name + " · " + p.xp + "/" + need + " XP";
-      $("g-streak").textContent = p.streak;
-      $("g-freezes").textContent = p.freezes;
-      $("g-frzlbl").textContent = p.freezes === 1 ? "freeze" : "freezes";
+      $("g-streak").textContent = myStreak(p);
+      if (isPair(p)) { $("g-s2ic").textContent = "💞"; $("g-freezes").textContent = p.streak; $("g-frzlbl").textContent = "together"; }
+      else { $("g-s2ic").textContent = "🏆"; $("g-freezes").textContent = p.my_best != null ? p.my_best : p.best; $("g-frzlbl").textContent = "best"; }
+      $("g-stat2").classList.toggle("together", isPair(p));
+      $("g-togetherbtn").hidden = !isPair(p);
+      var tgN = (p.notes_unread || 0) + (p.question_done === false ? 1 : 0);
+      $("g-togetherdot").hidden = !tgN; $("g-togetherdot").textContent = tgN;
       // fed (1 feed) keeps it healthy; the 2nd co-parent's feed earns XP and grows the streak
       // on their own, XP can never count: say what to do about it instead of "1/2"
       var alone = (p.members || []).length < FEEDS_PER_DAY;
       $("g-mood").textContent = m === "fed"
-        ? (fullToday(p) ? "😊 Fed today · XP earned ✓" : alone ? "😊 Fed · invite a co-parent to earn XP" : "😊 Fed · 1/" + FEEDS_PER_DAY + " for XP & streak")
+        ? (fullToday(p) ? "😊 Fed together today 💞" : iFed(p) ? (alone ? "😊 Fed today ✓" : "😊 Fed ✓ · together bonus when " + others(p).map(function (o) { return o.name; }).join(" or ") + " feeds") : "😊 Fed by " + others(p).filter(function (o) { return o.fed_today; }).map(function (o) { return o.name; }).join(" and ") + " · your turn for your streak")
         : { happy: "😊 Happy — waiting for food", missing: "💛 Missed you", sleepy: "💤 Sleepy, missed you", away: "🏡 On the way home" }[m];
       if (missesYou(p)) $("g-mood").textContent = m === "fed" ? "🥺 Fed by your co-parent · waiting for you" : "🥺 " + p.name + " misses you";
       var dirt = dirtOf(p);
@@ -18288,7 +18476,7 @@ svg.ux-l { display: block; }
       openFeed: function () { $("g-feed").click(); }, homeClear: function () { return world ? !!me && !!pet() && !$("g-top").hidden : false; },
       snap: function (size) { var p = pet(); return snapPet(!!(p && p.hat), size); },
       myName: function () { var n = profile && profile.display_name; return n && n !== "Player" && n.indexOf("@") < 0 ? n.split(" ")[0] : ""; }
-    });
+    , myStreak: myStreak, isPair: isPair, openTogether: function () { openTogether(); }});
     if (/mock\.html/.test(location.pathname)) window.__uxObj = ux;   // (the test copy drives the stories and the streak moment)
 
     // ---------- Buttons ----------
@@ -19036,6 +19224,12 @@ svg.ux-l { display: block; }
       if (code) {
         localStorage.setItem(JOIN_KEY, code);
         $("g-signintext").textContent = "A friend invited you to co-parent their red panda. Sign in with your email to join.";
+        // (update_083) who's inviting and which pet, before signing in
+        sb.rpc("invite_preview", { p_code: code }).then(function (r) {
+          var v = r && r.data; if (!v) return;
+          $("g-signintext").textContent = v.inviter + " invited you to raise " + v.name + " together 💞 Sign in with your email to join them.";
+          var h = document.querySelector("#g-signin h2"); if (h) h.innerHTML = '<img class="tg-invpic" alt="" src="' + esc(petPic(v.variant)) + '"><br>' + esc(v.name) + " is waiting for you";
+        }).catch(function () {});
       }
       if (gift) {
         localStorage.setItem(GIFT_KEY, gift);
