@@ -4481,6 +4481,103 @@ svg.ux-l { display: block; }
 .ln-points i { font-style: normal; font-size: 1.3rem; text-align: center; }
 .ln-start { margin: 6px 0 8px; font-size: .85rem; color: #6b5446; }
 @media (max-height: 800px) { .ln-card .tg-invpic { width: 70px; height: 70px; } .ln-card h2 { font-size: 1.35rem; margin-bottom: 4px; } .ln-card #g-signintext { font-size: .88rem; margin: 0; } .ln-points { gap: 5px; margin: 8px 0 4px; } .ln-points li { font-size: .8rem; line-height: 1.3; } .ln-start { margin: 4px 0 6px; font-size: .78rem; } }
+
+/* =================================================================================================
+   UI pass (Dec 2026): one main thing on home, calmer badges, quicker and smoother motion,
+   the live pet on the landing page. Research: Hick's law, 200-300 ms motion, origin-aware menus,
+   skeletons, optimistic UI, button-to-progress, labels above inputs, explain disabled buttons.
+   ================================================================================================= */
+:root { --ease-out: cubic-bezier(.2, .8, .2, 1); --snap: cubic-bezier(.3, 1.35, .5, 1); }
+
+/* ---------- home: one main button, everything else behind ••• ---------- */
+.pg-bottom #g-feed { flex: 1 1 auto; transition: background .3s var(--ease-out), color .3s, box-shadow .3s, transform .12s; }
+.pg-bottom #g-feed.is-soft { background: linear-gradient(180deg, #fff, #fff3ea); color: var(--brand-dark); box-shadow: 0 4px 0 rgba(184,70,31,.22), 0 8px 18px rgba(224,102,58,.18), inset 0 0 0 1.5px rgba(224,102,58,.35); }
+.pg-bottom #g-feed.is-done { background: rgba(255,250,244,.92); color: var(--ink-2); box-shadow: 0 3px 0 rgba(122,100,88,.18), inset 0 0 0 1px rgba(122,100,88,.14); }
+.pg-bottom #g-feed.nudge { animation: ux-nudgex .42s var(--ease-out); }
+@keyframes ux-nudgex { 20% { transform: translateX(-5px); } 45% { transform: translateX(4px); } 70% { transform: translateX(-2px); } }
+.pg-bottom > #g-wardrobe, .pg-bottom > #g-trickbtn, .pg-bottom > #g-sharebtn { display: none; }
+.pg-bottom.more-open > #g-wardrobe, .pg-bottom.more-open > #g-trickbtn, .pg-bottom.more-open > #g-sharebtn {
+  display: flex; position: absolute; right: 0; width: 168px !important; height: 52px; padding: 0 16px !important; gap: 10px;
+  align-items: center; justify-content: flex-start; flex-direction: row; font-size: 1rem; text-align: left;
+  transform-origin: 85% 100%; animation: ux-morein .26s var(--snap) both;
+}
+.pg-bottom.more-open > #g-sharebtn { bottom: calc(100% + 10px); animation-delay: 0s; }
+.pg-bottom.more-open > #g-trickbtn { bottom: calc(100% + 70px); animation-delay: .03s; }
+.pg-bottom.more-open > #g-wardrobe { bottom: calc(100% + 130px); animation-delay: .06s; }
+.pg-bottom.more-open > #g-wardrobe .pg-lbl { display: inline !important; }
+.pg-bottom.more-open > .pg-capbtn { display: flex !important; }
+.pg-bottom.more-open > .pg-capbtn .pg-cap { position: static; order: 2; font-size: 1rem; font-family: var(--display); font-weight: 600; color: inherit; opacity: 1; transform: none; }
+.pg-bottom.more-open > .pg-capbtn > i, .pg-bottom.more-open > .pg-capbtn > svg { order: 1; font-style: normal; }
+.pg-bottom.more-open > #g-trickbtn .pg-dotcount { position: static; margin-left: auto; order: 3; }
+@keyframes ux-morein { from { opacity: 0; transform: translateY(14px) scale(.6); } }
+.pg-morebtn { flex: none; width: 54px; padding: 0 !important; display: grid; place-items: center; position: relative; transition: transform .25s var(--snap); }
+.pg-morebtn i { display: flex; gap: 4px; }
+.pg-morebtn i b { width: 6px; height: 6px; border-radius: 50%; background: currentColor; transition: transform .25s var(--snap); }
+.pg-bottom.more-open .pg-morebtn { background: var(--ink) !important; color: #fff !important; }
+.pg-bottom.more-open .pg-morebtn i b:nth-child(1) { transform: translateX(-2px); }
+.pg-bottom.more-open .pg-morebtn i b:nth-child(3) { transform: translateX(2px); }
+.pg-morebtn .pg-dotcount { position: absolute; top: 6px; right: 6px; }
+
+/* ---------- calmer badges: red only for a note from your co-parent ---------- */
+#g-dailydot, #g-menudot, .pg-dotcount.quiet {
+  font-size: 0 !important; width: 10px !important; height: 10px !important; min-width: 0 !important; padding: 0 !important;
+  border-radius: 50% !important; background: var(--gold-2) !important; box-shadow: 0 0 0 2px #fffaf4 !important; top: 4px !important; right: 4px !important;
+}
+
+/* ---------- motion: quicker sheets that ease out, a dimmed backdrop, the tray grows from the Feed button ---------- */
+.pg-sheet { animation: ux-sheetin2 .34s var(--ease-out) !important; }
+@keyframes ux-sheetin2 { from { transform: translateY(26%); opacity: 0; } }
+.pg-tray { transform-origin: 25% 100%; animation: ux-trayin .26s var(--snap) !important; }
+@keyframes ux-trayin { from { transform: translateY(12px) scale(.88); opacity: 0; } }
+.ux-scrim { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: rgba(43,29,22,.22); opacity: 0; transition: opacity .28s var(--ease-out); }
+.ux-scrim.on { opacity: 1; }
+.ux-closing { z-index: 5; }
+.ux-tabblob { width: auto; }
+.pg-btn, .pg-feed, .pg-wardrobe, .pg-chip, .pg-tab, .pg-x { transition-timing-function: var(--ease-out); }
+
+/* skeleton rows instead of "Loading…" */
+.pg-logempty.sk { display: grid !important; gap: 10px; padding: 6px 0 !important; background: none !important; box-shadow: none !important; list-style: none; }
+.pg-logempty.sk i { display: block; height: 46px; border-radius: 16px; background: linear-gradient(90deg, rgba(122,100,88,.07) 30%, rgba(122,100,88,.15) 50%, rgba(122,100,88,.07) 70%); background-size: 300% 100%; animation: ux-sk 1.3s ease-in-out infinite; }
+.pg-logempty.sk i:nth-child(2) { width: 82%; } .pg-logempty.sk i:nth-child(3) { width: 64%; }
+@keyframes ux-sk { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* the button becomes the progress bar, then shows a tick */
+button.busy { position: relative; overflow: hidden; color: transparent !important; pointer-events: none; }
+button.busy::after { content: ""; position: absolute; left: 12%; right: 12%; top: 50%; height: 5px; margin-top: -2.5px; border-radius: 9px; background: rgba(255,255,255,.35); }
+button.busy::before { content: ""; position: absolute; left: 12%; top: 50%; height: 5px; margin-top: -2.5px; width: 76%; border-radius: 9px; background: #fff; z-index: 1; transform-origin: left; animation: ux-prog 1.4s var(--ease-out) both; }
+@keyframes ux-prog { from { transform: scaleX(.05); } to { transform: scaleX(.92); } }
+button.sent { animation: ux-sent .5s var(--snap); }
+@keyframes ux-sent { 40% { transform: scale(1.08); } }
+
+/* ---------- the landing page: the live pet up top, the card as a sheet below ---------- */
+#g-signin { place-items: end center; background: linear-gradient(180deg, transparent 40%, rgba(255,241,226,.55)); padding: 0; }
+#g-signin .pg-card.ln-card {
+  width: 100%; max-width: 480px; border-radius: 30px 30px 0 0 !important; margin: 0;
+  padding: 20px 22px calc(16px + env(safe-area-inset-bottom, 0px)) !important; animation: ux-sheetin2 .45s var(--ease-out) both;
+}
+#g-signin .tg-invpic { display: none; }
+#g-signin h2 { font-size: 1.5rem; }
+.ln-label { display: block; text-align: left; margin: 2px 2px 6px; font-size: .82rem; font-weight: 800; color: var(--ink-2); }
+#g-signin input[type=email] { text-align: left; border: 0; background: rgba(122,100,88,.08); border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(122,100,88,.12); transition: box-shadow .2s, background .2s; }
+#g-signin input:focus { outline: 0; background: #fff; box-shadow: inset 0 0 0 2px var(--brand), 0 0 0 5px rgba(224,102,58,.14); }
+/* the code step: just the code, quietly */
+.ln-card:has(#g-sent:not([hidden])) .ln-points, .ln-card:has(#g-sent:not([hidden])) .ln-start,
+.ln-card:has(#g-sent:not([hidden])) #g-signintext, .ln-card:has(#g-sent:not([hidden])) #g-getappsignin { display: none; }
+#g-signin input.pg-codein {
+  font-family: var(--display); font-size: 1.9rem; font-weight: 600; letter-spacing: .42em; text-indent: .42em; text-align: center;
+  border: 0; border-radius: 18px; background: rgba(122,100,88,.07); box-shadow: inset 0 0 0 1px rgba(122,100,88,.1); padding: 14px 8px;
+}
+#g-signin input.pg-codein:focus { background: #fff; box-shadow: inset 0 0 0 2px var(--brand), 0 0 24px rgba(255,150,90,.35); }
+#g-signin .pg-hint { color: var(--ink-2); }
+@media (max-height: 800px) {
+  #g-signin .pg-card.ln-card { padding-top: 16px !important; }
+  #g-signin h2 { font-size: 1.3rem; }
+  .ln-label { margin-bottom: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-bottom.more-open > *, .pg-tray, .pg-sheet, #g-signin .pg-card.ln-card, button.busy::before, .pg-logempty.sk i { animation: none !important; }
+}
+.pg-next.mini.act::after { background: var(--gold-2) !important; }   /* (UI) quiet: red is only for notes */
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <link rel="manifest" href="manifest.json">
@@ -4613,6 +4710,7 @@ svg.ux-l { display: block; }
       <button type="button" class="pg-wardrobe" id="g-wardrobe" aria-label="Dress up">🎀<span class="pg-lbl"> Dress up</span></button>
       <button type="button" class="pg-wardrobe pg-capbtn pg-trickbtn" id="g-trickbtn" aria-label="Tricks your pet has learned"><small class="pg-cap" aria-hidden="true">Tricks</small><i aria-hidden="true">🎪</i><span class="pg-dotcount" id="g-trickdot" hidden>1</span></button>
       <button type="button" class="pg-wardrobe pg-capbtn" id="g-sharebtn" aria-label="Capture and share your pet"><small class="pg-cap pg-capphoto" aria-hidden="true">Photo</small><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4A1.5 1.5 0 0 1 9.9 5h4.2a1.5 1.5 0 0 1 1.3.6L17 8h3a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 8z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
+      <button type="button" class="pg-wardrobe pg-morebtn" id="g-more" aria-label="More: dress up, tricks and photo" aria-expanded="false"><i aria-hidden="true"><b></b><b></b><b></b></i><span class="pg-dotcount quiet" id="g-moredot" hidden></span></button>
     </div>
 
     <!-- bath time: rub the pet with the sponge until the ring fills, then rinse -->
@@ -5725,7 +5823,7 @@ svg.ux-l { display: block; }
     <!-- full-screen cards -->
     <div class="pg pg-adopt" id="g-signin" hidden>
       <div class="pg-card ln-card">
-        <h2><img class="tg-invpic" alt="" src="icons/panda_classic.png"><br>Raise a red panda together</h2>
+        <h2>Raise a red panda together</h2>
         <p id="g-signintext">For couples, long-distance friends, siblings: anyone you'd like a little daily hello with.</p>
         <ul class="ln-points" id="g-lnpoints">
           <li><i>🍎</i><span>Each of you feeds it from your own phone. Every feed counts, and days you both show up earn a together bonus 💞</span></li>
@@ -5734,6 +5832,7 @@ svg.ux-l { display: block; }
         </ul>
         <p class="ln-start">Free. Sign in with your email and we'll send you a code.</p>
         <form id="g-signinform">
+          <label class="ln-label" for="g-email">Your email</label>
           <input id="g-email" type="email" placeholder="you@example.com" autocomplete="email" aria-label="Email" required>
           <button type="submit" class="pg-feed" id="g-sendlink">Send me a code</button>
         </form>
@@ -10428,10 +10527,44 @@ svg.ux-l { display: block; }
     // ---------- 3. the tab bar's highlight ----------
     var tabs = $("g-tabs"), blob = document.createElement("i");
     blob.className = "ux-tabblob"; blob.setAttribute("aria-hidden", "true"); tabs.insertBefore(blob, tabs.firstChild);
+    // (UI) the highlight glides: its front edge moves first and the back edge catches up
+    var blobAt = -1;
     function placeBlob() {
       var on = tabs.querySelector(".pg-tab.on"); if (!on || tabs.hidden) return;
-      blob.style.left = on.offsetLeft + "px"; blob.style.width = on.offsetWidth + "px";
+      var L = on.offsetLeft, R = tabs.clientWidth - L - on.offsetWidth;
+      if (blobAt < 0 || reduce) blob.style.transition = "none";
+      else if (L !== blobAt) {
+        var toRight = L > blobAt;
+        blob.style.transition = "left .42s var(--spring) " + (toRight ? ".08s" : "0s") + ", right .42s var(--spring) " + (toRight ? "0s" : ".08s");
+      }
+      blob.style.width = "auto"; blob.style.left = L + "px"; blob.style.right = R + "px"; blobAt = L;
     }
+
+    // ---------- (UI) sheets: a dimmed backdrop keeps the focus, and they slide back down when they close ----------
+    var scrim = document.createElement("div"); scrim.className = "ux-scrim"; scrim.setAttribute("aria-hidden", "true");
+    var stageRoot = document.querySelector(".stage") || document.body; stageRoot.appendChild(scrim);
+    var sheetRect = new WeakMap();
+    function openSheets() { return Array.prototype.filter.call(document.querySelectorAll(".pg-sheet, .pg-tray"), function (el) { return !el.hidden && el.getClientRects().length; }); }
+    function noteRects() { openSheets().forEach(function (el) { sheetRect.set(el, el.getBoundingClientRect()); }); }
+    document.addEventListener("pointerdown", noteRects, true);
+    document.addEventListener("keydown", noteRects, true);
+    function closeAnim(el) {
+      var r = sheetRect.get(el); if (reduce || !r || !r.height || !el.animate) return;
+      var c = el.cloneNode(true); c.removeAttribute("hidden"); c.setAttribute("aria-hidden", "true"); c.inert = true; c.classList.add("ux-closing");
+      Object.assign(c.style, { position: "fixed", left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", right: "auto", bottom: "auto", margin: "0", pointerEvents: "none", animation: "none" });
+      el.parentNode.insertBefore(c, el.nextSibling);
+      var tray = el.classList.contains("pg-tray");
+      var an = c.animate([{ transform: "none", opacity: 1 }, { transform: tray ? "translateY(10px) scale(.92)" : "translateY(30%)", opacity: 0 }], { duration: tray ? 180 : 240, easing: "cubic-bezier(.4, 0, .9, .6)" });
+      var gone = function () { if (c.parentNode) c.parentNode.removeChild(c); };
+      an.onfinish = gone; setTimeout(gone, 500);
+    }
+    new MutationObserver(function (list) {
+      list.forEach(function (m) {
+        var el = m.target; if (!el.classList || el.classList.contains("ux-closing") || !(el.classList.contains("pg-sheet") || el.classList.contains("pg-tray"))) return;
+        if (el.hidden) closeAnim(el); else requestAnimationFrame(function () { sheetRect.set(el, el.getBoundingClientRect()); });
+      });
+      scrim.classList.toggle("on", Array.prototype.some.call(document.querySelectorAll(".pg-sheet"), function (el) { return !el.hidden && el.getClientRects().length; }));
+    }).observe(stageRoot, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
     new MutationObserver(placeBlob).observe(tabs, { subtree: true, attributes: true, attributeFilter: ["class", "hidden"] });
     window.addEventListener("resize", placeBlob);
     setTimeout(placeBlob, 300);
@@ -10937,7 +11070,7 @@ svg.ux-l { display: block; }
     // The phone keeps a saved copy of the app (sw.js), so after an update the first open can still be the old
     // version. Each build stamps the page and writes version.json with the same stamp; when they differ, a banner
     // offers the new version, and Update fetches it fresh (sw.js saves it) before reloading.
-    var APP_BUILD = "20261217034822";   // replaced by build_real.ps1
+    var APP_BUILD = "20261217050021";   // replaced by build_real.ps1
     function checkForUpdate() {
       if (APP_BUILD === "dev" || !navigator.onLine) return;
       fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
@@ -11527,11 +11660,14 @@ svg.ux-l { display: block; }
       var dish = FOODS.filter(function (f) { return f.id === foodId; })[0];
       var oldMax = p.max_level, crave = favFood(p), craveOpen = !!crave && !cravDone[p.id];
       setFoodChoice(dish ? dish.id : null);
-      var r;
-      try { r = await rpc("feed_pet", { p_id: p.id, p_food: foodId }); } catch (e) { say(e.message); return; }
-      if (r.already) { say("You already fed " + p.name + " today. Come back tomorrow!"); return; }
+      // (UI) the pet starts eating straight away; the server's answer arrives while it chews
+      var r, call = rpc("feed_pet", { p_id: p.id, p_food: foodId });
+      call.catch(function () {});
       await foodPackReady(2500);
-      react(!!r.levelled);
+      wake(); var ate = playEat(); if (!ate) { hopStart = performance.now(); happyPulse(); } triggerBlink(performance.now());
+      try { r = await call; } catch (e) { say(e.message); return; }
+      if (r.already) { say("You already fed " + p.name + " today. Come back tomorrow!"); return; }
+      if (ate && r.levelled) playOnce("LevelUp");
       if (ux) ux.feedFx(r.gain || 0);
       // no message box after feeding (it covered the screen): the pet's happy reaction, a little ⭐ or 🤔 for the
       // craving (just for fun, no reward), and the XP floating up say it. Only the rare moments get a message.
@@ -11917,7 +12053,7 @@ svg.ux-l { display: block; }
     async function drawLeaderboard() {
       var key = scoreKey(lbGame), box = $("g-lblist");
       Array.prototype.forEach.call(document.querySelectorAll("#g-lbtabs [data-lb]"), function (b) { b.setAttribute("aria-selected", b.dataset.lb === lbTab ? "true" : "false"); });
-      box.innerHTML = '<li class="pg-logempty">Loading…</li>'; $("g-lbfoot").innerHTML = "";
+      box.innerHTML = SKEL; $("g-lbfoot").innerHTML = "";
       var d; try { d = await rpc("score_board", { p_game: key, p_range: lbTab === "week" ? "week" : "today", p_scope: lbTab === "friends" ? "friends" : "all", p_tz: tz() }); }
       catch (e) { box.innerHTML = '<li class="pg-logempty">' + esc(friendly(e.message)) + "</li>"; return; }
       if (scoreKey(lbGame) !== key) return;
@@ -12346,7 +12482,7 @@ svg.ux-l { display: block; }
         x.addEventListener("click", function () { weekTab = t[0]; drawWeek(); });
         $("g-weektabs").appendChild(x);
       });
-      box.innerHTML = '<li class="pg-logempty">Loading…</li>';
+      box.innerHTML = SKEL;
       try { b = await rpc("weekly_board", { p_game: tab || null }); }
       catch (e) { box.innerHTML = '<li class="pg-logempty">' + esc(/weekly_board/.test(e.message) ? "The ranking isn't switched on yet." : e.message) + "</li>"; return; }
       if (tab !== weekTab) return;
@@ -15290,6 +15426,11 @@ svg.ux-l { display: block; }
 
     // ---------- The first-time tour: a spotlight moves over the screen, one thing at a time ----------
     var TOUR_HOME = [
+      ["#g-feed", "One button a day", "Feed your pet once a day: your feed always counts. Afterwards, this same button helps you leave your co-parent a note 💌"],
+      ["#g-socialbtn", "Together", "Notes and doodles, a question a day, your memory book and games for two."],
+      ["#g-more", "Everything else", "Dress up, tricks and photos are in here. Friends and settings are in the ☰ menu. Tap your pet any time to play. Enjoy! 🎉"]
+    ];
+    var TOUR_HOME_OLD = [
       [null, "Welcome to your pet! 🐾", "Here's a quick look around. Tap your pet any time to play with it."],
       ["#g-feed", "Feed your pet", "Tap here once a day. Your feed always counts: your pet gains XP and your streak grows. Feed on the same day as your co-parent for a together bonus 💞"],
       ["#g-stats", "Your streak", "🔥 is how many days in a row you've fed. 💞 counts the days you and your co-parent both fed."],
@@ -15565,7 +15706,7 @@ svg.ux-l { display: block; }
           box.querySelector(".pg-rivalrow").appendChild(b);
         });
       }, function () { $("g-histrivals").hidden = true; });
-      var box = $("g-histlist"); box.innerHTML = '<li class="pg-logempty">Loading…</li>'; $("g-histsum").textContent = ""; $("g-histbests").innerHTML = ""; $("g-histchips").innerHTML = "";
+      var box = $("g-histlist"); box.innerHTML = SKEL; $("g-histsum").textContent = ""; $("g-histbests").innerHTML = ""; $("g-histchips").innerHTML = "";
       try { histAll = (await rpc("my_game_history")) || []; }
       catch (e) { box.innerHTML = '<li class="pg-logempty">' + esc(/my_game_history/.test(e.message) ? "Game history isn't switched on yet." : e.message) + "</li>"; return; }
       histStakes = [];
@@ -15596,7 +15737,7 @@ svg.ux-l { display: block; }
     }
     async function drawWeekHistoryOld() {
       var box = $("g-histweeks"), b;
-      box.innerHTML = '<li class="pg-logempty">Loading…</li>';
+      box.innerHTML = SKEL;
       try { b = await rpc("weekly_board", { p_game: null }); }
       catch (e) { box.innerHTML = '<li class="pg-logempty">' + esc(/weekly_board/.test(e.message) ? "The ranking isn't switched on yet." : e.message) + "</li>"; return; }
       box.innerHTML = '<li class="pg-weekinfo">🏆 This week\'s top 3 win <b>🐾 ' + WEEK_PRIZES.join("</b>, <b>🐾 ") + "</b><small>Wins against other players count (at least 3 to win a prize). Resets in " + esc(weekLeft(b.ends)) + ".</small></li>";
@@ -15687,7 +15828,7 @@ svg.ux-l { display: block; }
         $("g-chatquick").appendChild(b);
       });
       $("g-chat").hidden = false;
-      $("g-chatlist").innerHTML = '<li class="pg-logempty">Loading…</li>';
+      $("g-chatlist").innerHTML = SKEL;
       loadChat();
     }
     async function loadChat() {
@@ -16698,6 +16839,8 @@ svg.ux-l { display: block; }
       var p = pet(); if (!p) return false;
       try { await rpc("note_send", { p_id: p.id, p_body: body || null, p_doodle: doodle || null }); } catch (e) { say(e.message); return false; }
       sfx("happy"); if (ux) ux.petTap(innerWidth / 2, innerHeight * 0.4);
+      try { localStorage.setItem(NOTESENT_KEY + p.id, new Date().toDateString()); } catch (e) {}
+      render();
       try { drawNotes(await rpc("note_list", { p_id: p.id })); } catch (e) {}
       return true;
     }
@@ -16705,12 +16848,19 @@ svg.ux-l { display: block; }
     $("g-togetherclose").addEventListener("click", function () { $("g-together").hidden = true; loadAll(); });
     $("g-tgcompose").addEventListener("submit", async function (e) {
       e.preventDefault(); var i = $("g-tginput"), t = i.value.trim(); if (!t) return;
-      if (await sendNote(t)) i.value = "";
+      var b = this.querySelector("button[type=submit]"); btnBusy(b, true);
+      var ok = await sendNote(t); btnBusy(b, false, ok); if (ok) i.value = "";
     });
+    // (UI) the button becomes the progress bar while it works, then shows a tick
+    function btnBusy(b, on, ok) {
+      if (!b) return; b.classList.toggle("busy", !!on); b.disabled = !!on;
+      if (!on && ok) { b.classList.add("sent"); setTimeout(function () { b.classList.remove("sent"); }, 1000); }
+    }
     $("g-tgqform").addEventListener("submit", async function (e) {
       e.preventDefault(); var p = pet(), i = $("g-tgqinput"), t = i.value.trim(); if (!p || !t) return;
-      var q; try { q = await rpc("question_answer", { p_id: p.id, p_answer: t }); } catch (er) { say(er.message); return; }
-      i.value = ""; drawQuestion(q); sfx("happy");
+      var qb = this.querySelector("button"); btnBusy(qb, true);
+      var q; try { q = await rpc("question_answer", { p_id: p.id, p_answer: t }); } catch (er) { btnBusy(qb, false); say(er.message); return; }
+      btnBusy(qb, false, true); i.value = ""; drawQuestion(q); sfx("happy"); p.question_done = true; render();
     });
     // the doodle pad: strokes in a 256 x 256 grid, sent as [[colour, [x, y], ...], ...]
     (function () {
@@ -16817,6 +16967,16 @@ svg.ux-l { display: block; }
       $("g-tricks").hidden = false;
     }
     $("g-trickbtn").addEventListener("click", openTricks);
+    // (UI) Dress up, Tricks and Photo live behind one "•••" button, so home has one main thing to do
+    function setMore(open) {
+      $("g-bottom").classList.toggle("more-open", open); $("g-more").setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    $("g-more").addEventListener("click", function (e) { e.stopPropagation(); setMore(!$("g-bottom").classList.contains("more-open")); });
+    ["g-wardrobe", "g-trickbtn", "g-sharebtn"].forEach(function (id) { $(id).addEventListener("click", function () { setMore(false); }); });
+    document.addEventListener("pointerdown", function (e) {
+      if ($("g-bottom").classList.contains("more-open") && !(e.target.closest && e.target.closest("#g-bottom"))) setMore(false);
+    }, true);
+    new MutationObserver(function () { $("g-moredot").hidden = $("g-trickdot").hidden; }).observe($("g-trickdot"), { attributes: true, attributeFilter: ["hidden"] });
     // (Phase 5) each pair that's settled in is asked to bring one other pair; asked again a month after sharing
     var PAIRSHARE_KEY = "petstreak.pairshare";
     function pairShareDue(p) {
@@ -16853,7 +17013,7 @@ svg.ux-l { display: block; }
     async function openBook() {
       var p = pet(); if (!p) return;
       $("g-bookhead").textContent = "📖 " + p.name + "'s memory book";
-      $("g-booklist").innerHTML = '<li class="pg-logempty">Opening the book…</li>'; $("g-bookcover").innerHTML = "";
+      $("g-booklist").innerHTML = SKEL; $("g-bookcover").innerHTML = "";
       bookFromTogether = !$("g-together").hidden; $("g-together").hidden = true;
       $("g-book").hidden = false;
       var both;
@@ -16994,7 +17154,7 @@ svg.ux-l { display: block; }
         ]));
       });
       var box = $("g-seeklist"), list = [];
-      box.innerHTML = '<li class="pg-logempty">Loading…</li>';
+      box.innerHTML = SKEL;
       try { list = (await rpc("seek_list")) || []; }
       catch (e) { box.innerHTML = '<li class="pg-logempty">' + esc(friendly(e.message)) + "</li>"; return; }
       box.innerHTML = list.length ? "" : '<li class="pg-logempty">No pets are looking right now. List yours, and someone can ask you! 🐾</li>';
@@ -17176,7 +17336,7 @@ svg.ux-l { display: block; }
     async function openToday() {
       var p = pet(); if (!p) return;
       $("g-todaytitle").textContent = "Today with " + p.name;
-      $("g-loglist").innerHTML = '<li class="pg-logempty">Loading…</li>'; $("g-logfoot").textContent = "";
+      $("g-loglist").innerHTML = SKEL; $("g-logfoot").textContent = "";
       $("g-today").hidden = false;
       await renderToday();
     }
@@ -17997,6 +18157,20 @@ svg.ux-l { display: block; }
     document.addEventListener("visibilitychange", function () { if (!document.hidden) applyDayPhase(); });
 
     var homeTourT = null;
+    // (UI) One main button that changes through the day: feed, then your co-parent's note or today's question,
+    // then leave them a note, then "See you tomorrow" (tapping that says why there's nothing left to do).
+    var NOTESENT_KEY = "petstreak.notesent.";
+    // (UI) grey placeholder rows while a list loads, instead of "Loading…"
+    var SKEL = '<li class="pg-logempty sk" role="status" aria-label="Loading"><i></i><i></i><i></i></li>';
+    function noteSentToday(p) { try { return localStorage.getItem(NOTESENT_KEY + p.id) === new Date().toDateString(); } catch (e) { return false; } }
+    function mainAction(p) {
+      var mate = (others(p)[0] || {}).name || "them";
+      if (!iFed(p)) return { k: "feed", t: dirtOf(p) ? "🍎 Feed" : "🍎 Feed " + p.name, s: "🍎 Feed" };
+      if (p.notes_unread > 0) return { k: "read", t: "💌 Read " + mate + "'s note", s: "💌 Read the note" };
+      if (isPair(p) && p.question_done === false) return { k: "ask", t: "❓ Today's question", s: "❓ Question" };
+      if (isPair(p) && !noteSentToday(p)) return { k: "note", t: "💌 Leave " + mate + " a note", s: "💌 Leave a note" };
+      return { k: "done", t: "✓ See you tomorrow", s: "✓ Tomorrow" };
+    }
     function render() {
       $("g-loading").hidden = !(me && !loaded);
       var signedIn = !!me;
@@ -18036,6 +18210,7 @@ svg.ux-l { display: block; }
       var tgN = (p.notes_unread || 0) + (p.question_done === false ? 1 : 0);
       $("g-togetherdot").hidden = !tgN; $("g-togetherdot").textContent = tgN;
       $("g-tabtgdot").hidden = !tgN || !isPair(p); $("g-tabtgdot").textContent = tgN;
+      $("g-tabtgdot").classList.toggle("quiet", !(p.notes_unread > 0));   // (UI) red only for a note from your co-parent
       // fed (1 feed) keeps it healthy; the 2nd co-parent's feed earns XP and grows the streak
       // on their own, XP can never count: say what to do about it instead of "1/2"
       var alone = (p.members || []).length < FEEDS_PER_DAY;
@@ -18105,12 +18280,13 @@ svg.ux-l { display: block; }
         $("g-awaytext").textContent = "They'll be here in a moment 💛";
         $("g-rescuebtn").hidden = true;
       }
-      var fb = $("g-feed"), youFed = iFed(p);
-      fb.disabled = away || youFed;
-      fb.textContent = away ? "🏡 On the way home"
-        : youFed ? (fullToday(p) ? "✓ Fed today" : "✓ You fed today")
-        : dirtOf(p) ? "🍎 Feed" : "🍎 Feed " + p.name;   // shorter while the Bath button needs the room
-      if (world && world.away(p)) { fb.disabled = true; fb.textContent = "🎒 Exploring"; $("g-bathbtn").hidden = true; }
+      // (UI) one main button that changes through the day (see mainAction)
+      var fb = $("g-feed"), act = mainAction(p);
+      fb.disabled = away; fb.dataset.act = away ? "" : act.k;
+      fb.textContent = away ? "🏡 On the way home" : act.t;
+      fb.classList.toggle("is-done", !away && act.k === "done");
+      fb.classList.toggle("is-soft", !away && act.k !== "feed" && act.k !== "done");
+      if (world && world.away(p)) { fb.disabled = true; fb.dataset.act = ""; fb.classList.remove("is-done", "is-soft"); fb.textContent = "🎒 Exploring"; $("g-bathbtn").hidden = true; }
       fitFeed();
       applyLook();
       if (!$("g-menu").hidden) renderMenu();
@@ -18471,7 +18647,8 @@ svg.ux-l { display: block; }
       modelRoot.position.y = y;
       eyesHome(now, dt);
       // (a pet being looked at in the store shows happy, even for a player who has no pet yet)
-      var p = pet(), m = pvItem ? "happy" : mood(p), home = !!pvItem || (!!p && m !== "away" && !(world && world.hidePet(p)));
+      // (the landing page shows the live pet too, above the sign-in card)
+      var p = pet(), landing = !me, m = pvItem || landing ? "happy" : mood(p), home = !!pvItem || landing || (!!p && m !== "away" && !(world && world.hidePet(p)));
       modelRoot.visible = home;
       // growing up (a smaller pet while it's little) and walking off on a trip or home again (world.js)
       var wm = world && !pvItem && p ? world.motion(p, dt) : { s: 1, x: 0 };
@@ -18678,7 +18855,8 @@ svg.ux-l { display: block; }
     }
     function dressCam(dt) {
       var sheet = $("g-sheet"), goalY = 0, goalZ = 1, staged = storeStage();
-      var lower = !sheet.hidden ? $("g-dressbody") : staged ? $("g-storebody") : null, upper = !sheet.hidden ? $("g-dresshead") : staged ? $("g-sthead") : $("g-bar");
+      var landing = !me && !$("g-signin").hidden;
+      var lower = !sheet.hidden ? $("g-dressbody") : staged ? $("g-storebody") : landing ? $("g-signin").querySelector(".pg-card") : null, upper = !sheet.hidden ? $("g-dresshead") : staged ? $("g-sthead") : $("g-bar");
       if (lower) {
         var H = stage.clientHeight, sr = stage.getBoundingClientRect();
         var top = upper.getBoundingClientRect().bottom - sr.top + 34, bottom = lower.getBoundingClientRect().top - sr.top - 6;
@@ -18723,8 +18901,8 @@ svg.ux-l { display: block; }
     // "Feed Mochi" when it fits, just "Feed" when it doesn't
     function fitFeed() {
       var b = $("g-feed"), p = pet(); if (!b || !p || b.disabled || b.hidden || b.offsetWidth === 0) return;
-      if (/^🍎 Feed$/.test(b.textContent) && !dirtOf(p)) b.textContent = "🍎 Feed " + p.name;
-      if (b.scrollWidth > b.clientWidth + 1) b.textContent = "🍎 Feed";
+      var a = mainAction(p); if (b.dataset.act !== a.k) return;
+      b.textContent = a.t; if (b.scrollWidth > b.clientWidth + 1) b.textContent = a.s;
     }
     if (window.ResizeObserver) new ResizeObserver(function () { setTimeout(frameCamera, 0); }).observe(stage);
     frameCamera();
@@ -18758,7 +18936,20 @@ svg.ux-l { display: block; }
     // ---------- Buttons ----------
     $("g-feed").addEventListener("click", function () {
       var p = pet(); if (!p) return;
-      if (iFed(p)) { say("You already fed " + p.name + " today. Come back tomorrow!"); return; }
+      var act = this.dataset.act || "feed";
+      if (act === "read") { openTogether(); return; }
+      if (act === "ask" || act === "note") {
+        openTogether();
+        setTimeout(function () { var i = $(act === "ask" ? "g-tgqinput" : "g-tginput"); if (i && i.offsetParent) i.focus(); }, 380);
+        return;
+      }
+      if (act === "done" || iFed(p)) {
+        var mate = others(p).filter(function (o) { return !o.fed_today; })[0];
+        say(mate && !fullToday(p) ? "You've fed " + p.name + " today ✓ When " + mate.name + " feeds too, you both get the together bonus 💞"
+          : "You've done everything for " + p.name + " today 💛 Come back tomorrow!");
+        this.classList.remove("nudge"); void this.offsetWidth; this.classList.add("nudge");
+        return;
+      }
       loadFoodPack();
       renderFoods(); $("g-tray").hidden = !$("g-tray").hidden;
     });
