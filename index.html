@@ -4391,7 +4391,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pet Streak">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
-<link rel="preload" href="pet-model.js?v=6d88a98990" as="script">
+<link rel="preload" href="pet-model.js?v=faa68ebded" as="script">
 </head>
 <body>
 <main class="wrap">
@@ -5767,7 +5767,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
 (function () {
   "use strict";
   var GLB_B64 = "";
-  var GLB_BYTES = 2331456;
+  var GLB_BYTES = 2372224;
 
   var stage = document.getElementById("stage");
   var veil = document.getElementById("veil");
@@ -6101,7 +6101,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
     var tries = 0;
     (function go() {
       var s = document.createElement("script");
-      s.src = "pet-model.js?v=6d88a98990";
+      s.src = "pet-model.js?v=faa68ebded";
       s.onload = function () { var b = window.PET_GLB_B64; window.PET_GLB_B64 = null; if (b) cb(b); else fail("The pet couldn't be read. Please reload."); };
       s.onerror = function () { s.remove(); if (++tries < 3) setTimeout(go, 1500 * tries); else fail("The pet couldn't be downloaded. Check your connection and reload."); };
       document.head.appendChild(s);
@@ -10177,7 +10177,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
     // The phone keeps a saved copy of the app (sw.js), so after an update the first open can still be the old
     // version. Each build stamps the page and writes version.json with the same stamp; when they differ, a banner
     // offers the new version, and Update fetches it fresh (sw.js saves it) before reloading.
-    var APP_BUILD = "20261217150850";   // replaced by build_real.ps1
+    var APP_BUILD = "20261217232937";   // replaced by build_real.ps1
     function checkForUpdate() {
       if (APP_BUILD === "dev" || !navigator.onLine) return;
       fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
