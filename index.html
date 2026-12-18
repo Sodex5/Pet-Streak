@@ -4458,6 +4458,8 @@ button.sent { animation: ux-sent .5s var(--snap); }
 .mz-giveup.armed { color: #fff; background: #d0583a; text-decoration: none; border-radius: 12px; padding: 10px 14px; font-weight: 700; }
 .tg-games button.hot { position: relative; }
 .tg-games button.hot::after { content: ""; position: absolute; top: 6px; right: 8px; width: 9px; height: 9px; border-radius: 50%; background: #ff7a45; box-shadow: 0 0 0 2px #fff; animation: ux-dot 2s ease-out infinite; }
+.mz-card.them.live .mz-nm::after { content: "● here"; margin-left: 6px; font-size: .72rem; font-weight: 700; color: #22a78f; animation: mz-here 2s ease-in-out infinite; }
+@keyframes mz-here { 50% { opacity: .45; } }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <link rel="manifest" href="manifest.json">
@@ -9451,6 +9453,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
         rebuildOwners(); canMove = can !== false; hud();
       },
       setOver: function () { over = true; hud(); },
+      setLive: function (on) { cardThem.classList.toggle("live", !!on); },
       setStatus: function (t) { opts.statusText = t; statusEl.textContent = t || ""; if (!t) hud(); },
       state: function () { return S; }
     };
@@ -10724,7 +10727,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
     // The phone keeps a saved copy of the app (sw.js), so after an update the first open can still be the old
     // version. Each build stamps the page and writes version.json with the same stamp; when they differ, a banner
     // offers the new version, and Update fetches it fresh (sw.js saves it) before reloading.
-    var APP_BUILD = "20261218220441";   // replaced by build_real.ps1
+    var APP_BUILD = "20261218223301";   // replaced by build_real.ps1
     function checkForUpdate() {
       if (APP_BUILD === "dev" || !navigator.onLine || document.hidden) return;   // (in the background: checked on return)
       fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
@@ -11460,6 +11463,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
         .on("broadcast", { event: "chal" }, function (m) { if (m.payload && m.payload.to === me.id) chalCheck(true); })
         .on("broadcast", { event: "chalgo" }, function (m) { if (m.payload && m.payload.to === me.id && chalNow && chalNow.id === m.payload.id) chalNow.last = 0; })
         .on("broadcast", { event: "typing" }, function (m) { gotTyping(m.payload); })
+        .on("broadcast", { event: "mazego" }, function (m) { mazeCalled(m.payload); })
         .subscribe(function (status) { if (status === "SUBSCRIBED") { lobbyReady = true; lastTracked = ""; trackMe(); } });
     }
     var lastTracked = "";
@@ -14520,11 +14524,24 @@ button.sent { animation: ux-sent .5s var(--snap); }
     function openMaze() {
       var p = pet(); if (!p) return;
       var mate = others(p)[0], e = world && world.extras(p), g = e && e.maze;
+      var live = mate && online[mate.id];
       var sub = !mate ? "Invite a co-parent to play together" : g ? (g.my_turn ? "🟠 Your move! The game is waiting for you" : "Game on · waiting for " + g.with + "'s move")
         : "Take turns: one move whenever you open the app";
+      if (live) sub = "🟢 " + mate.name + " is in the app now: play live! " + (g && g.my_turn ? "(your move)" : "");
       choose("🧩 Bamboo Maze",
         ["💞 Play " + (mate ? mate.name : "your co-parent"), sub, function () { if (mate) mazeTurns(); else invite(); }, g && g.my_turn ? "hot" : ""],
         ["🐾 Practice pet", ["Easy", "Normal", "Hard"][mazeLevel()] + " · race your practice pet to the far side", function () { mazeBot(); }]);
+    }
+    // a co-parent opened our Bamboo Maze game while I'm in the app: offer to join (not mid-game, not twice a minute)
+    var mazeCalledAt = 0;
+    function mazeCalled(pl) {
+      if (!pl || pl.to !== me.id || raceNow || Date.now() - mazeCalledAt < 60000) return;
+      var p = pet(); if (!p || p.id !== pl.pet) return;
+      var mt = others(p).filter(function (o) { return o.id === pl.from; })[0]; if (!mt) return;
+      mazeCalledAt = Date.now(); sfx("pat");
+      choose("🧩 " + mt.name + " is at the Bamboo Maze",
+        ["🟢 Join now", pl.my_turn ? "It's your move: play live together" : "Play live together, move by move", function () { mazeTurns(); }],
+        ["Not now", "You'll get a nudge when it's your move", function () {}]);
     }
     // ---------- Bamboo Maze by turns with a co-parent (update_086) ----------
     // The board is the server's: each move is checked there. While the board is open and it's their move, the app
@@ -14576,12 +14593,13 @@ button.sent { animation: ux-sent .5s var(--snap); }
         mz.setCanMove(g.my_turn); mz.setStatus(g.my_turn ? "" : waitText());
         if (!g.my_turn) poll();
       }
-      function waitText() { return "Waiting for " + g.them.name + "'s move… you'll get a nudge"; }
+      function waitText() { return hereNow() ? g.them.name + " is here · their move…" : "Waiting for " + g.them.name + "'s move… you'll get a nudge"; }
       async function send(m, S) {
         mz.setCanMove(false); mz.setStatus("Sending…");
         try {
           g = (await rpc("maze_move", { p_game: g.id, p_move: m, p_seen: S.moves.length - 1 })).game;
           all = g.moves.slice(); mazeSetShown(g.id, all.length);
+          liveSend("mv");
           if (g.status === "playing") { mz.setStatus(waitText()); poll(); sfx("coin"); } else mz.setStatus("");
         } catch (e) {
           // refused (or the board moved on): load the real board
@@ -14592,13 +14610,19 @@ button.sent { animation: ux-sent .5s var(--snap); }
           if (g.status !== "playing") finish(); else if (!g.my_turn) poll();
         }
       }
-      function poll() {
+      // waiting for their move: ask the server now and then (every 2.5 s while they're at the board, else 6 s);
+      // when they say "I moved" over the live link, ask straight away
+      var polling = false;
+      function poll(now) {
         clearTimeout(pollT);
         pollT = setTimeout(async function () {
           if (!mz.wrap.isConnected || ended) return;
           if (document.hidden) { poll(); return; }
-          var ng; try { ng = (await rpc("maze_state", { p_pet: p.id })).game; } catch (e) { poll(); return; }
-          if (!ng || ng.id !== g.id) { poll(); return; }
+          if (polling) { poll(); return; }
+          polling = true;
+          var ng; try { ng = (await rpc("maze_state", { p_pet: p.id })).game; } catch (e) { polling = false; poll(); return; }
+          polling = false;
+          if (!ng || ng.id !== g.id || ng.moves.length < all.length) { poll(); return; }
           var fresh = ng.moves.slice(all.length); g = ng; all = ng.moves.slice();
           fresh.forEach(function (m, k) { setTimeout(function () { if (mz.wrap.isConnected) mz.theirMove(m); }, k * 900); });
           mazeSetShown(g.id, all.length);
@@ -14608,9 +14632,56 @@ button.sent { animation: ux-sent .5s var(--snap); }
             if (g.my_turn && fresh.length) { sfx("pop"); if (navigator.vibrate) try { navigator.vibrate(40); } catch (e) {} }
             if (!g.my_turn) poll();
           }, fresh.length * 900 + 50);
-        }, 6000);
+        }, now ? 0 : hereNow() ? 2500 : 6000);
       }
-      function stop() { clearTimeout(pollT); ended = true; raceNow = null; }
+      // ---- the live link: "I'm here" every 8 s, and "I moved" after each move ----
+      var liveCh = null, heard = 0, hbT = null, wasHere = false;
+      function hereNow() { return Date.now() - heard < 20000; }
+      function liveSend(ev, extra) {
+        if (!liveCh) return;
+        var pl = { uid: me.id }; for (var k in extra || {}) pl[k] = extra[k];
+        try { liveCh.send({ type: "broadcast", event: ev, payload: pl }); } catch (e) {}
+      }
+      function liveShow() {
+        var h = hereNow();
+        mz.setLive(h);
+        if (h !== wasHere && !ended) {
+          wasHere = h;
+          if (h) { sfx("pat"); if (!g.my_turn) { mz.setStatus(waitText()); poll(); } }
+          else if (!g.my_turn) mz.setStatus(waitText());
+        }
+      }
+      try {
+        liveCh = sb.channel("maze-" + g.id, { config: { broadcast: { self: false } } });
+        liveCh.on("broadcast", { event: "here" }, function (m) {
+          var pl = m.payload || {}; if (pl.uid === me.id) return;
+          heard = Date.now(); if (pl.hi) liveSend("here");   // (answer a hello, so they see me at once too)
+          liveShow();
+        }).on("broadcast", { event: "mv" }, function (m) {
+          if ((m.payload || {}).uid === me.id) return;
+          heard = Date.now(); liveShow(); if (!g.my_turn) poll(true);
+        }).on("broadcast", { event: "bye" }, function (m) {
+          if ((m.payload || {}).uid === me.id) return;
+          heard = 0; liveShow();
+        }).subscribe(function (st) { if (st === "SUBSCRIBED") liveSend("here", { hi: true }); });
+        hbT = setInterval(function () { if (!document.hidden) liveSend("here"); liveShow(); }, 8000);
+      } catch (e) { liveCh = null; }
+      // they're in the app but not at the board: a small "come and play" (at most every 2 minutes per game)
+      (function () {
+        var mt = others(p).filter(function (o) { return o.id === g.them.id; })[0];
+        if (!mt || !online[mt.id] || !lobby) return;
+        var k = "petstreak.mazeping." + g.id, last = 0; try { last = +localStorage.getItem(k) || 0; } catch (e) {}
+        if (Date.now() - last < 120000) return;
+        setTimeout(function () {
+          if (ended || hereNow() || !lobby) return;
+          try { localStorage.setItem(k, String(Date.now())); } catch (e) {}
+          lobby.send({ type: "broadcast", event: "mazego", payload: { to: mt.id, from: me.id, pet: p.id, game: g.id, my_turn: !g.my_turn } });
+        }, 2500);
+      })();
+      function stop() {
+        clearTimeout(pollT); clearInterval(hbT); ended = true; raceNow = null;
+        if (liveCh) { liveSend("bye"); var c = liveCh; liveCh = null; setTimeout(function () { try { sb.removeChannel(c); } catch (e) {} }, 300); }
+      }
       async function finish() {
         if (ended) return; stop(); raceNow = { race: mz };
         if (sendP) try { await sendP; } catch (e) {}   // (my winning move has to reach the server first)
