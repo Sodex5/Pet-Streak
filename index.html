@@ -4424,10 +4424,6 @@ button.sent { animation: ux-sent .5s var(--snap); }
 .mz-nm { font: 700 .95rem var(--display); color: #3b2a20; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mz-steps { margin-left: auto; font: 700 .9rem var(--body); color: #5a4336; white-space: nowrap; }
 .mz-steps b { color: #e5484d; }
-.mz-sticks { display: flex; gap: 2px; }
-.mz-sticks i { width: 4px; height: 14px; border-radius: 2px; background: rgba(0,0,0,.12); }
-.mz-card.me .mz-sticks i.on { background: #ff7a45; }
-.mz-card.them .mz-sticks i.on { background: #22a78f; }
 .mz-card.turn.me { border-color: #ff7a45; background: #fff; }
 .mz-card.turn.them { border-color: #22a78f; background: #fff; }
 .mz-boardwrap { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
@@ -4460,6 +4456,42 @@ button.sent { animation: ux-sent .5s var(--snap); }
 .tg-games button.hot::after { content: ""; position: absolute; top: 6px; right: 8px; width: 9px; height: 9px; border-radius: 50%; background: #ff7a45; box-shadow: 0 0 0 2px #fff; animation: ux-dot 2s ease-out infinite; }
 .mz-card.them.live .mz-nm::after { content: "● here"; margin-left: 6px; font-size: .72rem; font-weight: 700; color: #22a78f; animation: mz-here 2s ease-in-out infinite; }
 @keyframes mz-here { 50% { opacity: .45; } }
+/* Bamboo Maze, the garden look */
+.mz-game { background:
+  radial-gradient(120% 60% at 50% 0%, rgba(255,255,255,.7), transparent 60%),
+  repeating-linear-gradient(90deg, transparent 0 46px, rgba(110,170,70,.07) 46px 52px, transparent 52px 98px),
+  linear-gradient(180deg, #e3f4d6 0%, #f1f8e6 45%, #fdf3e4 100%); }
+.mz-boardwrap canvas { border-radius: 18px; box-shadow: 0 0 0 4px #c9a66b, 0 0 0 7px #8a6a3d, 0 12px 26px rgba(60,40,15,.28); }
+.mz-card { box-shadow: 0 3px 10px rgba(60,40,15,.08); }
+.mz-card.turn { box-shadow: 0 4px 16px rgba(60,40,15,.16); }
+.mz-card.turn.me .mz-nm::before { content: "▶ "; color: #ff7a45; }
+.mz-card.turn.them .mz-nm::before { content: "▶ "; color: #22a78f; }
+/* Bamboo Maze, fences left */
+.mz-fl { position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 5px 6px; border-radius: 999px;
+  background: linear-gradient(180deg, #f3fbe6, #dff2c6); box-shadow: inset 0 0 0 1.5px rgba(79,125,31,.35); flex: none; }
+.mz-fl b { font: 800 1rem/1 var(--display); color: #2f5a12; min-width: 1.1em; text-align: center; font-variant-numeric: tabular-nums; }
+.mz-fl em { position: absolute; left: 8px; right: 8px; bottom: 2px; height: 3px; border-radius: 2px; background: rgba(47,90,18,.15); overflow: hidden; }
+.mz-fl em s { display: block; height: 100%; border-radius: 2px; transition: width .4s ease; }
+.mz-card.me .mz-fl em s { background: #ff7a45; }
+.mz-card.them .mz-fl em s { background: #22a78f; }
+.mz-bdl { position: relative; width: 17px; height: 18px; display: block; transform: rotate(-8deg); }
+.mz-bdl u { position: absolute; bottom: 0; width: 5px; height: 17px; border-radius: 3px;
+  background: linear-gradient(180deg, transparent 32%, rgba(40,70,10,.6) 32% 39%, transparent 39% 70%, rgba(40,70,10,.6) 70% 77%, transparent 77%),
+              linear-gradient(90deg, #4f7d1f, #c4ea78 45%, #6fa834); }
+.mz-bdl u:nth-child(1) { left: 0; height: 15px; transform: rotate(-12deg); }
+.mz-bdl u:nth-child(2) { left: 6px; }
+.mz-bdl u:nth-child(3) { left: 12px; height: 14px; transform: rotate(12deg); }
+.mz-bdl::after { content: ""; position: absolute; left: 1px; right: 1px; top: 8px; height: 3px; border-radius: 2px; background: #b7793e; }
+.mz-fl.low { background: linear-gradient(180deg, #fff6dc, #ffe6a8); box-shadow: inset 0 0 0 1.5px rgba(214,140,0,.5); }
+.mz-fl.low b { color: #9a5a00; }
+.mz-fl.none { background: #eee9e2; box-shadow: inset 0 0 0 1.5px rgba(0,0,0,.08); }
+.mz-fl.none b { color: #9a8f84; }
+.mz-fl.none .mz-bdl { filter: grayscale(1); opacity: .45; }
+.mz-fl.bump { animation: mz-flbump .45s ease; }
+@keyframes mz-flbump { 30% { transform: scale(1.18); } 60% { transform: scale(.95); } }
+.mz-flminus { position: absolute; right: -2px; top: -4px; font: 800 .8rem var(--display); color: #d0583a; pointer-events: none; animation: mz-flup .9s ease-out forwards; }
+@keyframes mz-flup { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-16px); } }
+@media (prefers-reduced-motion: reduce) { .mz-fl.bump, .mz-flminus { animation: none; } }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <link rel="manifest" href="manifest.json">
@@ -8993,7 +9025,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
   // ---------- Bamboo Maze: the rules and the bot (no screen code) ----------
   // A race-and-block board game for two (the classic Quoridor-family rules, our own version).
   // The board is 9×9 squares. Player 0 starts at the middle of the bottom row and wins on reaching the top row;
-  // player 1 starts at the middle of the top row and wins on the bottom row. Each has 10 fences.
+  // player 1 starts at the middle of the top row and wins on the bottom row. Each has 12 fences (games started before 19 Dec 2026 keep 10).
   // On your turn you do one thing: step one square (up, down, left, right), or place a fence.
   //  * A fence is 2 squares long and sits in the grooves between squares. It's named by the groove crossing at its
   //    middle (r, c), 0..7 each: "h" lies under row r across columns c and c+1; "v" lies right of column c across
@@ -9005,15 +9037,17 @@ button.sent { animation: ux-sent .5s var(--snap); }
   // Everything here is plain functions over a small state object, so the bot, the screen, the live game and the
   // server's checks all follow exactly the same rules.
   var Maze = (function () {
-    var N = 9, FENCES = 10;
+    var N = 9, FENCES = 12;
 
-    function newGame(first) {
-      return { n: N, pos: [[N - 1, (N - 1) >> 1], [0, (N - 1) >> 1]], left: [FENCES, FENCES], walls: {}, turn: first ? 1 : 0,
+    // start: fences each side began with (default FENCES); kept as s.max for the counters
+    function newGame(first, start) {
+      var st = start && start.length === 2 ? [start[0], start[1]] : [FENCES, FENCES];
+      return { n: N, pos: [[N - 1, (N - 1) >> 1], [0, (N - 1) >> 1]], left: st.slice(), max: st, walls: {}, turn: first ? 1 : 0,
                moves: [], winner: -1 };
     }
     function clone(s) {
       var w = {}; for (var k in s.walls) w[k] = s.walls[k];
-      return { n: s.n, pos: [s.pos[0].slice(), s.pos[1].slice()], left: s.left.slice(), walls: w, turn: s.turn, moves: s.moves.slice(), winner: s.winner };
+      return { n: s.n, pos: [s.pos[0].slice(), s.pos[1].slice()], left: s.left.slice(), max: s.max, walls: w, turn: s.turn, moves: s.moves.slice(), winner: s.winner };
     }
     function goalRow(s, p) { return p === 0 ? 0 : s.n - 1; }
     function has(s, o, r, c) { return !!s.walls[o + r + "," + c]; }
@@ -9114,8 +9148,8 @@ button.sent { animation: ux-sent .5s var(--snap); }
       return t;
     }
     // rebuild a game from its list of moves (null if any move is against the rules)
-    function replay(moves, first) {
-      var s = newGame(first);
+    function replay(moves, first, start) {
+      var s = newGame(first, start);
       for (var i = 0; i < moves.length; i++) { s = play(s, moves[i]); if (!s) return null; }
       return s;
     }
@@ -9214,9 +9248,9 @@ button.sent { animation: ux-sent .5s var(--snap); }
     var wrap = document.createElement("div"); wrap.className = "pg-game mz-game";
     wrap.innerHTML =
       '<div class="mz-top"><button type="button" class="pg-gamex" aria-label="Leave the game">✕</button><b>🧩 Bamboo Maze</b><button type="button" class="mz-help" aria-label="How to play">?</button></div>' +
-      '<div class="mz-boardwrap"><div class="mz-card them"><img alt=""><span class="mz-nm"></span><span class="mz-steps"></span><span class="mz-sticks"></span></div>' +
+      '<div class="mz-boardwrap"><div class="mz-card them"><img alt=""><span class="mz-nm"></span><span class="mz-steps"></span><span class="mz-fl" role="img"><i class="mz-bdl"><u></u><u></u><u></u></i><b>0</b><em><s></s></em></span></div>' +
       '<div class="mz-boardbox"><canvas aria-label="The maze board"></canvas><div class="mz-toast" hidden></div></div>' +
-      '<div class="mz-card me"><img alt=""><span class="mz-nm"></span><span class="mz-steps"></span><span class="mz-sticks"></span></div></div>' +
+      '<div class="mz-card me"><img alt=""><span class="mz-nm"></span><span class="mz-steps"></span><span class="mz-fl" role="img"><i class="mz-bdl"><u></u><u></u><u></u></i><b>0</b><em><s></s></em></span></div></div>' +
       '<p class="mz-status" role="status"></p>' +
       '<div class="mz-btns"><button type="button" class="mz-move" aria-pressed="true">🐾 Move</button>' +
       '<button type="button" class="mz-fence" aria-pressed="false">🎋 Fence</button>' +
@@ -9232,14 +9266,14 @@ button.sent { animation: ux-sent .5s var(--snap); }
     pics[side].src = opts.me.pic || ""; pics[1 - side].src = opts.them.pic || "";
     pics.forEach(function (im) { im.onload = draw; });
 
-    // board geometry (CSS pixels)
-    var B = 0, cell = 0, padB = 0;
+    // board geometry (CSS pixels). The margin round the board holds the finish lines.
+    var B = 0, cell = 0, padB = 0, bg = null;
     function size() {
       var box = wrap.querySelector(".mz-boardwrap"), w = box.clientWidth, h = box.clientHeight - cardMe.offsetHeight - cardThem.offsetHeight - 16;
-      B = Math.max(200, Math.min(w, h)); padB = Math.round(B * 0.025); cell = (B - padB * 2) / S.n;
+      B = Math.max(200, Math.min(w, h)); padB = Math.round(B * 0.065); cell = (B - padB * 2) / S.n;
       cv.style.width = cv.style.height = B + "px"; cv.width = cv.height = Math.round(B * dpr);
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      draw();
+      buildBg(); draw();
     }
     // the board turned round for player 1
     function vr(r) { return flip ? S.n - 1 - r : r; }
@@ -9247,67 +9281,242 @@ button.sent { animation: ux-sent .5s var(--snap); }
     function cx(c) { return padB + (vr(c) + 0.5) * cell; }
     function cy(r) { return padB + (vr(r) + 0.5) * cell; }
 
-    function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
-    function fenceRect(o, r, c) {
-      var t = Math.max(5, cell * 0.16), R = vf(r), C = vf(c);
-      if (o === "h") return [padB + C * cell + 3, padB + (R + 1) * cell - t / 2, cell * 2 - 6, t];
-      return [padB + (C + 1) * cell - t / 2, padB + R * cell + 3, t, cell * 2 - 6];
-    }
-    function drawFence(o, r, c, col, alpha) {
-      var q = fenceRect(o, r, c);
-      g.globalAlpha = alpha; g.fillStyle = col; rr(q[0], q[1], q[2], q[3], Math.min(q[2], q[3]) / 2); g.fill();
-      // bamboo joints
-      g.fillStyle = "rgba(0,0,0,0.18)";
-      for (var k = 1; k < 4; k++) {
-        if (o === "h") g.fillRect(q[0] + q[2] * k / 4 - 1, q[1] + 1, 2, q[3] - 2); else g.fillRect(q[0] + 1, q[1] + q[3] * k / 4 - 1, q[2] - 2, 2);
+    function rr(x, y, w, h, r, ctx) { ctx = ctx || g; ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+    function seeded(n) { var x = n; return function () { x = (x * 16807) % 2147483647; return (x - 1) / 2147483646; }; }
+
+    // ---- the still part of the board (drawn once per size): grass, stepping stones, the two finish lines ----
+    function buildBg() {
+      bg = document.createElement("canvas"); bg.width = bg.height = Math.round(B * dpr);
+      var b = bg.getContext("2d"); b.setTransform(dpr, 0, 0, dpr, 0, 0);
+      rr(0, 0, B, B, 18, b);
+      var gr = b.createLinearGradient(0, 0, B, B); gr.addColorStop(0, "#9bd77f"); gr.addColorStop(0.55, "#7cc66a"); gr.addColorStop(1, "#5fb25c");
+      b.fillStyle = gr; b.fill();
+      b.save(); rr(0, 0, B, B, 18, b); b.clip();
+      var rnd = seeded(7), k;
+      b.lineCap = "round";
+      for (k = 0; k < B * 1.4; k++) {   // blades of grass
+        var gx = rnd() * B, gy = rnd() * B, gl = 2 + rnd() * 4;
+        b.strokeStyle = rnd() < 0.5 ? "rgba(40,110,40,0.22)" : "rgba(220,255,190,0.22)"; b.lineWidth = 1;
+        b.beginPath(); b.moveTo(gx, gy); b.lineTo(gx + (rnd() - 0.5) * 2, gy - gl); b.stroke();
       }
-      g.globalAlpha = 1;
+      for (k = 0; k < 14; k++) {   // tiny flowers in the margin
+        var edge = rnd() < 0.5 ? padB * (0.15 + rnd() * 0.6) : B - padB * (0.15 + rnd() * 0.6), along = padB * 1.5 + rnd() * (B - padB * 3);
+        var fx = k % 2 ? edge : along, fy = k % 2 ? along : (k % 4 === 0 ? B - padB * (0.2 + rnd() * 0.55) : edge);
+        if (fy < padB * 1.2) fy = B - padB * 0.5;   // (the top margin is the finish line's)
+        b.fillStyle = ["#fff6c9", "#ffd1e3", "#ffffff"][k % 3];
+        for (var pp = 0; pp < 5; pp++) { var a = pp * 1.2566; b.beginPath(); b.arc(fx + Math.cos(a) * 1.8, fy + Math.sin(a) * 1.8, 1.3, 0, 7); b.fill(); }
+        b.fillStyle = "#ffb02e"; b.beginPath(); b.arc(fx, fy, 1.1, 0, 7); b.fill();
+      }
+      // an inner shade round the edge
+      var vg = b.createRadialGradient(B / 2, B / 2, B * 0.35, B / 2, B / 2, B * 0.75);
+      vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(20,60,20,0.25)"); b.fillStyle = vg; b.fillRect(0, 0, B, B);
+      b.restore();
+      // the finish lines: checkered tape along my goal (top) and theirs (bottom)
+      checker(b, padB, B - padB + 1, B - padB * 2, Math.max(4, padB * 0.26), "#1d6b5c", "#e6fff7");
+      // stepping stones
+      for (var r = 0; r < S.n; r++) for (var c = 0; c < S.n; c++) {
+        var x = padB + c * cell, y = padB + r * cell, goal = r === 0 ? 1 : r === S.n - 1 ? 2 : 0, ins = Math.max(3, cell * 0.1);
+        rr(x + ins, y + ins + 1.5, cell - ins * 2, cell - ins * 2, cell * 0.22, b); b.fillStyle = "rgba(25,70,20,0.28)"; b.fill();
+        var tg = b.createLinearGradient(0, y, 0, y + cell);
+        if (goal === 1) { tg.addColorStop(0, "#fff7cf"); tg.addColorStop(1, "#ffd45e"); }
+        else if (goal === 2) { tg.addColorStop(0, "#e9fbf4"); tg.addColorStop(1, "#b5e7d5"); }
+        else { tg.addColorStop(0, "#fffdf7"); tg.addColorStop(1, "#efe2c9"); }
+        rr(x + ins, y + ins, cell - ins * 2, cell - ins * 2, cell * 0.22, b); b.fillStyle = tg; b.fill();
+        b.strokeStyle = goal === 1 ? "rgba(214,150,0,0.55)" : "rgba(160,130,90,0.25)"; b.lineWidth = 1; b.stroke();
+        b.fillStyle = "rgba(255,255,255,0.7)"; rr(x + ins + cell * 0.12, y + ins + 1.5, cell - ins * 2 - cell * 0.24, Math.max(1.5, cell * 0.05), 2, b); b.fill();
+        if (goal === 1) { b.fillStyle = "rgba(205,135,0,0.4)"; b.font = "700 " + Math.round(cell * 0.34) + "px sans-serif"; b.textAlign = "center"; b.textBaseline = "middle"; b.fillText("★", x + cell / 2, y + cell / 2 + 1); }
+      }
     }
-    function pawnAt(p) {
+    function checker(b, x, y, w, h, c1, c2) {
+      var sq = h / 2, n = Math.ceil(w / sq);
+      b.save(); rr(x, y, w, h, 2, b); b.clip();
+      for (var i = 0; i < n; i++) for (var j = 0; j < 2; j++) { b.fillStyle = (i + j) % 2 ? c1 : c2; b.fillRect(x + i * sq, y + j * sq, sq + 0.5, sq + 0.5); }
+      b.restore();
+    }
+
+    // ---- bamboo fences ----
+    function fenceRect(o, r, c) {
+      var t = Math.max(7, cell * 0.27), R = vf(r), C = vf(c);
+      if (o === "h") return [padB + C * cell + 2, padB + (R + 1) * cell - t / 2, cell * 2 - 4, t];
+      return [padB + (C + 1) * cell - t / 2, padB + R * cell + 2, t, cell * 2 - 4];
+    }
+    function bamboo(o, r, c, band, alpha, dy, bad) {
+      var q = fenceRect(o, r, c), x = q[0], y = q[1] + (dy || 0), w = q[2], h = q[3], hz = o === "h", t = hz ? h : w, L = hz ? w : h;
+      g.save(); g.globalAlpha = alpha;
+      rr(x + 1.5, y + 3, w, h, t / 2); g.fillStyle = "rgba(20,50,10,0.3)"; g.fill();   // its shadow on the grass
+      var gr = hz ? g.createLinearGradient(0, y, 0, y + h) : g.createLinearGradient(x, 0, x + w, 0);
+      var cs = bad ? ["#8f2a22", "#ff8a7a", "#e5484d", "#6e1c16"] : ["#4f7d1f", "#c4ea78", "#8cc34a", "#355e14"];
+      gr.addColorStop(0, cs[0]); gr.addColorStop(0.32, cs[1]); gr.addColorStop(0.55, cs[2]); gr.addColorStop(1, cs[3]);
+      rr(x, y, w, h, t / 2); g.fillStyle = gr; g.fill();
+      // joints (a dark ring with a light lip), and the cut ends
+      [0.25, 0.75].forEach(function (f) {
+        var p = (hz ? x : y) + L * f;
+        g.fillStyle = "rgba(40,70,10,0.55)"; if (hz) g.fillRect(p - 1, y + 0.5, 2, h - 1); else g.fillRect(x + 0.5, p - 1, w - 1, 2);
+        g.fillStyle = "rgba(230,255,190,0.55)"; if (hz) g.fillRect(p + 1, y + 1, 1, h - 2); else g.fillRect(x + 1, p + 1, w - 2, 1);
+      });
+      g.fillStyle = "rgba(240,230,160,0.85)";
+      if (hz) { g.beginPath(); g.ellipse(x + t * 0.35, y + h / 2, t * 0.2, t * 0.42, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(x + w - t * 0.35, y + h / 2, t * 0.2, t * 0.42, 0, 0, 7); g.fill(); }
+      else { g.beginPath(); g.ellipse(x + w / 2, y + t * 0.35, t * 0.42, t * 0.2, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(x + w / 2, y + h - t * 0.35, t * 0.42, t * 0.2, 0, 0, 7); g.fill(); }
+      // the owner's twine round the middle
+      if (band) {
+        var m = (hz ? x : y) + L / 2, bw = Math.max(5, t * 0.85);
+        g.fillStyle = band; if (hz) rr(m - bw / 2, y - 1, bw, h + 2, 2); else rr(x - 1, m - bw / 2, w + 2, bw, 2); g.fill();
+        g.strokeStyle = "rgba(0,0,0,0.25)"; g.lineWidth = 1; g.beginPath();
+        if (hz) { g.moveTo(m - bw / 6, y - 1); g.lineTo(m - bw / 6, y + h + 1); g.moveTo(m + bw / 6, y - 1); g.lineTo(m + bw / 6, y + h + 1); }
+        else { g.moveTo(x - 1, m - bw / 6); g.lineTo(x + w + 1, m - bw / 6); g.moveTo(x - 1, m + bw / 6); g.lineTo(x + w + 1, m + bw / 6); }
+        g.stroke();
+      }
+      // a leaf growing from the second joint
+      if (!bad) {
+        var lx = hz ? x + L * 0.75 : x + w, ly = hz ? y : y + L * 0.75, ang = hz ? -0.9 : -0.35, ll = cell * 0.38;
+        g.save(); g.translate(lx, ly); g.rotate(ang);
+        var lg = g.createLinearGradient(0, 0, ll, 0); lg.addColorStop(0, "#5d9a2a"); lg.addColorStop(1, "#a6dc5c");
+        g.fillStyle = lg; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(ll * 0.5, -ll * 0.3, ll, 0); g.quadraticCurveTo(ll * 0.5, ll * 0.22, 0, 0); g.fill();
+        g.strokeStyle = "rgba(40,80,10,0.5)"; g.lineWidth = 0.8; g.beginPath(); g.moveTo(1, 0); g.lineTo(ll * 0.85, 0); g.stroke();
+        g.restore();
+      }
+      g.restore();
+    }
+
+    // ---- moving things ----
+    var drops = {}, party = null;   // fences dropping in; the win confetti
+    function pawnAt(p, now) {
       var pos = S.pos[p];
       if (anim && anim.p === p) {
-        var k = Math.min(1, (performance.now() - anim.t0) / 260), e = 1 - Math.pow(1 - k, 3);
+        var k = Math.min(1, (now - anim.t0) / 260), e = 1 - Math.pow(1 - k, 3);
         return [cx(anim.from[1]) + (cx(pos[1]) - cx(anim.from[1])) * e, cy(anim.from[0]) + (cy(pos[0]) - cy(anim.from[0])) * e - Math.sin(Math.PI * k) * cell * 0.35];
       }
-      return [cx(pos[1]), cy(pos[0])];
+      var bob = !over && S.turn === p ? Math.sin(now / 260) * cell * 0.045 : 0;
+      return [cx(pos[1]), cy(pos[0]) - Math.abs(bob)];
+    }
+    function paw(x, y, s, a) {
+      g.globalAlpha = a; g.fillStyle = MZ_ME;
+      g.beginPath(); g.ellipse(x, y + s * 0.18, s * 0.34, s * 0.28, 0, 0, 7); g.fill();
+      [[-0.36, -0.22], [0, -0.38], [0.36, -0.22]].forEach(function (t) { g.beginPath(); g.ellipse(x + t[0] * s, y + t[1] * s, s * 0.13, s * 0.16, t[0] * 0.8, 0, 7); g.fill(); });
+      g.globalAlpha = 1;
+    }
+    function post(x, y0, y1, w) {   // an upright bamboo pole
+      var gr = g.createLinearGradient(x - w / 2, 0, x + w / 2, 0); gr.addColorStop(0, "#4f7d1f"); gr.addColorStop(0.4, "#c4ea78"); gr.addColorStop(1, "#3f6a16");
+      g.fillStyle = "rgba(20,50,10,0.3)"; rr(x - w / 2 + 2, y0 + 2, w, y1 - y0, w / 2); g.fill();
+      g.fillStyle = gr; rr(x - w / 2, y0, w, y1 - y0, w / 2); g.fill();
+      for (var y = y0 + (y1 - y0) / 3; y < y1 - 2; y += (y1 - y0) / 3) { g.fillStyle = "rgba(40,70,10,0.55)"; g.fillRect(x - w / 2 + 0.5, y - 1, w - 1, 2); }
+    }
+    function finishBanner(now) {
+      // two bamboo posts in the top corners, a checkered banner between them, a gold plate in the middle
+      var pw = Math.max(5, padB * 0.28), xl = padB * 0.5, xr = B - padB * 0.5, top = padB * 0.1, bh = padB * 0.7, y1 = padB + cell * 0.7;
+      post(xl, top, y1, pw); post(xr, top, y1, pw);
+      var x0 = xl + pw / 2, x1 = xr - pw / 2, sq = bh / 2, n = Math.ceil((x1 - x0) / sq);
+      g.save(); g.beginPath();
+      for (var i = 0; i <= n; i++) { var X = Math.min(x1, x0 + i * sq), wv = Math.sin(now / 420 + i * 0.5) * 1.2; if (i) g.lineTo(X, top + 2 + wv); else g.moveTo(X, top + 2 + wv); }
+      for (i = n; i >= 0; i--) { X = Math.min(x1, x0 + i * sq); wv = Math.sin(now / 420 + i * 0.5) * 1.2; g.lineTo(X, top + 2 + bh + wv); }
+      g.closePath(); g.fillStyle = "rgba(20,40,10,0.25)"; g.translate(1.5, 2); g.fill(); g.translate(-1.5, -2); g.clip();
+      for (i = 0; i < n; i++) for (var j = 0; j < 2; j++) { g.fillStyle = (i + j) % 2 ? "#2b2b2b" : "#ffffff"; g.fillRect(x0 + i * sq, top + j * sq, sq + 0.6, bh + 4); }
+      g.restore();
+      // the plate
+      var label = over && S.winner >= 0 ? (S.winner === side ? "YOU WIN!" : "FINISH") : "FINISH", pulse = over && S.winner === side ? 1 + 0.06 * Math.sin(now / 140) : 1;
+      g.save(); g.translate(B / 2, top + 2 + bh / 2); g.scale(pulse, pulse);
+      g.font = "800 " + Math.round(bh * 0.7) + "px " + (getComputedStyle(document.body).getPropertyValue("--display") || "sans-serif");
+      var tw = g.measureText("🏆 " + label + " 🏆").width + bh * 0.9, ph = bh + 6;
+      var pg = g.createLinearGradient(0, -ph / 2, 0, ph / 2); pg.addColorStop(0, "#ffe27a"); pg.addColorStop(1, "#f5a623");
+      g.fillStyle = "rgba(90,50,0,0.35)"; rr(-tw / 2 + 1, -ph / 2 + 2, tw, ph, ph / 2); g.fill();
+      g.fillStyle = pg; rr(-tw / 2, -ph / 2, tw, ph, ph / 2); g.fill();
+      g.strokeStyle = "#fff6d0"; g.lineWidth = 1.5; rr(-tw / 2 + 1.5, -ph / 2 + 1.5, tw - 3, ph - 3, ph / 2 - 1.5); g.stroke();
+      g.fillStyle = "#6b3a00"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("🏆 " + label + " 🏆", 0, 1);
+      // a glint that sweeps across the plate now and then
+      var gl = ((now / 2600) % 1) * 3 - 1;
+      if (gl > -0.2 && gl < 1.2) { rr(-tw / 2, -ph / 2, tw, ph, ph / 2); g.clip(); g.globalAlpha = 0.5; g.fillStyle = "#fff"; g.beginPath(); var gx = -tw / 2 + tw * gl; g.moveTo(gx, -ph / 2); g.lineTo(gx + 7, -ph / 2); g.lineTo(gx - 1, ph / 2); g.lineTo(gx - 8, ph / 2); g.closePath(); g.fill(); }
+      g.restore();
+      // pennants on top of each post
+      [[xl, 1], [xr, -1]].forEach(function (q) {
+        var fx = q[0], d = q[1], fy = top - 1, fl = padB * 0.6, wv = Math.sin(now / 200 + d) * 2;
+        g.fillStyle = MZ_ME; g.beginPath(); g.moveTo(fx, fy); g.lineTo(fx + d * fl, fy + 3 + wv); g.lineTo(fx, fy + padB * 0.36); g.closePath(); g.fill();
+      });
     }
     function draw() {
       if (!B) return;
+      var now = performance.now();
       g.clearRect(0, 0, B, B);
-      rr(0, 0, B, B, 16); g.fillStyle = "#fbf1e1"; g.fill();
-      // goal rows: mine at the top (green), theirs at the bottom
-      g.fillStyle = "rgba(76,195,138,0.22)"; g.fillRect(padB, padB, B - padB * 2, cell * 0.22);
-      g.fillStyle = "rgba(255,122,69,0.18)"; g.fillRect(padB, B - padB - cell * 0.22, B - padB * 2, cell * 0.22);
+      if (bg) g.drawImage(bg, 0, 0, B, B);
+      // the finish line is close: the gold row glows
+      var mine = Maze.route(S, side), theirs = Maze.route(S, 1 - side);
+      if (!over && mine <= 2) { g.fillStyle = "rgba(255,210,63," + (0.18 + 0.14 * Math.sin(now / 200)).toFixed(3) + ")"; g.fillRect(padB, padB, B - padB * 2, cell); }
+      if (!over && theirs <= 2) { g.fillStyle = "rgba(34,167,143," + (0.12 + 0.1 * Math.sin(now / 200)).toFixed(3) + ")"; g.fillRect(padB, B - padB - cell, B - padB * 2, cell); }
+      finishBanner(now);
       var reach = {}, myTurn = !over && canMove && S.turn === side && mode === "move" && !anim;
       if (myTurn) Maze.steps(S, side).forEach(function (q) { reach[q[0] + "," + q[1]] = 1; });
-      for (var r = 0; r < S.n; r++) for (var c = 0; c < S.n; c++) {
-        var x = padB + vr(c) * cell, y = padB + vr(r) * cell;
-        rr(x + 2.5, y + 2.5, cell - 5, cell - 5, cell * 0.16); g.fillStyle = "#ffffff"; g.fill();
-        g.strokeStyle = "#efdfc6"; g.lineWidth = 1; g.stroke();
-        if (reach[r + "," + c]) { g.beginPath(); g.arc(x + cell / 2, y + cell / 2, cell * 0.14, 0, Math.PI * 2); g.fillStyle = "rgba(255,122,69,0.55)"; g.fill(); }
-      }
       // my shortest route, very faint (helps new players see where they're going)
       var path = Maze.routePath(S, side);
-      g.strokeStyle = "rgba(255,122,69,0.22)"; g.lineWidth = Math.max(2, cell * 0.07); g.setLineDash([cell * 0.12, cell * 0.14]); g.lineCap = "round";
+      g.strokeStyle = "rgba(255,122,69,0.3)"; g.lineWidth = Math.max(2, cell * 0.07); g.setLineDash([cell * 0.12, cell * 0.14]); g.lineCap = "round";
       g.beginPath(); path.forEach(function (q, i) { if (i) g.lineTo(cx(q[1]), cy(q[0])); else g.moveTo(cx(q[1]), cy(q[0])); }); g.stroke(); g.setLineDash([]);
-      // fences (each in its owner's colour)
-      Maze.fenceList(S).forEach(function (f) { drawFence(f.o, f.r, f.c, owners[f.o + f.r + "," + f.c] === side ? MZ_ME : MZ_THEM, 1); });
-      if (ghost) drawFence(ghost.o, ghost.r, ghost.c, ghost.bad ? "#e5484d" : MZ_ME, 0.5);
-      // the last move, ringed
-      if (lastMove && lastMove.t === "f") {
+      Object.keys(reach).forEach(function (k) { var a = k.split(","); paw(cx(+a[1]), cy(+a[0]), cell * 0.42, 0.45 + 0.25 * Math.sin(now / 220)); });
+      // fences: bamboo, with the owner's twine; a new one drops in with a bounce
+      Maze.fenceList(S).forEach(function (f) {
+        var k = f.o + f.r + "," + f.c, d = drops[k], dy = 0, al = 1;
+        if (d) {
+          var u = Math.min(1, (now - d) / 380), c1 = 1.70158, e = 1 + (c1 + 1) * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);
+          dy = -cell * 0.6 * (1 - e); al = 0.4 + 0.6 * Math.min(1, u * 2); if (u >= 1) delete drops[k];
+        }
+        bamboo(f.o, f.r, f.c, owners[k] === side ? MZ_ME : MZ_THEM, al, dy, false);
+      });
+      if (ghost) bamboo(ghost.o, ghost.r, ghost.c, ghost.bad ? null : MZ_ME, 0.55 + 0.15 * Math.sin(now / 160), 0, !!ghost.bad);
+      // the last fence: a soft glow
+      if (lastMove && lastMove.t === "f" && !ghost) {
         var q = fenceRect(lastMove.o, lastMove.r, lastMove.c);
-        g.strokeStyle = "rgba(34,167,143,0.6)"; g.lineWidth = 2; rr(q[0] - 3, q[1] - 3, q[2] + 6, q[3] + 6, 6); g.stroke();
+        g.strokeStyle = "rgba(255,255,255," + (0.45 + 0.3 * Math.sin(now / 300)).toFixed(3) + ")"; g.lineWidth = 2; rr(q[0] - 3, q[1] - 3, q[2] + 6, q[3] + 6, 7); g.stroke();
       }
       // pets
       [1 - side, side].forEach(function (p) {
-        var at = pawnAt(p), R = cell * 0.4, im = pics[p];
-        g.save(); g.beginPath(); g.arc(at[0], at[1], R, 0, Math.PI * 2); g.fillStyle = p === side ? MZ_ME : MZ_THEM; g.fill();
-        if (im.complete && im.naturalWidth) { g.clip(); g.drawImage(im, at[0] - R * 0.92, at[1] - R * 0.92, R * 1.84, R * 1.84); }
+        var at = pawnAt(p, now), R = cell * 0.4, im = pics[p], col = p === side ? MZ_ME : MZ_THEM, base = cy(S.pos[p][0]);
+        g.fillStyle = "rgba(20,50,10,0.28)"; g.beginPath(); g.ellipse(at[0], (anim && anim.p === p ? at[1] : base) + R * 0.88, R * 0.78, R * 0.22, 0, 0, 7); g.fill();
+        g.beginPath(); g.arc(at[0], at[1], R + 2.5, 0, 7); g.fillStyle = "#fff"; g.fill();
+        g.save(); g.beginPath(); g.arc(at[0], at[1], R, 0, 7); g.fillStyle = col; g.fill();
+        if (im.complete && im.naturalWidth) { g.clip(); g.drawImage(im, at[0] - R * 0.95, at[1] - R * 0.95, R * 1.9, R * 1.9); }
         g.restore();
-        g.beginPath(); g.arc(at[0], at[1], R, 0, Math.PI * 2); g.strokeStyle = p === side ? MZ_ME : MZ_THEM; g.lineWidth = 3; g.stroke();
+        g.beginPath(); g.arc(at[0], at[1], R, 0, 7); g.strokeStyle = col; g.lineWidth = 3; g.stroke();
+        if (S.winner === p) {   // the winner's crown
+          g.font = Math.round(cell * 0.5) + "px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+          g.fillText("👑", at[0], at[1] - R - cell * 0.12 + Math.sin(now / 180) * 2);
+        }
       });
-      if (anim) { if (performance.now() - anim.t0 < 270) requestAnimationFrame(draw); else { anim = null; requestAnimationFrame(draw); } }
+      // the win: the winner's finish row lights up, with stars rising from it
+      if (over && S.winner >= 0) {
+        var wr = cy(Maze.goalRow(S, S.winner)) - cell / 2, wcol = S.winner === side ? "255,200,40" : "34,167,143";
+        var gl2 = g.createLinearGradient(0, wr - cell * 0.4, 0, wr + cell * 1.4);
+        gl2.addColorStop(0, "rgba(" + wcol + ",0)"); gl2.addColorStop(0.5, "rgba(" + wcol + "," + (0.35 + 0.2 * Math.sin(now / 180)).toFixed(3) + ")"); gl2.addColorStop(1, "rgba(" + wcol + ",0)");
+        g.fillStyle = gl2; g.fillRect(padB * 0.4, wr - cell * 0.4, B - padB * 0.8, cell * 1.8);
+        g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = S.winner === side ? "#fff3b0" : "#d9fff4";
+        for (var si = 0; si < 9; si++) {
+          var ph2 = ((now / 1400) + si * 0.37) % 1, sx = padB + (si + 0.5) * cell + Math.sin(si * 2.1 + now / 500) * cell * 0.2;
+          var sy = wr + cell / 2 + (S.winner === side ? -1 : 1) * ph2 * cell * 1.6;
+          g.globalAlpha = 1 - ph2; g.font = Math.round(cell * (0.26 + 0.12 * (1 - ph2))) + "px sans-serif"; g.fillText(si % 3 ? "✦" : "⭐", sx, sy);
+        }
+        g.globalAlpha = 1;
+      }
+      // the win: confetti from the winner
+      if (party) {
+        var tt = (now - party.t0) / 1000;
+        party.bits.forEach(function (b) {
+          var X = b.x + b.vx * tt, Y = b.y + b.vy * tt + 260 * tt * tt;
+          if (Y > B + 10) return;
+          g.save(); g.translate(X, Y); g.rotate(b.r + tt * b.sp); g.fillStyle = b.c; g.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2); g.restore();
+        });
+        if (tt > 3) party = null;
+      }
+      if (anim && now - anim.t0 >= 270) anim = null;
     }
+    // keep the board moving (flags, bob, glow) about 30 times a second while it's on screen
+    var lastFrame = 0;
+    (function tick(ts) {
+      if (!wrap.isConnected) return;
+      if (!document.hidden && ts - lastFrame > 30) { lastFrame = ts; draw(); }
+      requestAnimationFrame(tick);
+    })(0);
+    function celebrate(p) {
+      var at = [cx(S.pos[p][1]), cy(S.pos[p][0])], bits = [], cols = ["#ff5d8f", "#ffc23d", "#4cc38a", "#5aa7ff", "#a07bff", "#ff8a4c", "#ffffff"];
+      for (var i = 0; i < 70; i++) { var a = Math.random() * Math.PI * 2, v = 80 + Math.random() * 220; bits.push({ x: at[0], y: at[1], vx: Math.cos(a) * v, vy: Math.sin(a) * v - 160, r: Math.random() * 6, sp: (Math.random() - 0.5) * 12, s: 4 + Math.random() * 5, c: cols[i % cols.length] }); }
+      party = { t0: performance.now(), bits: bits };
+    }
+    window.__mzGeom = function () { return { B: B, pad: padB, cell: cell }; };   // (for the test pages)
     // who placed which fence (for colours): rebuilt from the moves (players take turns)
     var owners = {};
     function rebuildOwners() {
@@ -9316,14 +9525,27 @@ button.sent { animation: ux-sent .5s var(--snap); }
     }
     rebuildOwners();
 
-    function sticks(n) { var s = ""; for (var i = 0; i < Maze.FENCES; i++) s += '<i class="' + (i < n ? "on" : "") + '"></i>'; return s; }
+    // fences left: a bamboo bundle with the number, a little bar that empties, and a "−1" that floats off when one's used
+    var flWas = [null, null];
+    function fenceCount(card, p) {
+      var el = card.querySelector(".mz-fl"), n = S.left[p], max = (S.max && S.max[p]) || Maze.FENCES;
+      el.querySelector("b").textContent = n;
+      el.querySelector("s").style.width = Math.round(100 * n / Math.max(1, max)) + "%";
+      el.classList.toggle("low", n > 0 && n <= 2); el.classList.toggle("none", n === 0);
+      el.setAttribute("aria-label", n + (n === 1 ? " fence" : " fences") + " left");
+      if (flWas[p] !== null && n < flWas[p]) {
+        el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
+        var f = document.createElement("span"); f.className = "mz-flminus"; f.textContent = "−1"; el.appendChild(f);
+        setTimeout(function () { f.remove(); }, 900);
+      }
+      flWas[p] = n;
+    }
     function hud() {
       var mine = Maze.route(S, side), theirs = Maze.route(S, 1 - side);
       var pv = ghost && !ghost.bad ? ghost.after : null;
       cardMe.querySelector(".mz-steps").textContent = mine + (mine === 1 ? " step" : " steps");
       cardThem.querySelector(".mz-steps").innerHTML = pv !== null && pv !== theirs ? theirs + " → <b>" + pv + "</b> steps" : theirs + (theirs === 1 ? " step" : " steps");
-      cardMe.querySelector(".mz-sticks").innerHTML = sticks(S.left[side]);
-      cardThem.querySelector(".mz-sticks").innerHTML = sticks(S.left[1 - side]);
+      fenceCount(cardMe, side); fenceCount(cardThem, 1 - side);
       cardMe.classList.toggle("turn", !over && S.turn === side); cardThem.classList.toggle("turn", !over && S.turn !== side);
       var mine2 = !over && canMove && S.turn === side;
       bMove.disabled = bFence.disabled = !mine2;
@@ -9342,11 +9564,12 @@ button.sent { animation: ux-sent .5s var(--snap); }
       if (!next) return false;
       S = next; lastMove = Maze.parse(m); ghost = null; mode = "move";
       if (lastMove.t === "s") { anim = { p: who, from: before[who], t0: performance.now() }; sound(mine ? "pat" : "pop"); }
-      else { owners[lastMove.o + lastMove.r + "," + lastMove.c] = who; sound("splat"); if (navigator.vibrate) try { navigator.vibrate(25); } catch (e) {} }
+      else { var fk = lastMove.o + lastMove.r + "," + lastMove.c; owners[fk] = who; drops[fk] = performance.now(); sound("splat"); if (navigator.vibrate) try { navigator.vibrate(25); } catch (e) {} }
       if (S.winner >= 0) over = true;
       hud();
       if (S.winner >= 0) {
-        timers.push(setTimeout(function () { if (opts.onEnd) opts.onEnd({ winner: S.winner, mine: S.winner === side, state: S }); }, 700));
+        timers.push(setTimeout(function () { celebrate(S.winner); sound(S.winner === side ? "coin" : "pop"); }, 280));
+        timers.push(setTimeout(function () { if (opts.onEnd) opts.onEnd({ winner: S.winner, mine: S.winner === side, state: S }); }, 1700));
       } else if (opts.bot && S.turn !== side) botTurn();
       return true;
     }
@@ -9407,9 +9630,9 @@ button.sent { animation: ux-sent .5s var(--snap); }
     function showHelp() {
       var h = document.createElement("div"); h.className = "mz-helpcard";
       h.innerHTML = "<div><h3>🧩 How to play</h3><ul>" +
-        "<li><b>Goal:</b> get your pet to the far side first (the green row at the top).</li>" +
+        "<li><b>Goal:</b> get your pet to the far side first: the gold ★ row with the finish line 🏁 at the top.</li>" +
         "<li><b>Your turn:</b> step one square, <i>or</i> place a fence.</li>" +
-        "<li><b>Fences</b> are 2 squares long and slow the other pet down. You have " + Maze.FENCES + ".</li>" +
+        "<li><b>Bamboo fences</b> are 2 squares long and slow the other pet down. You have " + Maze.FENCES + ". Yours have " + '<b style="color:' + MZ_ME + '">orange</b> twine.</li>' +
         "<li>There must <b>always be a way through</b>: you can make a route longer, never close it.</li>" +
         "<li>Facing the other pet? <b>Hop over it</b> (or to its side if a fence is behind it).</li>" +
         "<li>The numbers show each pet's <b>shortest way</b> to the goal. Fewer is better.</li></ul>" +
@@ -10727,7 +10950,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
     // The phone keeps a saved copy of the app (sw.js), so after an update the first open can still be the old
     // version. Each build stamps the page and writes version.json with the same stamp; when they differ, a banner
     // offers the new version, and Update fetches it fresh (sw.js saves it) before reloading.
-    var APP_BUILD = "20261218223301";   // replaced by build_real.ps1
+    var APP_BUILD = "20261218231219";   // replaced by build_real.ps1
     function checkForUpdate() {
       if (APP_BUILD === "dev" || !navigator.onLine || document.hidden) return;   // (in the background: checked on return)
       fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
@@ -14565,10 +14788,17 @@ button.sent { animation: ux-sent .5s var(--snap); }
     function mazeBoard(p, g) {
       hidePlayPages();
       var first = g.first === 1, all = g.moves.slice(), shown = Math.min(mazeShown(g.id), all.length);
+      // each side's starting fences (12 now; games from before 19 Dec started with 10): what's left + what's been placed
+      var start = function () {
+        if (!g.fences || g.fences.length !== 2) return null;
+        var used = [0, 0]; g.moves.forEach(function (m, i) { if (m.charAt(0) === "f") used[(g.first + i) % 2]++; });
+        return [g.fences[0] + used[0], g.fences[1] + used[1]];
+      };
+      var st0 = start();
       var mover = function (i) { return (g.first + i) % 2; };
       // their moves I haven't seen yet: start just before them and play them in
       var from = all.length; while (from > shown && mover(from - 1) !== g.side) from--;
-      var S0 = Maze.replay(all.slice(0, from), first) || Maze.replay([], first), mate = others(p)[0] || {}, seenHelp = false;
+      var S0 = Maze.replay(all.slice(0, from), first, st0) || Maze.replay([], first, st0), mate = others(p)[0] || {}, seenHelp = false;
       try { seenHelp = !!localStorage.getItem(MAZE_SEEN_KEY); localStorage.setItem(MAZE_SEEN_KEY, "1"); } catch (e) {}
       var sendP = null, pollT = null, ended = false;
       var mz = startMazeGame({
@@ -14606,7 +14836,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
           say(e.message);
           try { g = (await rpc("maze_state", { p_pet: p.id })).game || g; } catch (er) {}
           all = g.moves.slice(); mazeSetShown(g.id, all.length);
-          mz.reset(Maze.replay(all, first) || S0, g.my_turn); mz.setStatus(g.my_turn ? "" : waitText());
+          mz.reset(Maze.replay(all, first, start() || st0) || S0, g.my_turn); mz.setStatus(g.my_turn ? "" : waitText());
           if (g.status !== "playing") finish(); else if (!g.my_turn) poll();
         }
       }
@@ -14689,7 +14919,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
         try { var ng = (await rpc("maze_state", { p_pet: p.id })).game; if (ng && ng.id === g.id) g = ng; } catch (e) {}
         if (g.status === "playing") { mz.setStatus(""); mazeSetShown(g.id, g.moves.length); say("Couldn't save the last move. Open the game again to carry on."); mz.close(); raceNow = null; render(); return; }
         mazeSetShown(g.id, g.moves.length + 1);
-        var won = g.winner === g.side, S = Maze.replay(g.moves, first) || mz.state();
+        var won = g.winner === g.side, S = Maze.replay(g.moves, first, start() || st0) || mz.state();
         var big = g.status === "paused" ? "⏸ Paused" : won ? "🏆 You won!" : g.status === "resigned" ? (won ? "🏆 You won!" : "🏳️ You gave up") : "🎋 " + g.them.name + " won";
         var line = g.status === "paused" ? "No move for 3 days, so this game took a rest. Nobody loses anything."
           : g.status === "resigned" ? (won ? g.them.name + " gave up this one." : g.them.name + " wins this one. A rematch?")
