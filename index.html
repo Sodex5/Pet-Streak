@@ -4222,7 +4222,7 @@ svg.ux-l { display: block; }
 .pg-gamecard.beat, .pg-gamecard.ball, .pg-gamecard.penalty, #g-gamedots, .pg-newtag { display: none !important; }
 #g-mode .pg-gpboard, #g-modechal { display: none !important; }
 /* the Together sheet: games, and the invite for solo pets */
-.tg-games { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tg-games { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .tg-games button { border: 0; border-radius: 16px; padding: 9px 4px 8px; background: #fff; box-shadow: var(--e1); display: flex; flex-direction: column; align-items: center; gap: 2px; font: 700 .8rem var(--display); color: #3b2a20; cursor: pointer; }
 .tg-games i { font-style: normal; font-size: 1.4rem; }
 .tg-solo { background: linear-gradient(135deg, #ffe3d3 0%, #ffd0e0 100%); border-radius: 20px; padding: 14px; display: grid; gap: 6px; box-shadow: var(--e1); }
@@ -4409,6 +4409,55 @@ button.sent { animation: ux-sent .5s var(--snap); }
   .tg-sheet { overflow-y: auto; }
   .tg-games button { padding: 6px 4px; }
 }
+
+/* ---------- Bamboo Maze ---------- */
+.mz-game { background: linear-gradient(180deg, #eaf6df 0%, #fdf3e4 100%); display: flex; flex-direction: column; align-items: stretch;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 12px calc(12px + env(safe-area-inset-bottom, 0px)); gap: 8px; }
+.mz-top { display: flex; align-items: center; gap: 10px; }
+.mz-top b { flex: 1; text-align: center; font: 700 1.1rem var(--display); color: #3b2a20; }
+.mz-help { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9); font: 800 1rem var(--display); color: #55666e; }
+.mz-card { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 16px; background: rgba(255,255,255,.75);
+  border: 2px solid transparent; transition: border-color .2s, background .2s; min-height: 44px; }
+.mz-card img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.mz-card.me img { box-shadow: 0 0 0 3px #ff7a45; }
+.mz-card.them img { box-shadow: 0 0 0 3px #22a78f; }
+.mz-nm { font: 700 .95rem var(--display); color: #3b2a20; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mz-steps { margin-left: auto; font: 700 .9rem var(--body); color: #5a4336; white-space: nowrap; }
+.mz-steps b { color: #e5484d; }
+.mz-sticks { display: flex; gap: 2px; }
+.mz-sticks i { width: 4px; height: 14px; border-radius: 2px; background: rgba(0,0,0,.12); }
+.mz-card.me .mz-sticks i.on { background: #ff7a45; }
+.mz-card.them .mz-sticks i.on { background: #22a78f; }
+.mz-card.turn.me { border-color: #ff7a45; background: #fff; }
+.mz-card.turn.them { border-color: #22a78f; background: #fff; }
+.mz-boardwrap { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.mz-boardbox { display: flex; justify-content: center; position: relative; }
+.mz-boardwrap canvas { display: block; border-radius: 16px; box-shadow: 0 6px 18px rgba(80,50,20,.14); touch-action: manipulation; }
+.mz-toast { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); background: rgba(40,30,25,.88); color: #fff;
+  padding: 7px 14px; border-radius: 999px; font: 600 .85rem var(--body); pointer-events: none; white-space: nowrap; }
+.mz-toast[hidden] { display: none; }
+.mz-status { margin: 0; text-align: center; font: 600 .9rem var(--body); color: #5a4336; min-height: 1.3em; }
+.mz-btns { display: flex; gap: 8px; }
+.mz-btns button { flex: 1; border: 0; border-radius: 999px; padding: 12px 8px; font: 700 1rem var(--display); background: #fff; color: #3b2a20;
+  box-shadow: 0 3px 0 rgba(0,0,0,.1); }
+.mz-btns button[aria-pressed="true"] { background: #3b2a20; color: #fff; }
+.mz-btns button:disabled { opacity: .45; }
+.mz-btns .mz-ok { background: var(--brand); color: #fff; box-shadow: 0 3px 0 var(--brand-dark); }
+.mz-btns .mz-ok[hidden] { display: none; }
+.mz-helpcard { position: absolute; inset: 0; background: rgba(40,30,25,.45); display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 5; }
+.mz-helpcard > div { background: #fff; border-radius: 22px; padding: 18px 18px 14px; max-width: 360px; }
+.mz-helpcard h3 { margin: 0 0 8px; font: 700 1.15rem var(--display); }
+.mz-helpcard ul { margin: 0 0 12px; padding-left: 18px; display: grid; gap: 6px; font-size: .92rem; color: #3b2a20; }
+.mz-helpcard .pg-feed { width: 100%; }
+@media (max-height: 700px) { .mz-card { min-height: 38px; padding: 4px 10px; } .mz-btns button { padding: 10px 8px; } }
+.tg-games span { line-height: 1.1; text-align: center; }
+@media (max-height: 800px) { .tg-games button { font-size: .76rem; gap: 4px; } .tg-games i { font-size: 1rem; } }
+.mz-leave p { margin: 0 0 12px; font-size: .9rem; line-height: 1.4; color: #6b5a4a; }
+.mz-leave .pg-feed, .mz-leave .pg-endback { width: 100%; margin-top: 8px; }
+.mz-giveup { display: block; margin: 12px auto 0; background: none; border: 0; color: #b0563c; font: inherit; font-size: .85rem; text-decoration: underline; padding: 8px; cursor: pointer; }
+.mz-giveup.armed { color: #fff; background: #d0583a; text-decoration: none; border-radius: 12px; padding: 10px 14px; font-weight: 700; }
+.tg-games button.hot { position: relative; }
+.tg-games button.hot::after { content: ""; position: absolute; top: 6px; right: 8px; width: 9px; height: 9px; border-radius: 50%; background: #ff7a45; box-shadow: 0 0 0 2px #fff; animation: ux-dot 2s ease-out infinite; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <link rel="manifest" href="manifest.json">
@@ -5010,6 +5059,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
         <button type="button" data-tggame="memory"><i aria-hidden="true">🃏</i><span>Memory</span></button>
         <button type="button" data-tggame="bamboo"><i aria-hidden="true">🎋</i><span>Bamboo</span></button>
         <button type="button" data-tggame="race"><i aria-hidden="true">🏁</i><span>Treat race</span></button>
+        <button type="button" data-tggame="maze"><i aria-hidden="true">🧩</i><span>Maze</span></button>
       </div>
       <section class="tg-q" id="g-tgq">
         <small class="tg-qlabel">Today's question</small>
@@ -8938,6 +8988,475 @@ button.sent { animation: ux-sent .5s var(--snap); }
     };
   }
 
+  // ---------- Bamboo Maze: the rules and the bot (no screen code) ----------
+  // A race-and-block board game for two (the classic Quoridor-family rules, our own version).
+  // The board is 9×9 squares. Player 0 starts at the middle of the bottom row and wins on reaching the top row;
+  // player 1 starts at the middle of the top row and wins on the bottom row. Each has 10 fences.
+  // On your turn you do one thing: step one square (up, down, left, right), or place a fence.
+  //  * A fence is 2 squares long and sits in the grooves between squares. It's named by the groove crossing at its
+  //    middle (r, c), 0..7 each: "h" lies under row r across columns c and c+1; "v" lies right of column c across
+  //    rows r and r+1.
+  //  * Fences can't overlap or cross, and a fence that would leave either pet with no way at all to its goal row is
+  //    refused (there must always be a way through).
+  //  * Facing the other pet, you hop over it; if a fence or the edge is behind it, you hop to its left or right instead.
+  // Moves are short text, so they're easy to store, send and replay: "s:r,c" (step to r,c) and "f:h,r,c" / "f:v,r,c".
+  // Everything here is plain functions over a small state object, so the bot, the screen, the live game and the
+  // server's checks all follow exactly the same rules.
+  var Maze = (function () {
+    var N = 9, FENCES = 10;
+
+    function newGame(first) {
+      return { n: N, pos: [[N - 1, (N - 1) >> 1], [0, (N - 1) >> 1]], left: [FENCES, FENCES], walls: {}, turn: first ? 1 : 0,
+               moves: [], winner: -1 };
+    }
+    function clone(s) {
+      var w = {}; for (var k in s.walls) w[k] = s.walls[k];
+      return { n: s.n, pos: [s.pos[0].slice(), s.pos[1].slice()], left: s.left.slice(), walls: w, turn: s.turn, moves: s.moves.slice(), winner: s.winner };
+    }
+    function goalRow(s, p) { return p === 0 ? 0 : s.n - 1; }
+    function has(s, o, r, c) { return !!s.walls[o + r + "," + c]; }
+
+    // is the way from (r,c) one square in direction (dr,dc) blocked by a fence or the edge?
+    function blocked(s, r, c, dr, dc) {
+      var n = s.n, r2 = r + dr, c2 = c + dc;
+      if (r2 < 0 || c2 < 0 || r2 >= n || c2 >= n) return true;
+      if (dr === 1) return has(s, "h", r, c) || has(s, "h", r, c - 1);
+      if (dr === -1) return has(s, "h", r - 1, c) || has(s, "h", r - 1, c - 1);
+      if (dc === 1) return has(s, "v", r, c) || has(s, "v", r - 1, c);
+      return has(s, "v", r, c - 1) || has(s, "v", r - 1, c - 1);
+    }
+    var DIRS = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+
+    // the squares a player can step to (including hops over the other pet)
+    function steps(s, p) {
+      var me = s.pos[p], them = s.pos[1 - p], out = [];
+      DIRS.forEach(function (d) {
+        if (blocked(s, me[0], me[1], d[0], d[1])) return;
+        var r = me[0] + d[0], c = me[1] + d[1];
+        if (r !== them[0] || c !== them[1]) { out.push([r, c]); return; }
+        // the other pet is there: hop straight over, or (fence or edge behind it) to its sides
+        if (!blocked(s, r, c, d[0], d[1])) { out.push([r + d[0], c + d[1]]); return; }
+        var sides = d[0] ? [[0, -1], [0, 1]] : [[-1, 0], [1, 0]];
+        sides.forEach(function (e) { if (!blocked(s, r, c, e[0], e[1])) out.push([r + e[0], c + e[1]]); });
+      });
+      return out;
+    }
+
+    // shortest number of steps to the goal row, ignoring the other pet (-1 = no way through)
+    // (one search outward from the goal row gives the distance from every square, which the bot reuses)
+    function distMap(s, p) {
+      var n = s.n, d = new Array(n * n), q = [], g = goalRow(s, p), i;
+      for (i = 0; i < n * n; i++) d[i] = -1;
+      for (i = 0; i < n; i++) { d[g * n + i] = 0; q.push(g * n + i); }
+      for (var h = 0; h < q.length; h++) {
+        var r = (q[h] / n) | 0, c = q[h] % n;
+        for (var k = 0; k < 4; k++) {
+          var dr = DIRS[k][0], dc = DIRS[k][1];
+          if (blocked(s, r, c, dr, dc)) continue;
+          var j = (r + dr) * n + c + dc;
+          if (d[j] < 0) { d[j] = d[q[h]] + 1; q.push(j); }
+        }
+      }
+      return d;
+    }
+    function route(s, p) { var d = distMap(s, p), me = s.pos[p]; return d[me[0] * s.n + me[1]]; }
+    // the squares of one shortest route (for the screen's hint line and for the bot's fence ideas)
+    function routePath(s, p) {
+      var d = distMap(s, p), n = s.n, cur = s.pos[p].slice(), out = [cur.slice()];
+      if (d[cur[0] * n + cur[1]] < 0) return out;
+      while (d[cur[0] * n + cur[1]] > 0) {
+        var best = null;
+        for (var k = 0; k < 4; k++) {
+          var dr = DIRS[k][0], dc = DIRS[k][1];
+          if (blocked(s, cur[0], cur[1], dr, dc)) continue;
+          var r = cur[0] + dr, c = cur[1] + dc;
+          if (d[r * n + c] === d[cur[0] * n + cur[1]] - 1) { best = [r, c]; if (dr === (p === 0 ? -1 : 1)) break; }
+        }
+        if (!best) break;
+        cur = best; out.push(cur.slice());
+      }
+      return out;
+    }
+
+    // why a fence can't go there: "" = it can; "used" (none left), "edge", "overlap", "block" (no way through)
+    function fenceProblem(s, p, o, r, c) {
+      if (s.left[p] <= 0) return "used";
+      if (r < 0 || c < 0 || r > s.n - 2 || c > s.n - 2) return "edge";
+      if (has(s, o, r, c) || has(s, o === "h" ? "v" : "h", r, c)) return "overlap";
+      if (o === "h" ? (has(s, "h", r, c - 1) || has(s, "h", r, c + 1)) : (has(s, "v", r - 1, c) || has(s, "v", r + 1, c))) return "overlap";
+      s.walls[o + r + "," + c] = 1;
+      var ok = route(s, 0) >= 0 && route(s, 1) >= 0;
+      delete s.walls[o + r + "," + c];
+      return ok ? "" : "block";
+    }
+
+    function parse(m) {
+      var a = /^s:(\d),(\d)$/.exec(m); if (a) return { t: "s", r: +a[1], c: +a[2] };
+      var b = /^f:([hv]),(\d),(\d)$/.exec(m); if (b) return { t: "f", o: b[1], r: +b[2], c: +b[3] };
+      return null;
+    }
+    // why a move isn't allowed for the player whose turn it is ("" = fine)
+    function problem(s, m) {
+      if (s.winner >= 0) return "over";
+      var x = parse(m), p = s.turn; if (!x) return "bad";
+      if (x.t === "f") return fenceProblem(s, p, x.o, x.r, x.c);
+      return steps(s, p).some(function (q) { return q[0] === x.r && q[1] === x.c; }) ? "" : "step";
+    }
+    // play a move (checked); returns the new state, or null if it isn't allowed
+    function play(s, m) {
+      if (problem(s, m)) return null;
+      var t = clone(s), x = parse(m), p = t.turn;
+      if (x.t === "f") { t.walls[x.o + x.r + "," + x.c] = 1; t.left[p]--; }
+      else { t.pos[p] = [x.r, x.c]; if (x.r === goalRow(t, p)) t.winner = p; }
+      t.moves.push(m); t.turn = 1 - p;
+      return t;
+    }
+    // rebuild a game from its list of moves (null if any move is against the rules)
+    function replay(moves, first) {
+      var s = newGame(first);
+      for (var i = 0; i < moves.length; i++) { s = play(s, moves[i]); if (!s) return null; }
+      return s;
+    }
+    function fenceList(s) {
+      return Object.keys(s.walls).map(function (k) { var a = k.slice(1).split(","); return { o: k[0], r: +a[0], c: +a[1] }; });
+    }
+
+    // ---------- The bot ----------
+    // Easy: walks its shortest route; now and then a fence that slows you by a step or more.
+    // Normal: of its steps and the fences along your route, picks whatever leaves the best gap between your route and
+    //   its own; keeps 2 fences back for the end.
+    // Hard: looks one reply ahead (its move, then your best answer) over the same short list.
+    function fenceIdeas(s, p) {
+      // fences touching the other pet's shortest route (and around it), which are the ones that can slow it down
+      var path = routePath(s, 1 - p), seen = {}, out = [];
+      function add(o, r, c) {
+        var k = o + r + "," + c; if (seen[k]) return; seen[k] = 1;
+        if (!fenceProblem(s, p, o, r, c)) out.push("f:" + o + "," + r + "," + c);
+      }
+      for (var i = 0; i < path.length - 1 && i < 8; i++) {
+        var a = path[i], b = path[i + 1];
+        if (a[0] !== b[0]) { var rr = Math.min(a[0], b[0]); add("h", rr, a[1]); add("h", rr, a[1] - 1); }
+        else { var cc = Math.min(a[1], b[1]); add("v", a[0], cc); add("v", a[0] - 1, cc); }
+      }
+      return out;
+    }
+    function stepIdeas(s, p) { return steps(s, p).map(function (q) { return "s:" + q[0] + "," + q[1]; }); }
+    function score(s, p) {   // how good the position is for player p (bigger is better)
+      if (s.winner === p) return 1000;
+      if (s.winner === 1 - p) return -1000;
+      var mine = route(s, p), theirs = route(s, 1 - p);
+      return (theirs - mine) * 10 + (s.left[p] - s.left[1 - p]) + (s.turn === p ? 5 : 0);
+    }
+    function botMove(s, level, rnd) {
+      rnd = rnd || Math.random;
+      var p = s.turn, st = stepIdeas(s, p);
+      var d = distMap(s, p), n = s.n;
+      st.sort(function (a, b) { var x = parse(a), y = parse(b); return d[x.r * n + x.c] - d[y.r * n + y.c]; });
+      var bestStep = st[0];
+      if (s.moves.length > 150) return bestStep;   // a very long game: just race (two bots could otherwise dither)
+      if (level === "easy") {
+        if (s.left[p] > 0 && rnd() < 0.22) {
+          var ideas = fenceIdeas(s, p).filter(function (m) { return route(play(s, m), 1 - p) > route(s, 1 - p); });
+          if (ideas.length) return ideas[Math.floor(rnd() * ideas.length)];
+        }
+        return rnd() < 0.12 && st.length > 1 ? st[1] : bestStep;
+      }
+      var cands = st.slice(0, 3).concat(s.left[p] > 0 ? fenceIdeas(s, p) : []);
+      var myRoute = route(s, p), theirRoute = route(s, 1 - p);
+      var best = null, bestV = -Infinity;
+      cands.forEach(function (m) {
+        var t = play(s, m); if (!t) return;
+        var v;
+        if (level === "hard" && t.winner < 0) {
+          // the other player's best answer (its steps and fences along my route)
+          var replies = stepIdeas(t, 1 - p).concat(t.left[1 - p] > 0 ? fenceIdeas(t, 1 - p) : []), worst = Infinity;
+          replies.forEach(function (rm) { var u = play(t, rm); if (u) worst = Math.min(worst, score(u, p)); });
+          v = worst === Infinity ? score(t, p) : worst;
+        } else v = score(t, p);
+        if (m[0] === "s" && route(t, p) >= myRoute) v -= 4;   // a step that doesn't get closer has to be worth it
+        if (m[0] === "f") {
+          // fences cost something: hold the last 2 unless they buy a lot, and don't spend early on a small gain
+          var gain = route(t, 1 - p) - theirRoute;
+          if (gain < 2) v -= 6;
+          if (s.left[p] <= 2 && gain < 4) v -= 12;
+          if (theirRoute > myRoute + 1 && gain < 3) v -= 8;   // already ahead: just run
+        }
+        v += rnd() * 0.5;   // a little variety between equal moves
+        if (v > bestV) { bestV = v; best = m; }
+      });
+      return best || bestStep;
+    }
+
+    return { N: N, FENCES: FENCES, newGame: newGame, steps: steps, route: route, routePath: routePath,
+             fenceProblem: fenceProblem, problem: problem, play: play, replay: replay, parse: parse,
+             fenceList: fenceList, botMove: botMove, blocked: blocked, goalRow: goalRow };
+  })();
+  window.Maze = Maze;   // (for the test pages)
+  // ---------- Bamboo Maze: the game screen ----------
+  // One screen for every way to play: against the practice pet (bot), by turns with your co-parent, and live.
+  // startMazeGame({ state, side, me: {name, pic}, them: {name, pic}, bot: "easy"|"normal"|"hard"|null,
+  //                 canMove: bool, status: text, onMove(m), onEnd({ winner, mine }), onQuit() })
+  //   -> { wrap, theirMove(m), setStatus(text), close() }
+  //  * state is a Maze state; side is 0 or 1 (which pet is mine). My pet is always drawn at the bottom (the board is
+  //    turned round for player 1), so "up" always means towards my goal.
+  //  * Moving: my reachable squares show as dots; tap one. Fences: tap 🎋 Fence, then tap a groove; a see-through fence
+  //    shows what it would do ("Ada: 8 → 11 steps"); tap it again to turn it, ✓ to place it.
+  //  * With a bot, the screen plays the bot's moves itself. Otherwise onMove(m) sends my move and theirMove(m) shows
+  //    theirs.
+  var MZ_ME = "#ff7a45", MZ_THEM = "#22a78f", MZ_WORDS = {
+    used: "No fences left", edge: "A fence can't go there", overlap: "That crosses another fence",
+    block: "There must always be a way through" };
+  function startMazeGame(opts) {
+    var S = opts.state, side = opts.side || 0, flip = side === 1, over = false, mode = "move", ghost = null, timers = [];
+    var anim = null, lastMove = null, canMove = opts.canMove !== false;
+    var wrap = document.createElement("div"); wrap.className = "pg-game mz-game";
+    wrap.innerHTML =
+      '<div class="mz-top"><button type="button" class="pg-gamex" aria-label="Leave the game">✕</button><b>🧩 Bamboo Maze</b><button type="button" class="mz-help" aria-label="How to play">?</button></div>' +
+      '<div class="mz-boardwrap"><div class="mz-card them"><img alt=""><span class="mz-nm"></span><span class="mz-steps"></span><span class="mz-sticks"></span></div>' +
+      '<div class="mz-boardbox"><canvas aria-label="The maze board"></canvas><div class="mz-toast" hidden></div></div>' +
+      '<div class="mz-card me"><img alt=""><span class="mz-nm"></span><span class="mz-steps"></span><span class="mz-sticks"></span></div></div>' +
+      '<p class="mz-status" role="status"></p>' +
+      '<div class="mz-btns"><button type="button" class="mz-move" aria-pressed="true">🐾 Move</button>' +
+      '<button type="button" class="mz-fence" aria-pressed="false">🎋 Fence</button>' +
+      '<button type="button" class="mz-ok" hidden>✓ Place</button></div>';
+    document.body.appendChild(wrap);
+    var cv = wrap.querySelector("canvas"), g = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1);
+    var cardMe = wrap.querySelector(".mz-card.me"), cardThem = wrap.querySelector(".mz-card.them");
+    var statusEl = wrap.querySelector(".mz-status"), toastEl = wrap.querySelector(".mz-toast");
+    var bMove = wrap.querySelector(".mz-move"), bFence = wrap.querySelector(".mz-fence"), bOk = wrap.querySelector(".mz-ok");
+    cardMe.querySelector("img").src = opts.me.pic || ""; cardThem.querySelector("img").src = opts.them.pic || "";
+    cardMe.querySelector(".mz-nm").textContent = opts.me.name || "You"; cardThem.querySelector(".mz-nm").textContent = opts.them.name || "Them";
+    var pics = [new Image(), new Image()];
+    pics[side].src = opts.me.pic || ""; pics[1 - side].src = opts.them.pic || "";
+    pics.forEach(function (im) { im.onload = draw; });
+
+    // board geometry (CSS pixels)
+    var B = 0, cell = 0, padB = 0;
+    function size() {
+      var box = wrap.querySelector(".mz-boardwrap"), w = box.clientWidth, h = box.clientHeight - cardMe.offsetHeight - cardThem.offsetHeight - 16;
+      B = Math.max(200, Math.min(w, h)); padB = Math.round(B * 0.025); cell = (B - padB * 2) / S.n;
+      cv.style.width = cv.style.height = B + "px"; cv.width = cv.height = Math.round(B * dpr);
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    }
+    // the board turned round for player 1
+    function vr(r) { return flip ? S.n - 1 - r : r; }
+    function vf(r) { return flip ? S.n - 2 - r : r; }   // a fence's groove index
+    function cx(c) { return padB + (vr(c) + 0.5) * cell; }
+    function cy(r) { return padB + (vr(r) + 0.5) * cell; }
+
+    function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+    function fenceRect(o, r, c) {
+      var t = Math.max(5, cell * 0.16), R = vf(r), C = vf(c);
+      if (o === "h") return [padB + C * cell + 3, padB + (R + 1) * cell - t / 2, cell * 2 - 6, t];
+      return [padB + (C + 1) * cell - t / 2, padB + R * cell + 3, t, cell * 2 - 6];
+    }
+    function drawFence(o, r, c, col, alpha) {
+      var q = fenceRect(o, r, c);
+      g.globalAlpha = alpha; g.fillStyle = col; rr(q[0], q[1], q[2], q[3], Math.min(q[2], q[3]) / 2); g.fill();
+      // bamboo joints
+      g.fillStyle = "rgba(0,0,0,0.18)";
+      for (var k = 1; k < 4; k++) {
+        if (o === "h") g.fillRect(q[0] + q[2] * k / 4 - 1, q[1] + 1, 2, q[3] - 2); else g.fillRect(q[0] + 1, q[1] + q[3] * k / 4 - 1, q[2] - 2, 2);
+      }
+      g.globalAlpha = 1;
+    }
+    function pawnAt(p) {
+      var pos = S.pos[p];
+      if (anim && anim.p === p) {
+        var k = Math.min(1, (performance.now() - anim.t0) / 260), e = 1 - Math.pow(1 - k, 3);
+        return [cx(anim.from[1]) + (cx(pos[1]) - cx(anim.from[1])) * e, cy(anim.from[0]) + (cy(pos[0]) - cy(anim.from[0])) * e - Math.sin(Math.PI * k) * cell * 0.35];
+      }
+      return [cx(pos[1]), cy(pos[0])];
+    }
+    function draw() {
+      if (!B) return;
+      g.clearRect(0, 0, B, B);
+      rr(0, 0, B, B, 16); g.fillStyle = "#fbf1e1"; g.fill();
+      // goal rows: mine at the top (green), theirs at the bottom
+      g.fillStyle = "rgba(76,195,138,0.22)"; g.fillRect(padB, padB, B - padB * 2, cell * 0.22);
+      g.fillStyle = "rgba(255,122,69,0.18)"; g.fillRect(padB, B - padB - cell * 0.22, B - padB * 2, cell * 0.22);
+      var reach = {}, myTurn = !over && canMove && S.turn === side && mode === "move" && !anim;
+      if (myTurn) Maze.steps(S, side).forEach(function (q) { reach[q[0] + "," + q[1]] = 1; });
+      for (var r = 0; r < S.n; r++) for (var c = 0; c < S.n; c++) {
+        var x = padB + vr(c) * cell, y = padB + vr(r) * cell;
+        rr(x + 2.5, y + 2.5, cell - 5, cell - 5, cell * 0.16); g.fillStyle = "#ffffff"; g.fill();
+        g.strokeStyle = "#efdfc6"; g.lineWidth = 1; g.stroke();
+        if (reach[r + "," + c]) { g.beginPath(); g.arc(x + cell / 2, y + cell / 2, cell * 0.14, 0, Math.PI * 2); g.fillStyle = "rgba(255,122,69,0.55)"; g.fill(); }
+      }
+      // my shortest route, very faint (helps new players see where they're going)
+      var path = Maze.routePath(S, side);
+      g.strokeStyle = "rgba(255,122,69,0.22)"; g.lineWidth = Math.max(2, cell * 0.07); g.setLineDash([cell * 0.12, cell * 0.14]); g.lineCap = "round";
+      g.beginPath(); path.forEach(function (q, i) { if (i) g.lineTo(cx(q[1]), cy(q[0])); else g.moveTo(cx(q[1]), cy(q[0])); }); g.stroke(); g.setLineDash([]);
+      // fences (each in its owner's colour)
+      Maze.fenceList(S).forEach(function (f) { drawFence(f.o, f.r, f.c, owners[f.o + f.r + "," + f.c] === side ? MZ_ME : MZ_THEM, 1); });
+      if (ghost) drawFence(ghost.o, ghost.r, ghost.c, ghost.bad ? "#e5484d" : MZ_ME, 0.5);
+      // the last move, ringed
+      if (lastMove && lastMove.t === "f") {
+        var q = fenceRect(lastMove.o, lastMove.r, lastMove.c);
+        g.strokeStyle = "rgba(34,167,143,0.6)"; g.lineWidth = 2; rr(q[0] - 3, q[1] - 3, q[2] + 6, q[3] + 6, 6); g.stroke();
+      }
+      // pets
+      [1 - side, side].forEach(function (p) {
+        var at = pawnAt(p), R = cell * 0.4, im = pics[p];
+        g.save(); g.beginPath(); g.arc(at[0], at[1], R, 0, Math.PI * 2); g.fillStyle = p === side ? MZ_ME : MZ_THEM; g.fill();
+        if (im.complete && im.naturalWidth) { g.clip(); g.drawImage(im, at[0] - R * 0.92, at[1] - R * 0.92, R * 1.84, R * 1.84); }
+        g.restore();
+        g.beginPath(); g.arc(at[0], at[1], R, 0, Math.PI * 2); g.strokeStyle = p === side ? MZ_ME : MZ_THEM; g.lineWidth = 3; g.stroke();
+      });
+      if (anim) { if (performance.now() - anim.t0 < 270) requestAnimationFrame(draw); else { anim = null; requestAnimationFrame(draw); } }
+    }
+    // who placed which fence (for colours): rebuilt from the moves (players take turns)
+    var owners = {};
+    function rebuildOwners() {
+      owners = {}; var p = S.moves.length % 2 === 0 ? S.turn : 1 - S.turn;   // who made the first move
+      S.moves.forEach(function (m, i) { var x = Maze.parse(m); if (x && x.t === "f") owners[x.o + x.r + "," + x.c] = (p + i) % 2; });
+    }
+    rebuildOwners();
+
+    function sticks(n) { var s = ""; for (var i = 0; i < Maze.FENCES; i++) s += '<i class="' + (i < n ? "on" : "") + '"></i>'; return s; }
+    function hud() {
+      var mine = Maze.route(S, side), theirs = Maze.route(S, 1 - side);
+      var pv = ghost && !ghost.bad ? ghost.after : null;
+      cardMe.querySelector(".mz-steps").textContent = mine + (mine === 1 ? " step" : " steps");
+      cardThem.querySelector(".mz-steps").innerHTML = pv !== null && pv !== theirs ? theirs + " → <b>" + pv + "</b> steps" : theirs + (theirs === 1 ? " step" : " steps");
+      cardMe.querySelector(".mz-sticks").innerHTML = sticks(S.left[side]);
+      cardThem.querySelector(".mz-sticks").innerHTML = sticks(S.left[1 - side]);
+      cardMe.classList.toggle("turn", !over && S.turn === side); cardThem.classList.toggle("turn", !over && S.turn !== side);
+      var mine2 = !over && canMove && S.turn === side;
+      bMove.disabled = bFence.disabled = !mine2;
+      bFence.textContent = "🎋 Fence · " + S.left[side];
+      bMove.setAttribute("aria-pressed", mode === "move" ? "true" : "false"); bFence.setAttribute("aria-pressed", mode === "fence" ? "true" : "false");
+      bOk.hidden = !(ghost && !ghost.bad);
+      if (!opts.statusText) statusEl.textContent = over ? "" : mine2 ? (mode === "fence" ? (ghost ? (ghost.bad ? MZ_WORDS[ghost.bad] : "Tap ✓ to place it, or tap it again to turn it") : "Tap a gap between squares") : "Your move: step, or place a fence")
+        : S.turn === side ? "" : (opts.bot ? (opts.them.name || "Your practice pet") + " is thinking…" : "Waiting for " + (opts.them.name || "them") + "…");
+      draw();
+    }
+    function toast(t) { toastEl.textContent = t; toastEl.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { toastEl.hidden = true; }, 1800); }
+    function sound(n) { if (typeof sfx === "function") try { sfx(n); } catch (e) {} }
+
+    function apply(m, mine) {
+      var before = S.pos.map(function (q) { return q.slice(); }), who = S.turn, next = Maze.play(S, m);
+      if (!next) return false;
+      S = next; lastMove = Maze.parse(m); ghost = null; mode = "move";
+      if (lastMove.t === "s") { anim = { p: who, from: before[who], t0: performance.now() }; sound(mine ? "pat" : "pop"); }
+      else { owners[lastMove.o + lastMove.r + "," + lastMove.c] = who; sound("splat"); if (navigator.vibrate) try { navigator.vibrate(25); } catch (e) {} }
+      if (S.winner >= 0) over = true;
+      hud();
+      if (S.winner >= 0) {
+        timers.push(setTimeout(function () { if (opts.onEnd) opts.onEnd({ winner: S.winner, mine: S.winner === side, state: S }); }, 700));
+      } else if (opts.bot && S.turn !== side) botTurn();
+      return true;
+    }
+    function botTurn() {
+      timers.push(setTimeout(function () {
+        if (over || !wrap.isConnected) return;
+        apply(Maze.botMove(S, opts.bot), false);
+      }, 650 + Math.random() * 500));
+    }
+    function myMove(m) {
+      if (over || !canMove || S.turn !== side) return;
+      if (apply(m, true) && opts.onMove) opts.onMove(m, S);
+    }
+
+    // taps on the board
+    function boardPoint(e) {
+      var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top];
+    }
+    cv.addEventListener("click", function (e) {
+      if (over || !canMove || S.turn !== side || anim) return;
+      var pt = boardPoint(e), x = pt[0] - padB, y = pt[1] - padB;
+      if (mode === "move") {
+        var C = Math.floor(x / cell), R = Math.floor(y / cell);
+        if (R < 0 || C < 0 || R >= S.n || C >= S.n) return;
+        var r = flip ? S.n - 1 - R : R, c = flip ? S.n - 1 - C : C;
+        if (Maze.steps(S, side).some(function (q) { return q[0] === r && q[1] === c; })) myMove("s:" + r + "," + c);
+        else toast("Tap a square with a dot");
+        return;
+      }
+      // fence: the nearest groove crossing, lying along the gap you tapped nearest
+      var gc = Math.round(x / cell) - 1, gr = Math.round(y / cell) - 1;
+      gc = Math.max(0, Math.min(S.n - 2, gc)); gr = Math.max(0, Math.min(S.n - 2, gr));
+      var dx = Math.abs(x - (gc + 1) * cell), dy = Math.abs(y - (gr + 1) * cell);
+      var o = dy < dx ? "h" : "v";
+      var fr = flip ? S.n - 2 - gr : gr, fc = flip ? S.n - 2 - gc : gc;
+      if (ghost && ghost.r === fr && ghost.c === fc) o = ghost.o === "h" ? "v" : "h";   // tap it again: turn it
+      setGhost(o, fr, fc);
+    });
+    function setGhost(o, r, c) {
+      var bad = Maze.fenceProblem(S, side, o, r, c), after = null;
+      if (!bad) { S.walls[o + r + "," + c] = 1; after = Maze.route(S, 1 - side); delete S.walls[o + r + "," + c]; }
+      ghost = { o: o, r: r, c: c, bad: bad, after: after };
+      if (bad) sound("pop");
+      hud();
+    }
+    bMove.addEventListener("click", function () { mode = "move"; ghost = null; hud(); });
+    bFence.addEventListener("click", function () {
+      if (S.left[side] <= 0) { toast(MZ_WORDS.used); return; }
+      mode = mode === "fence" ? "move" : "fence"; ghost = null; hud();
+    });
+    bOk.addEventListener("click", function () { if (ghost && !ghost.bad) myMove("f:" + ghost.o + "," + ghost.r + "," + ghost.c); });
+    wrap.querySelector(".pg-gamex").addEventListener("click", function () {
+      if (!over && opts.onGiveUp) { showLeave(); return; }
+      if (!over && S.moves.length && !opts.noQuitAsk && !confirm(opts.bot ? "Leave this game?" : "Leave the game? It stays saved: you can carry on later.")) return;
+      close(); if (opts.onQuit) opts.onQuit();
+    });
+    wrap.querySelector(".mz-help").addEventListener("click", showHelp);
+    function showHelp() {
+      var h = document.createElement("div"); h.className = "mz-helpcard";
+      h.innerHTML = "<div><h3>🧩 How to play</h3><ul>" +
+        "<li><b>Goal:</b> get your pet to the far side first (the green row at the top).</li>" +
+        "<li><b>Your turn:</b> step one square, <i>or</i> place a fence.</li>" +
+        "<li><b>Fences</b> are 2 squares long and slow the other pet down. You have " + Maze.FENCES + ".</li>" +
+        "<li>There must <b>always be a way through</b>: you can make a route longer, never close it.</li>" +
+        "<li>Facing the other pet? <b>Hop over it</b> (or to its side if a fence is behind it).</li>" +
+        "<li>The numbers show each pet's <b>shortest way</b> to the goal. Fewer is better.</li></ul>" +
+        '<button type="button" class="pg-feed">Got it</button></div>';
+      h.querySelector("button").addEventListener("click", function () { h.remove(); });
+      wrap.appendChild(h);
+    }
+    // by turns: leaving keeps the game; giving up is a separate, second step
+    function showLeave() {
+      if (wrap.querySelector(".mz-leave")) return;
+      var nm = opts.them.name || "them", h = document.createElement("div"); h.className = "mz-helpcard mz-leave";
+      h.innerHTML = "<div><h3>Leave for now?</h3><p>The game is saved. " + (S.turn === side ? "It's your move whenever you're ready."
+          : esc2(nm) + " gets a nudge when it's their move, and you'll get one when it's yours.") + "</p>" +
+        '<button type="button" class="pg-feed" data-a="later">👋 Carry on later</button>' +
+        '<button type="button" class="pg-endback" data-a="stay">Back to the board</button>' +
+        '<button type="button" class="mz-giveup" data-a="give">Give up this game</button></div>';
+      h.addEventListener("click", function (e) {
+        var a = e.target.closest("[data-a]"); if (!a) return;
+        if (a.dataset.a === "stay") { h.remove(); return; }
+        if (a.dataset.a === "later") { close(); if (opts.onQuit) opts.onQuit(); return; }
+        if (!a.classList.contains("armed")) { a.classList.add("armed"); a.textContent = "Tap again: " + nm + " wins this one, no paws"; return; }
+        h.remove(); opts.onGiveUp();
+      });
+      wrap.appendChild(h);
+    }
+    function esc2(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    if (opts.firstTime) setTimeout(showHelp, 300);
+    window.addEventListener("resize", size);
+    function close() { over = true; timers.forEach(clearTimeout); window.removeEventListener("resize", size); wrap.remove(); }
+
+    requestAnimationFrame(function () { size(); hud(); if (opts.bot && S.turn !== side && S.winner < 0) botTurn(); });
+    if (opts.lastMove) { lastMove = Maze.parse(opts.lastMove); }
+    var api = {
+      wrap: wrap, close: close,
+      theirMove: function (m) { return apply(m, false); },
+      setCanMove: function (b) { canMove = b; hud(); },
+      // put the board back to a known state (e.g. the server refused a move, or someone else's moves arrived)
+      reset: function (st, can) {
+        S = st; over = S.winner >= 0; ghost = null; mode = "move"; anim = null;
+        lastMove = S.moves.length ? Maze.parse(S.moves[S.moves.length - 1]) : null;
+        rebuildOwners(); canMove = can !== false; hud();
+      },
+      setOver: function () { over = true; hud(); },
+      setStatus: function (t) { opts.statusText = t; statusEl.textContent = t || ""; if (!t) hud(); },
+      state: function () { return S; }
+    };
+    wrap._mz = api;   // (for the test pages)
+    return api;
+  }
   // ---------- The pet's world: adventures and postcards, growing up, the shelf, finds, weather and the diary ----------
   // The server keeps the rules (supabase/update_078.sql): trips, souvenirs, stages and finds. This file draws it all.
   // real.js calls setupWorld() once with what it needs, and uses what comes back: refresh() after loading,
@@ -10205,7 +10724,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
     // The phone keeps a saved copy of the app (sw.js), so after an update the first open can still be the old
     // version. Each build stamps the page and writes version.json with the same stamp; when they differ, a banner
     // offers the new version, and Update fetches it fresh (sw.js saves it) before reloading.
-    var APP_BUILD = "20261218003620";   // replaced by build_real.ps1
+    var APP_BUILD = "20261218220441";   // replaced by build_real.ps1
     function checkForUpdate() {
       if (APP_BUILD === "dev" || !navigator.onLine || document.hidden) return;   // (in the background: checked on return)
       fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
@@ -10901,6 +11420,9 @@ button.sent { animation: ux-sent .5s var(--snap); }
       race: { name: "Treat race", art: "🏁", max: 3, invite: "wants to race you!",
         solo: ["🤖 Race the bot", "Tap as fast as you can to beat Bamboo the bot."],
         others: ["👫 Race other players", "Up to 4 racers. Tap fastest to the treat!"] },
+      maze: { name: "Bamboo Maze", art: "🧩", max: 1, invite: "wants to play Bamboo Maze!",
+        solo: ["🐾 Practice pet", "Race to the far side. Fences slow the other pet down."],
+        others: ["💞 Take turns", "One move at a time, whenever you open the app."] },
       memory: { name: "Memory match", art: "🃏", max: 1, invite: "wants to play Memory match!",
         solo: ["🙋 Play solo", "Find the 12 pairs in as few tries as you can."],
         others: ["👫 Take turns", "Find a pair and go again. Most pairs wins."] },
@@ -13991,6 +14513,163 @@ button.sent { animation: ux-sent .5s var(--snap); }
       pk.start();
     }
     // Memory match taking turns with Bamboo the bot: higher levels remember more of the cards they've seen
+    // ---------- Bamboo Maze (src/maze.js has the rules, src/mazegame.js the screen) ----------
+    // The practice pet starts easy and gets harder as you win (2 losses in a row: easier again).
+    var MAZE_LV_KEY = "petstreak.mazelv", MAZE_SEEN_KEY = "petstreak.mazeseen", MAZE_LEVELS = ["easy", "normal", "hard"];
+    function mazeLevel() { var v = 0; try { v = +localStorage.getItem(MAZE_LV_KEY) || 0; } catch (e) {} return Math.max(0, Math.min(2, v)); }
+    function openMaze() {
+      var p = pet(); if (!p) return;
+      var mate = others(p)[0], e = world && world.extras(p), g = e && e.maze;
+      var sub = !mate ? "Invite a co-parent to play together" : g ? (g.my_turn ? "🟠 Your move! The game is waiting for you" : "Game on · waiting for " + g.with + "'s move")
+        : "Take turns: one move whenever you open the app";
+      choose("🧩 Bamboo Maze",
+        ["💞 Play " + (mate ? mate.name : "your co-parent"), sub, function () { if (mate) mazeTurns(); else invite(); }, g && g.my_turn ? "hot" : ""],
+        ["🐾 Practice pet", ["Easy", "Normal", "Hard"][mazeLevel()] + " · race your practice pet to the far side", function () { mazeBot(); }]);
+    }
+    // ---------- Bamboo Maze by turns with a co-parent (update_086) ----------
+    // The board is the server's: each move is checked there. While the board is open and it's their move, the app
+    // asks every few seconds, so two people with the app open play almost live; otherwise a push says "your move".
+    var MAZE_MV_KEY = "petstreak.mazemv.";   // + game id: how many moves this phone has shown (to replay what's new)
+    function mazeShown(id) { try { return +localStorage.getItem(MAZE_MV_KEY + id) || 0; } catch (e) { return 0; } }
+    function mazeSetShown(id, n) { try { localStorage.setItem(MAZE_MV_KEY + id, String(n)); } catch (e) {} }
+    var mazeOpening = false;
+    async function mazeTurns(fresh) {
+      var p = pet(); if (!p || raceNow || mazeOpening) return;
+      mazeOpening = true;
+      try {
+        var st = await rpc("maze_state", { p_pet: p.id }), g = st && st.game;
+        // a game that ended since I last looked: show how it ended first (once)
+        if (g && g.status !== "playing" && (fresh || mazeShown(g.id) >= g.moves.length + 1)) g = null;
+        if (!g) g = (await rpc("maze_new", { p_pet: p.id })).game;
+        mazeBoard(p, g);
+      } catch (e) { say(e.message); }
+      finally { mazeOpening = false; }
+    }
+    function mazeBoard(p, g) {
+      hidePlayPages();
+      var first = g.first === 1, all = g.moves.slice(), shown = Math.min(mazeShown(g.id), all.length);
+      var mover = function (i) { return (g.first + i) % 2; };
+      // their moves I haven't seen yet: start just before them and play them in
+      var from = all.length; while (from > shown && mover(from - 1) !== g.side) from--;
+      var S0 = Maze.replay(all.slice(0, from), first) || Maze.replay([], first), mate = others(p)[0] || {}, seenHelp = false;
+      try { seenHelp = !!localStorage.getItem(MAZE_SEEN_KEY); localStorage.setItem(MAZE_SEEN_KEY, "1"); } catch (e) {}
+      var sendP = null, pollT = null, ended = false;
+      var mz = startMazeGame({
+        state: S0, side: g.side, firstTime: !seenHelp, canMove: from === all.length && g.my_turn,
+        me: { name: "You", pic: gamePic(p) }, them: { name: g.them.name, pic: safeUrl(mate.avatar) || petPic(p.variant === "panda_moss" ? "panda_snowy" : "panda_moss") },
+        onMove: function (m, S) { sendP = send(m, S); },
+        onEnd: function () { finish(); },   // (the server records turns games in the history itself)
+        onQuit: function () { stop(); world && world.refresh(p); trackMe(); render(); },
+        onGiveUp: async function () {
+          try { g = (await rpc("maze_resign", { p_game: g.id })).game; } catch (e) { say(e.message); return; }
+          mz.setOver(); finish();
+        }
+      });
+      raceNow = { race: mz }; trackMe();
+      // play in the moves I haven't seen, one by one
+      (function playIn(i) {
+        if (i >= all.length) { mazeSetShown(g.id, all.length); after(); return; }
+        setTimeout(function () { if (!mz.wrap.isConnected) return; mz.theirMove(all[i]); playIn(i + 1); }, i === from ? 650 : 900);
+      })(from);
+      function after() {
+        if (g.status !== "playing") { setTimeout(finish, 800); return; }
+        mz.setCanMove(g.my_turn); mz.setStatus(g.my_turn ? "" : waitText());
+        if (!g.my_turn) poll();
+      }
+      function waitText() { return "Waiting for " + g.them.name + "'s move… you'll get a nudge"; }
+      async function send(m, S) {
+        mz.setCanMove(false); mz.setStatus("Sending…");
+        try {
+          g = (await rpc("maze_move", { p_game: g.id, p_move: m, p_seen: S.moves.length - 1 })).game;
+          all = g.moves.slice(); mazeSetShown(g.id, all.length);
+          if (g.status === "playing") { mz.setStatus(waitText()); poll(); sfx("coin"); } else mz.setStatus("");
+        } catch (e) {
+          // refused (or the board moved on): load the real board
+          say(e.message);
+          try { g = (await rpc("maze_state", { p_pet: p.id })).game || g; } catch (er) {}
+          all = g.moves.slice(); mazeSetShown(g.id, all.length);
+          mz.reset(Maze.replay(all, first) || S0, g.my_turn); mz.setStatus(g.my_turn ? "" : waitText());
+          if (g.status !== "playing") finish(); else if (!g.my_turn) poll();
+        }
+      }
+      function poll() {
+        clearTimeout(pollT);
+        pollT = setTimeout(async function () {
+          if (!mz.wrap.isConnected || ended) return;
+          if (document.hidden) { poll(); return; }
+          var ng; try { ng = (await rpc("maze_state", { p_pet: p.id })).game; } catch (e) { poll(); return; }
+          if (!ng || ng.id !== g.id) { poll(); return; }
+          var fresh = ng.moves.slice(all.length); g = ng; all = ng.moves.slice();
+          fresh.forEach(function (m, k) { setTimeout(function () { if (mz.wrap.isConnected) mz.theirMove(m); }, k * 900); });
+          mazeSetShown(g.id, all.length);
+          setTimeout(function () {
+            if (g.status !== "playing") { setTimeout(finish, 800); return; }
+            mz.setCanMove(g.my_turn); mz.setStatus(g.my_turn ? "" : waitText());
+            if (g.my_turn && fresh.length) { sfx("pop"); if (navigator.vibrate) try { navigator.vibrate(40); } catch (e) {} }
+            if (!g.my_turn) poll();
+          }, fresh.length * 900 + 50);
+        }, 6000);
+      }
+      function stop() { clearTimeout(pollT); ended = true; raceNow = null; }
+      async function finish() {
+        if (ended) return; stop(); raceNow = { race: mz };
+        if (sendP) try { await sendP; } catch (e) {}   // (my winning move has to reach the server first)
+        // the server's word on how it ended (and the paws)
+        try { var ng = (await rpc("maze_state", { p_pet: p.id })).game; if (ng && ng.id === g.id) g = ng; } catch (e) {}
+        if (g.status === "playing") { mz.setStatus(""); mazeSetShown(g.id, g.moves.length); say("Couldn't save the last move. Open the game again to carry on."); mz.close(); raceNow = null; render(); return; }
+        mazeSetShown(g.id, g.moves.length + 1);
+        var won = g.winner === g.side, S = Maze.replay(g.moves, first) || mz.state();
+        var big = g.status === "paused" ? "⏸ Paused" : won ? "🏆 You won!" : g.status === "resigned" ? (won ? "🏆 You won!" : "🏳️ You gave up") : "🎋 " + g.them.name + " won";
+        var line = g.status === "paused" ? "No move for 3 days, so this game took a rest. Nobody loses anything."
+          : g.status === "resigned" ? (won ? g.them.name + " gave up this one." : g.them.name + " wins this one. A rematch?")
+          : won ? "You got there " + Maze.route(S, 1 - g.side) + " steps ahead of " + g.them.name + "!" : g.them.name + " got there first. You were " + Maze.route(S, g.side) + (Maze.route(S, g.side) === 1 ? " step" : " steps") + " away.";
+        var end = document.createElement("div"); end.className = "pg-gameend";
+        end.innerHTML = '<div class="big">' + esc(big) + "</div><p>" + esc(line) + "</p>" + (g.paws ? '<p class="paws">+' + g.paws + " 🐾</p>" : "") +
+          '<div class="pg-row pg-endbtns"><button type="button" class="pg-feed" data-a="again">🧩 Rematch</button>' +
+          '<button type="button" class="pg-endback" data-a="done">← Back home</button></div>';
+        endHero(end, won ? "win" : g.status === "won" ? "lose" : "solo");
+        mz.wrap.appendChild(end);
+        if (g.paws) { sfx("coin"); loadAll({ quiet: true }); }
+        end.querySelector('[data-a="again"]').addEventListener("click", function () { mz.close(); raceNow = null; mazeTurns(true); });
+        end.querySelector('[data-a="done"]').addEventListener("click", function () { mz.close(); raceNow = null; world && world.refresh(p); trackMe(); render(); });
+      }
+    }
+    function mazeBot() {
+      var p = pet(); if (!p || raceNow) return;
+      hidePlayPages();
+      var lvIx = mazeLevel(), seen = false;
+      try { seen = !!localStorage.getItem(MAZE_SEEN_KEY); localStorage.setItem(MAZE_SEEN_KEY, "1"); } catch (e) {}
+      var botFirst = Math.random() < 0.5;
+      var mz = startMazeGame({
+        state: Maze.newGame(botFirst), side: 0, bot: MAZE_LEVELS[lvIx], firstTime: !seen,
+        me: { name: "You", pic: gamePic(p) }, them: { name: "Practice pet", pic: petPic("panda_moss") },
+        onQuit: function () { raceNow = null; trackMe(); render(); },
+        onEnd: function (r) {
+          var losses = 0; try { losses = +localStorage.getItem(MAZE_LV_KEY + ".l") || 0; } catch (e) {}
+          var next = lvIx;
+          if (r.mine) { next = Math.min(2, lvIx + 1); losses = 0; } else { losses++; if (losses >= 2) { next = Math.max(0, lvIx - 1); losses = 0; } }
+          try { localStorage.setItem(MAZE_LV_KEY, String(next)); localStorage.setItem(MAZE_LV_KEY + ".l", String(losses)); } catch (e) {}
+          logGame("maze", "bot", "Practice pet", r.mine ? "won" : "lost", null, null);
+          var end = document.createElement("div"); end.className = "pg-gameend";
+          var gap = Maze.route(r.state, r.mine ? 1 : 0);   // how far the other pet still had to go (or how far I did)
+          end.innerHTML = '<div class="big">🎋 ' + gap + (gap === 1 ? " step" : " steps") + (r.mine ? " ahead" : " short") + "</div><p>" +
+            esc(r.mine ? (next > lvIx ? "Your practice pet gets a little smarter next time." : "You beat your practice pet on Hard!") :
+                "Your practice pet got there first." + (next < lvIx ? " It'll go easier next time." : " Try a fence when it's close to the goal.")) + "</p>" +
+            endButtons(true, "← Back home");
+          endHero(end, r.mine ? "win" : "lose");
+          mz.wrap.appendChild(end);
+          // a win pays 5 paws (3 times a day); the server replays the game to check it
+          if (r.mine) rpc("maze_bot_win", { p_moves: r.state.moves, p_first: botFirst ? 1 : 0 }).then(function (n) {
+            if (!n || !end.isConnected) return;
+            var pw = document.createElement("p"); pw.className = "paws"; pw.textContent = "+" + n + " 🐾";
+            end.querySelector(".pg-endbtns").before(pw); sfx("coin"); loadAll({ quiet: true });
+          }, function () {});
+          end.querySelector('[data-a="again"]').addEventListener("click", function () { mz.close(); raceNow = null; mazeBot(); });
+          end.querySelector('[data-a="done"]').addEventListener("click", function () { mz.close(); raceNow = null; trackMe(); render(); });
+        }
+      });
+      raceNow = { race: mz }; trackMe();
+    }
     function memoryBot() {
       var p = pet(); if (!p || raceNow) return;
       hidePlayPages();
@@ -15923,10 +16602,12 @@ button.sent { animation: ux-sent .5s var(--snap); }
       $("g-tgsolotitle").textContent = "Raise " + p.name + " with someone 💞";
       $("g-tgnoteshead").textContent = "Notes · " + p.name + " carries them";
       if (pair) drawTogether();
+      var mzE = world && world.extras(p), mzB = document.querySelector('[data-tggame="maze"]');
+      if (mzB) mzB.classList.toggle("hot", !!(pair && mzE && mzE.maze && mzE.maze.my_turn));
     }
     $("g-tginvite").addEventListener("click", function () { invite(); });
     Array.prototype.forEach.call(document.querySelectorAll("[data-tggame]"), function (b) {
-      b.addEventListener("click", function () { $("g-together").hidden = true; openMode(b.dataset.tggame); });
+      b.addEventListener("click", function () { $("g-together").hidden = true; if (b.dataset.tggame === "maze") openMaze(); else openMode(b.dataset.tggame); });
     });
     async function drawTogether() {
       var p = pet(); if (!p) return;
@@ -16378,6 +17059,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
       }
       var leftTxt = left !== null && !fullToday(p) ? "⏰ " + leftText(left) + " left today" : "";
       var wu = world ? world.urgentCard(p) : null, wn = world ? world.nextCard(p) : null;
+      var mzE = world && world.extras(p), mzTurn = mzE && mzE.maze && mzE.maze.my_turn && isPair(p) ? mzE.maze : null;   // Bamboo Maze: my move
       var keep = !!wu || (!iFed(p) && left !== null && left < 3 * 3600000 && !fullToday(p));
       if (keep !== nextKeepOpen) { nextKeepOpen = keep; nextKey = null; }   // re-open (or let it tuck away) on the change
       if (wu) set.apply(null, wu);
@@ -16400,6 +17082,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
         set(qt ? qt[0] : "⭐", claimable === 1 ? "Quest done: " + (qt ? qt[1](p) : "a daily quest") : claimable + " quests are done!", "Claim " + RULES.quest_xp + " XP for " + p.name, "Claim", openDaily);
       }
       else if (!who.length && isOwner(p)) set("💞", "Raise " + p.name + " with someone", "Leave each other notes and earn a together bonus", "Invite", invite);
+      else if (mzTurn) set("🧩", "Your move against " + mzTurn.with, mzTurn.moves ? "Bamboo Maze · " + mzTurn.with + " is waiting for you" : "Bamboo Maze · you go first", "Play", function () { mazeTurns(); });
       else if (notYet && !fullToday(p)) set("⏳", "Waiting for " + notYet.name, "Your feed counted. Together bonus when they feed too 💞", notYet.nudged ? "" : "Remind", function () { nudge(p, notYet, $("g-nextbtn")); });
       else if (wn) set.apply(null, wn);
       else if (appCardWanted) set("📲", "Put Pet Streak on your phone", "It opens like an app and can remind you to feed " + p.name, "Get app", appCardOpen);
