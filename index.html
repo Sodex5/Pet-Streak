@@ -4382,6 +4382,33 @@ button.sent { animation: ux-sent .5s var(--snap); }
   .pg-bar .pg-chip { padding-left: 9px; padding-right: 9px; }
   .pg-bar .pg-dailychip, .pg-bar #g-menubtn { padding-left: 8px; padding-right: 8px; }
 }
+
+/* (Dec 2026) Together on shorter phones: the notes are the heart of this screen, so the book, games and question
+   card above them get compact and the note list takes the room that frees up */
+@media (max-height: 800px) {
+  .tg-sheet { gap: 8px; }
+  .tg-bookbtn { padding: 7px 12px; gap: 8px; }
+  .tg-bookbtn i { font-size: 1.25rem; }
+  .tg-bookbtn b { font-size: .92rem; }
+  .tg-bookbtn small { display: none; }
+  .tg-games button { flex-direction: row; justify-content: center; gap: 5px; padding: 7px 4px; border-radius: 14px; }
+  .tg-games i { font-size: 1.1rem; }
+  .tg-q { padding: 10px 12px; border-radius: 18px; }
+  .tg-qtext { font-size: 1rem; margin-bottom: 6px; }
+  .tg-a { padding: 5px 10px; font-size: .86rem; }
+  .tg-qform { margin-top: 6px; }
+  .tg-qform input { padding: 8px 12px; }
+  .tg-qform .tg-send { padding: 7px 14px; }
+  .tg-thread { min-height: 140px; max-height: none; }
+  .tg-thread .tg-doodle { width: 104px; height: 104px; }
+}
+/* very short phones: the note box must never push "Leave a note" off the screen; if it still can't all fit, the
+   sheet scrolls rather than cutting the bottom off */
+@media (max-height: 700px) {
+  .tg-thread { min-height: 84px; }
+  .tg-sheet { overflow-y: auto; }
+  .tg-games button { padding: 6px 4px; }
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <link rel="manifest" href="manifest.json">
@@ -10178,7 +10205,7 @@ button.sent { animation: ux-sent .5s var(--snap); }
     // The phone keeps a saved copy of the app (sw.js), so after an update the first open can still be the old
     // version. Each build stamps the page and writes version.json with the same stamp; when they differ, a banner
     // offers the new version, and Update fetches it fresh (sw.js saves it) before reloading.
-    var APP_BUILD = "20261217234310";   // replaced by build_real.ps1
+    var APP_BUILD = "20261218003620";   // replaced by build_real.ps1
     function checkForUpdate() {
       if (APP_BUILD === "dev" || !navigator.onLine || document.hidden) return;   // (in the background: checked on return)
       fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
